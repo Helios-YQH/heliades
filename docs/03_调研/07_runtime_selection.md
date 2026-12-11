@@ -1,5 +1,7 @@
 # 运行时选型：三条路线对照与结论
 
+> [AI-DRAFT] 2026-12-12：本文保留旧设备运行时选型背景；光学参数与当时的框架优先级不再作为当前科研核心依据。当前方案见 [08 调研](08_自主科研Agent_重新设计调研.md)、[设计](../01_设计_自主科研.md) 和 R15–R21。
+
 > 2026-11-17 ｜ 结论针对**设备运行时**（系统的物理语义层）；光学双波段设备（150/1200 + Lunt100）
 > 依据：本地 agent 工程（DSH bundle 实例）与开源 agent harness（TypeScript monorepo，MIT）
 
@@ -110,3 +112,4 @@ Pi 是 minimal/extensible agent harness（TypeScript monorepo，MIT）。有用�
 1. 设备运行时用 **TypeScript**（与 pi/DSH 同栈）还是 **Rust**（实时性）。默认 TS。
 2. 是否接受把 `pi-durable` 锁到具体 commit。
 3. DSH plugin 只作 P0 脚手架与对照基线，确认。
+
