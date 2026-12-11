@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "dataset_id": "gong-le-20240101-three-frames",
+  "assets": [
+    {
+      "kind": "science_fits",
+      "path": "20240101000030Lh.fits.fz",
+      "sha256": "b747fe0d1f21859dcc284e0a083e44d780af4939ce24b6d15e697ec750a46b71",
+      "split": "unassigned",
+      "source": {
+        "reference": "https://gong2.nso.edu/HA/haf/202401/20240101/20240101000030Lh.fits.fz",
+        "accessed_on": "2026-12-12",
+        "citation": "NSO/GONG H-alpha archive",
+        "policy": "https://nso.edu/data/nisp-data/h-alpha/"
+      }
+    },
+    {
+      "kind": "science_fits",
+      "path": "20240101000130Lh.fits.fz",
+      "sha256": "d4e5443e22e1271c4fdaad7bb0001295416858285490044e85f431c8fc5e82f8",
+      "split": "unassigned",
+      "source": {
+        "reference": "https://gong2.nso.edu/HA/haf/202401/20240101/20240101000130Lh.fits.fz",
+        "accessed_on": "2026-12-12",
+        "citation": "NSO/GONG H-alpha archive",
+        "policy": "https://nso.edu/data/nisp-data/h-alpha/"
+      }
+    },
+    {
+      "kind": "science_fits",
+      "path": "20240101000230Lh.fits.fz",
+      "sha256": "51fd8d3b695beef203e9316118cd9e28d4c1ab5f6d7a7187716a9d0a459f82af",
+      "split": "unassigned",
+      "source": {
+        "reference": "https://gong2.nso.edu/HA/haf/202401/20240101/20240101000230Lh.fits.fz",
+        "accessed_on": "2026-12-12",
+        "citation": "NSO/GONG H-alpha archive",
+        "policy": "https://nso.edu/data/nisp-data/h-alpha/"
+      }
+    }
+  ]
+}
