@@ -1,0 +1,138 @@
+{
+  "status": "AI-DRAFT",
+  "review_date": "2026-12-12",
+  "timezone": "Asia/Shanghai",
+  "base_repository": "Helios-YQH/heliades",
+  "base_commit": "623d201aad6c4cccce52dfe224d727afd0909b04",
+  "scope": "Selected primary methods, evaluation and limitations; not full replication or a claim of current leaderboard rank.",
+  "papers": [
+    {
+      "id": "2511.02824v1",
+      "pages": 42,
+      "sha256": "2dbe6b68c8465b68d3a116f22e66833a6d7ee24df4267f8bca6d6d814e2c47e9",
+      "title": "Kosmos: An AI Scientist for Autonomous Discovery",
+      "url": "https://arxiv.org/pdf/2511.02824v1",
+      "local_path": "papers/2511.02824v1.pdf",
+      "reviewed_locator": "p.19 §3.1–3.2; p.20 §4.1.1",
+      "verification": "PDF downloaded and relevant text inspected. Figures/appendices not exhaustively audited."
+    },
+    {
+      "id": "2504.08066v1",
+      "pages": 69,
+      "sha256": "53bafd3028e3f8829a3d85220e84dcf0d18934f9b75c092a60de303ff3644bd2",
+      "title": "The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search",
+      "url": "https://arxiv.org/pdf/2504.08066v1",
+      "local_path": "papers/2504.08066v1.pdf",
+      "reviewed_locator": "p.7 experiment nodes; p.8–9 manuscript evaluation",
+      "verification": "PDF downloaded and relevant text inspected. Figures/appendices not exhaustively audited."
+    },
+    {
+      "id": "2510.08354v1",
+      "pages": 32,
+      "sha256": "1cf3e2cd7fc31c13d87af0bbcad5fe694047ae538baacdaba9d90be528c7d719",
+      "title": "Mephisto",
+      "url": "https://arxiv.org/pdf/2510.08354v1",
+      "local_path": "papers/2510.08354v1.pdf",
+      "reviewed_locator": "p.1 abstract; p.3 system overview; p.15–17 discussion and state",
+      "verification": "PDF downloaded and relevant text inspected. Figures/appendices not exhaustively audited."
+    },
+    {
+      "id": "2410.05080v1",
+      "pages": 55,
+      "sha256": "5b4b8be139d6f88d53acaf89b18938d0c1749fc20f5d50db6989324772d993bc",
+      "title": "ScienceAgentBench",
+      "url": "https://arxiv.org/pdf/2410.05080v1",
+      "local_path": "papers/2410.05080v1.pdf",
+      "reviewed_locator": "p.5 evaluation; p.22 Appendix A limitations",
+      "verification": "PDF downloaded and relevant text inspected. Figures/appendices not exhaustively audited."
+    },
+    {
+      "id": "2407.01725v1",
+      "pages": 21,
+      "sha256": "f3968dfa91b28f60e5956ce439e2bd39050148a866f3ef86850ba458fc437a3f",
+      "title": "DiscoveryBench",
+      "url": "https://arxiv.org/pdf/2407.01725v1",
+      "local_path": "papers/2407.01725v1.pdf",
+      "reviewed_locator": "p.3 formalization; p.13 Appendix B limitations",
+      "verification": "PDF downloaded and relevant text inspected. Figures/appendices not exhaustively audited."
+    },
+    {
+      "id": "2505.19955v1",
+      "pages": 40,
+      "sha256": "350fe5658f1ae0884e402604b94adf2d3d86d40f139ad4f798372288796eff5d",
+      "title": "MLR-Bench",
+      "url": "https://arxiv.org/pdf/2505.19955v1",
+      "local_path": "papers/2505.19955v1.pdf",
+      "reviewed_locator": "p.1–3 framework and failure findings",
+      "verification": "PDF downloaded and relevant text inspected. Figures/appendices not exhaustively audited."
+    },
+    {
+      "id": "2610.36144v1",
+      "pages": 27,
+      "sha256": "8a027f11454b9a24b889fcc5381f25189f10204dba379562f50a1baab57d7dec",
+      "title": "ASTRA",
+      "url": "https://arxiv.org/pdf/2610.36144v1",
+      "local_path": "papers/2610.36144v1.pdf",
+      "reviewed_locator": "p.3–4 autonomy boundary; p.23–24 limitations",
+      "verification": "PDF downloaded and relevant text inspected. Figures/appendices not exhaustively audited."
+    }
+  ],
+  "code": [
+    {
+      "url": "https://github.com/ZechangSun/mephisto/blob/latest/mephisto/agent.py",
+      "blob_sha": "4deb74bcfba61620c6447f3485d8ad48677f39ac",
+      "verification": "Selected implementation paths statically inspected; not executed"
+    },
+    {
+      "url": "https://github.com/ZechangSun/mephisto/blob/latest/mephisto/state.py",
+      "blob_sha": "201b17b46f7733b4bd7c93c71cd85119b5d189bd",
+      "verification": "Selected implementation paths statically inspected; not executed"
+    },
+    {
+      "url": "https://github.com/SakanaAI/AI-Scientist-v2/blob/main/ai_scientist/treesearch/agent_manager.py",
+      "blob_sha": "a81a31f9c8e0ecb5a3eae461002f2008e26b096b",
+      "verification": "Selected implementation paths statically inspected; not executed"
+    },
+    {
+      "url": "https://github.com/OSU-NLP-Group/ScienceAgentBench/blob/main/run_eval.py",
+      "blob_sha": "d5f0cb737e96b74ab428d0a9046d194ae2ed2b3b",
+      "verification": "Selected implementation paths statically inspected; not executed"
+    }
+  ],
+  "hardware": {
+    "source": "User-provided pre-research.zip: pre-research/docs/BOM.md",
+    "document_date": "2026-11-25",
+    "basis": "Final C01–C03 adjudications plus equipment table; not older conflicting proposal parameters.",
+    "verification": "Read source text; no on-site measurement."
+  },
+  "data_sources": [
+    {
+      "url": "https://cesar.kso.ac.at/info/ftp.php",
+      "verification": "Official archive and download description inspected; continuous science FITS pilot not run."
+    },
+    {
+      "url": "https://nso.edu/data/nisp-data/h-alpha/",
+      "verification": "Official processing/product description inspected; science FITS pilot not run."
+    },
+    {
+      "url": "https://doi.org/10.1038/s41597-024-03876-y",
+      "verification": "Indexed publisher data-record description and abstract; dataset not downloaded."
+    }
+  ],
+  "framework": [
+    {
+      "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+      "verification": "Official current documentation read."
+    },
+    {
+      "url": "https://docs.langchain.com/oss/python/langgraph/fault-tolerance",
+      "verification": "Official retry/idempotency documentation inspected."
+    }
+  ],
+  "limitations": [
+    "No original solar FITS analysis or LLM-agent benchmark executed in this documentation change.",
+    "Solar ML side branches reviewed at abstract/data-description level, not exhaustive replication.",
+    "Blob hashes identify read source content; GitHub main links may change.",
+    "Local papers are excluded from Git; this manifest preserves identifiers, hashes and access scope."
+  ]
+}
