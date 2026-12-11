@@ -1,0 +1,17 @@
+# 外部参考与大数据，不入库
+/papers/
+/pre-research/
+
+# 运行产物与数据
+data/
+logs/
+*.sqlite
+*.sqlite-*
+node_modules/
+__pycache__/
+*.pyc
+
+# 临时
+.tmp*
+.DS_Store
+Thumbs.db
