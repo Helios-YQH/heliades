@@ -60,7 +60,7 @@ Heliades/
 
 ## 论文库
 
-`papers/` 不入库（约 49 MB）。只存 PDF + [index.md](papers/index.md)，不维护逐篇笔记；正式发表版文件名带 `-published`。
+`papers/` 不入库（约 49 MB）。只存 PDF + `papers/index.md`，不维护逐篇笔记；正式发表版文件名带 `-published`。
 
 抓取/检索（脚本只写 PDF 并在 index 追加一行）：
 
