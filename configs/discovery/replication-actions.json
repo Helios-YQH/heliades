@@ -1,0 +1,33 @@
+{
+  "decide/1": {
+    "action": "confirm",
+    "candidate": "1/1",
+    "reason": "Repeatability 4/1 groups positive (0.33); blur lowers but stays >0.5. Bandpass baseline higher, so ordering is not unique to sharpness."
+  },
+  "propose/1": {
+    "proposals": [
+      {
+        "alternative": "Ordering is chance-level (concordance=0.5) because sharpness reflects site seeing, not date quality.",
+        "parameters": {
+          "formula": "g=gauss(z,2)-gauss(z,8)\nring=(r>0.7)*(r<0.95)*disk\ncore=(r<0.5)*disk\nresult=mean(abs(g[ring]))-mean(abs(g[core]))"
+        },
+        "question": "Does a limb-sharpness gradient ordering of dates repeat across sites above chance (concordance>0.5)?",
+        "reference": "2008.12030v1#p2",
+        "study": "repeatability"
+      },
+      {
+        "alternative": "Blur erases the asymmetry signal so concordance drops to the baseline.",
+        "parameters": {
+          "formula": "q1=mean(z[disk*(x>0)*(y>0)])\nq2=mean(z[disk*(x<0)*(y>0)])\nq3=mean(z[disk*(x<0)*(y<0)])\nq4=mean(z[disk*(x>0)*(y<0)])\nresult=std([q1,q2,q3,q4])"
+        },
+        "question": "Does quadrant intensity asymmetry ordering beat the bandpass baseline after one-site blur?",
+        "reference": "2309.09591v1#p6",
+        "study": "blur_robustness"
+      }
+    ]
+  },
+  "search": {
+    "query": "solar H-alpha image repeatability cross-site ordering blur robustness bandpass baseline",
+    "reason": "Goal is to replicate/falsify an above-chance within-month cross-site ordering result, with repeatability as primary candidate and separate sensitivity checks for blur and the fixed bandpass baseline; focused terms target solar H-alpha survey image measurement, cross-site concordance, and robustness to blur."
+  }
+}
