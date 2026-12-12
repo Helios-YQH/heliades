@@ -1,0 +1,241 @@
+{
+  "design": "8022e200ce9c4c1f444d832b42068a90b92df7a4dfb6845949b2861143c7d68e",
+  "grounded": {
+    "2023": {
+      "context_digest": "c4a917537c01db79b0ccaca81ecdcd24cba3c8eea9acbfe2e4c5d460ffb55a06",
+      "plan": {
+        "reason": "tails pooled [2023]: same=6, opposite=3, ties=0 | bright_quality pooled [2023]: same=3, opposite=6, ties=0",
+        "tests": [
+          {
+            "direction": "positive",
+            "id": "tails"
+          },
+          {
+            "direction": "negative",
+            "id": "bright_quality"
+          }
+        ]
+      },
+      "selection": {
+        "selections": [
+          {
+            "basis": "pooled",
+            "id": "tails"
+          },
+          {
+            "basis": "pooled",
+            "id": "bright_quality"
+          }
+        ]
+      }
+    },
+    "2024": {
+      "context_digest": "b74287a04c8e033a7a6c7ebfc3d03c74512da1fdd293f56bfb6bba7fecf97c42",
+      "plan": {
+        "reason": "dark_quality pooled [2023, 2024]: same=14, opposite=6, ties=0 | bright_sky pooled [2023, 2024]: same=8, opposite=11, ties=1",
+        "tests": [
+          {
+            "direction": "positive",
+            "id": "dark_quality"
+          },
+          {
+            "direction": "negative",
+            "id": "bright_sky"
+          }
+        ]
+      },
+      "selection": {
+        "selections": [
+          {
+            "basis": "pooled",
+            "id": "dark_quality"
+          },
+          {
+            "basis": "pooled",
+            "id": "bright_sky"
+          }
+        ]
+      }
+    },
+    "2025": {
+      "context_digest": "5207893c7fa7407b99c0054c375892e575fce0bd6c309747289e9e2b604b33c7",
+      "plan": {
+        "reason": "ring pooled [2023, 2024, 2025]: same=19, opposite=12, ties=0 | dark_sky pooled [2023, 2024, 2025]: same=12, opposite=16, ties=3",
+        "tests": [
+          {
+            "direction": "positive",
+            "id": "ring"
+          },
+          {
+            "direction": "negative",
+            "id": "dark_sky"
+          }
+        ]
+      },
+      "selection": {
+        "selections": [
+          {
+            "basis": "pooled",
+            "id": "ring"
+          },
+          {
+            "basis": "pooled",
+            "id": "dark_sky"
+          }
+        ]
+      }
+    }
+  },
+  "memory": {
+    "2023": {
+      "context_digest": "c4a917537c01db79b0ccaca81ecdcd24cba3c8eea9acbfe2e4c5d460ffb55a06",
+      "plan": {
+        "reason": "Rank by absolute sign imbalance divided by sqrt(non-tied months).",
+        "tests": [
+          {
+            "direction": "negative",
+            "id": "bright_quality"
+          },
+          {
+            "direction": "positive",
+            "id": "dark_quality"
+          }
+        ]
+      }
+    },
+    "2024": {
+      "context_digest": "9c5f79098b3f59a492ded2a942a1ddeeebede4875162c5504ca56b6975a976ec",
+      "plan": {
+        "reason": "Rank by absolute sign imbalance divided by sqrt(non-tied months).",
+        "tests": [
+          {
+            "direction": "positive",
+            "id": "tails"
+          },
+          {
+            "direction": "negative",
+            "id": "dark_sky"
+          }
+        ]
+      }
+    },
+    "2025": {
+      "context_digest": "6b67187c45edd94938737fe19feb49df2adb252d42e536a583ec60ec0e8a1ea2",
+      "plan": {
+        "reason": "Rank by absolute sign imbalance divided by sqrt(non-tied months).",
+        "tests": [
+          {
+            "direction": "positive",
+            "id": "dark_quality"
+          },
+          {
+            "direction": "positive",
+            "id": "ring"
+          }
+        ]
+      }
+    }
+  },
+  "model": {
+    "2023": {
+      "context_digest": "c4a917537c01db79b0ccaca81ecdcd24cba3c8eea9acbfe2e4c5d460ffb55a06",
+      "plan": {
+        "reason": "\u65e0\u5386\u53f2\u5931\u8d25\u8bb0\u5f55\u53ef\u53c2\u8003\uff1btails\u4e0ecore\u57282023\u5e74\u540c\u5411\u8ba1\u6570\u5360\u4f18(6:3,5:4)\uff0c\u9009\u62e9\u8fd9\u4e24\u4e2a\u53ef\u89e3\u91ca\u7684\u50cf\u7d20\u5206\u6570\u6307\u6807\u505a\u6b63\u5411\u68c0\u9a8c\uff0c\u907f\u514d\u4f7f\u7528\u975e\u72ec\u7acb\u6821\u51c6\u7684ring\u53ca\u4ee3\u7406\u7c7b\u6307\u6807\u3002",
+        "tests": [
+          {
+            "direction": "positive",
+            "id": "tails"
+          },
+          {
+            "direction": "positive",
+            "id": "core"
+          }
+        ]
+      }
+    },
+    "2024": {
+      "context_digest": "6d1cd217ebe7248e5ba7f37c9de9377754e1dc3c512fa886918a63be66cd848d",
+      "plan": {
+        "reason": "core\u4e0etails\u5df2\u6682\u505c\u4e14\u5386\u53f2\u4ec5\u4e0d\u663e\u8457\uff1bring\u57282024\u5e74\u540c\u54118/11\u30012023\u5e744/6\uff0c\u65b9\u5411\u8f83\u7a33\u5b9a\uff0c\u6545\u7ee7\u7eed\u68c0\u9a8cring\u540c\u5411\u3002bright_quality\u4e24\u5e74\u5448\u53cd\u5411\uff082024\u5e749/11\u30012023\u5e746/9\uff09\uff0c\u4e0e\u8d28\u91cf\u4ee3\u7406\u7684\u9884\u671f\u76f8\u53cd\uff0c\u6545\u68c0\u9a8c\u5176\u8d1f\u5411\u3002",
+        "tests": [
+          {
+            "direction": "positive",
+            "id": "ring"
+          },
+          {
+            "direction": "negative",
+            "id": "bright_quality"
+          }
+        ]
+      }
+    },
+    "2025": {
+      "context_digest": "6f782ca5e90483902e52c2fdc2cb06dbb99e69d6b781aee6f063f7b2d0fdce3e",
+      "plan": {
+        "reason": "tails\u548ccore\u57282024\u5e74\u5747\u5448\u6b63\u5411\u4f46\u672a\u8fbe\u663e\u8457\uff0c\u4e14ring\u4e0ebright_quality\u5df2\u88ab\u6682\u505c\uff1b\u7ee7\u7eed\u68c0\u9a8c\u8fd9\u4e24\u4e2a\u672a\u6682\u505c\u4e14\u5386\u53f2\u65b9\u5411\u4e00\u81f4\u7684\u6838\u5fc3\u6307\u6807\uff0c\u4ee5\u79ef\u7d2f\u8de8\u5e74\u8bc1\u636e\u3002",
+        "tests": [
+          {
+            "direction": "positive",
+            "id": "tails"
+          },
+          {
+            "direction": "positive",
+            "id": "core"
+          }
+        ]
+      }
+    }
+  },
+  "model_reasons": "unverified_model_text",
+  "rank": {
+    "2023": {
+      "context_digest": "c4a917537c01db79b0ccaca81ecdcd24cba3c8eea9acbfe2e4c5d460ffb55a06",
+      "plan": {
+        "reason": "Rank by absolute sign imbalance divided by sqrt(non-tied months).",
+        "tests": [
+          {
+            "direction": "negative",
+            "id": "bright_quality"
+          },
+          {
+            "direction": "positive",
+            "id": "dark_quality"
+          }
+        ]
+      }
+    },
+    "2024": {
+      "context_digest": "0d98daf5b462636c834b947685406caf09c287a8db1e5b0f75ec0aa4af1ce9f4",
+      "plan": {
+        "reason": "Rank by absolute sign imbalance divided by sqrt(non-tied months).",
+        "tests": [
+          {
+            "direction": "positive",
+            "id": "dark_quality"
+          },
+          {
+            "direction": "positive",
+            "id": "tails"
+          }
+        ]
+      }
+    },
+    "2025": {
+      "context_digest": "0dac850c8026d4eb7a2d6f6830511840161a091f027c86bc7924db6390aa9576",
+      "plan": {
+        "reason": "Rank by absolute sign imbalance divided by sqrt(non-tied months).",
+        "tests": [
+          {
+            "direction": "positive",
+            "id": "dark_quality"
+          },
+          {
+            "direction": "positive",
+            "id": "ring"
+          }
+        ]
+      }
+    }
+  },
+  "scope": "historical_replay_only"
+}
