@@ -11,8 +11,9 @@ import numpy as np
 from .data import sha256, write_json
 from .deepseek import MODEL, complete
 from .lab_agent import API, ARMS, DECIDE, LIMIT, RESERVE, REVIEW, request, textfield
+from .lab_math import scope
 from .lab_papers import pages, search
-from .lab_stats import compact, experiment
+from .lab_stats import challenge, compact, experiment
 from .survey import digest
 
 NEW = """A previous set of studies converged on filament chirality without measuring it.
@@ -34,7 +35,7 @@ def memory_record(r):
     return {
         "name": r["name"],
         "status": r["status"],
-        "question": r["log"][0]["action"].get("question", "")[:180],
+        "question": str(r["log"][0].get("action", {}).get("question", ""))[:180],
         "lessons": [v.get("error", v.get("metrics")) for v in r["trials"].values()],
     }
 
@@ -81,6 +82,7 @@ def retry(name, parents, source, out, corpus, run, history, call):
     state["sources"] = [{k: h[k] for k in ("id", "page_digest")} for h in hits]
     context = {
         "question": question,
+        "scope": scope(question),
         "papers": [{"page": i, "excerpt": h["excerpt"]} for i, h in enumerate(hits, 1)],
     }
     for stage in ("original", "revised"):
@@ -118,9 +120,11 @@ def retry(name, parents, source, out, corpus, run, history, call):
                 "code"
             ):
                 raise ValueError("unchanged program")
+            trial["scope"] = scope(question)
             trial["metrics"] = compact(run(code))
             if trial["metrics"]["constant"]:
                 raise ValueError("constant")
+            trial["simpler"] = challenge(code, trial["metrics"], run)
         except ValueError as exc:
             trial["error"] = str(exc)[:180]
     valid = {k: t for k, t in state["trials"].items() if "error" not in t}

@@ -93,3 +93,46 @@ def compact(result):
         "wins_losses_ties": [a["wins"], a["losses"], a["ties"]],
         "constant": result["constant"],
     }
+
+
+def simpler_control(code):
+    """Match the smoothing scales in a script but remove object/area selection."""
+    import ast
+
+    scales = set()
+    for expr in ast.walk(ast.parse(code)):
+        if (
+            isinstance(expr, ast.Call)
+            and isinstance(expr.func, ast.Name)
+            and expr.func.id == "gauss"
+            and len(expr.args) == 2
+            and isinstance(expr.args[0], ast.Name)
+            and expr.args[0].id == "z"
+            and isinstance(expr.args[1], ast.Constant)
+            and type(expr.args[1].value) in (int, float)
+            and 0.25 <= expr.args[1].value <= 15
+        ):
+            scales.add(float(expr.args[1].value))
+    if not scales:
+        return "result=std(z[disk])"
+    smoothed = f"gauss(z,{min(scales)})"
+    if len(scales) > 1:
+        smoothed = f"({smoothed}-gauss(z,{max(scales)}))"
+    return f"result=std({smoothed}[disk])"
+
+
+def challenge(code, metrics, run):
+    control = simpler_control(code)
+    scores = compact(run(control))
+
+    def worst(record):
+        return min(record["concordance"], record["blur"])
+
+    return {
+        "control": control,
+        "original": scores["concordance"],
+        "blur": scores["blur"],
+        "control_matches_or_exceeds_minimum": not scores["constant"]
+        and worst(scores) >= worst(metrics),
+        "scope": "development only, descriptive, no object labels",
+    }
