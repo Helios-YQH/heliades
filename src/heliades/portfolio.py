@@ -215,11 +215,10 @@ def check(choice, ctx):
         seen.add(t["id"])
 
 
-def ledger(db):
+def initialize(db):
     db.execute("CREATE TABLE IF NOT EXISTS rounds (year INTEGER PRIMARY KEY, body TEXT, seal TEXT)")
     db.execute("CREATE TABLE IF NOT EXISTS pending (year INTEGER PRIMARY KEY, request TEXT)")
     db.commit()
-    return read_rounds(db)
 
 
 def read_rounds(db):
@@ -243,7 +242,7 @@ def advance(path, year, source, policy, call=None, frozen=None):
     if policy not in POLICIES:
         raise ValueError("unknown policy")
     with sqlite3.connect(path) as db:
-        ledger(db)
+        initialize(db)
         db.execute("BEGIN IMMEDIATE")
         rounds = read_rounds(db)
         if rounds and rounds[0]["policy"] != policy:
@@ -255,6 +254,12 @@ def advance(path, year, source, policy, call=None, frozen=None):
             prior = rounds[year - 2023]
             if prior["batch"] != batch:
                 raise ValueError("source revision needs a separate replay")
+            if frozen is not None and (
+                prior["plan"] != frozen["plan"]
+                or prior["context_digest"] != frozen["context_digest"]
+                or prior.get("selection") != frozen.get("selection")
+            ):
+                raise ValueError("recorded choice changed on resume")
             return prior
         if db.execute("SELECT 1 FROM pending").fetchone():
             raise ValueError("unresolved paid request: check usage before resuming")
@@ -280,7 +285,9 @@ def advance(path, year, source, policy, call=None, frozen=None):
             if frozen["context_digest"] != digest(ctx):
                 raise ValueError("recorded plan belongs to a different input")
             plan = frozen["plan"]
-            if policy == "grounded" and "selection" in frozen:
+            if policy == "grounded":
+                if "selection" not in frozen:
+                    raise ValueError("missing evidence selection")
                 item["selection"] = frozen["selection"]
                 if bind(item["selection"], ctx) != plan:
                     raise ValueError("recorded plan does not match cited evidence")
@@ -318,6 +325,10 @@ def advance(path, year, source, policy, call=None, frozen=None):
             db.execute("BEGIN IMMEDIATE")
             db.execute("DELETE FROM pending WHERE year=?", (year,))
         check(plan, ctx)
+        if frozen is not None and (
+            plan != frozen["plan"] or frozen["context_digest"] != digest(ctx)
+        ):
+            raise ValueError("recorded plan mismatch")
         item["plan"] = plan
         db.execute("INSERT INTO rounds VALUES (?,?,?)", (year, json.dumps(item), digest(item)))
         return item
@@ -366,16 +377,15 @@ def main():
     if args.live and not key:
         parser.error("DEEPSEEK_API_KEY required for live planning")
     choices = json.loads(args.replay.read_text()) if args.replay else {}
+    if args.replay and choices.get("design") != digest(DESIGN):
+        parser.error("incompatible frozen design")
     for policy in POLICIES:
         db = args.directory / f"{policy}.sqlite"
-        choice = (
-            choices[policy][str(args.year)]
-            if args.replay and args.year < 2026 and policy in ("model", "grounded")
-            else None
-        )
-        advance(db, args.year, args.packet, policy, lambda m: complete(key, m), choice)
+        choice = choices[policy][str(args.year)] if args.replay and args.year < 2026 else None
+        client = (lambda m: complete(key, m)) if args.live else None
+        advance(db, args.year, args.packet, policy, client, choice)
         with sqlite3.connect(db) as connection:
-            rounds = ledger(connection)
+            rounds = read_rounds(connection)
         result = summary(rounds)
         write_json(args.directory / f"{policy}.json", {"rounds": rounds, "summary": result})
         print(policy, result["tests"], result["distinct"], rounds[-1]["plan"])
