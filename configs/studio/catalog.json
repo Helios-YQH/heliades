@@ -1,0 +1,15 @@
+{
+  "goal": "Find a falsifiable, portable measurement of solar structure under changing observing conditions. Explore competing causes. Abstention allowed.",
+  "inputs": {
+    "gong": {
+      "confirmation": {
+        "path": "confirmation.npz",
+        "sha256": "bfd97e452c121382d14923a34a3ec863a16ef539d7ec40011779d35170b60465"
+      },
+      "development": {
+        "path": "dev.npz",
+        "sha256": "b4d1c7bcb4738b1158cd881ab39ea9c4f75f25d5feb749cc0d265a88c67f5066"
+      }
+    }
+  }
+}
