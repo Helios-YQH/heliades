@@ -264,3 +264,17 @@ class DiscoveryTest(unittest.TestCase):
         self.assertEqual(
             _concordance(adapter, "custom", "cross_site")["202401"]["effect"], -0.25
         )
+
+    def test_recomputed_conclusion_and_tamper(self):
+        from tools.audit_discovery import signatures
+
+        run(self.config, self.out, actions=ACTIONS)
+        report = self.report()
+        self.assertIn("confirmation", signatures(report))
+        report["conclusion"]["counterexamples"].append("unobserved")
+        with self.assertRaisesRegex(ValueError, "conclusion differs"):
+            signatures(report)
+        report = self.report()
+        report["events"][1]["body"] = {}
+        with self.assertRaisesRegex(ValueError, "changed event"):
+            signatures(report)
