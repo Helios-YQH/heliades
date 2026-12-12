@@ -1,0 +1,26 @@
+{
+  "alpha": 0.016666666666666666,
+  "arm": "research",
+  "confirmation_year": 2025,
+  "direction": "positive",
+  "evidence": [
+    "T1",
+    "T4",
+    "T5"
+  ],
+  "exploration_sha256": "64e212c68d0907f6c5b762134a1f6603d8b293ebce8e5afe3cfdecf4448c14f5",
+  "limitation": "Both fractions are normalized to the same per-frame median, so a shift in the median or overall exposure/contrast could move both fractions together without any real change in the solar scene.",
+  "method": "paired-month-sign-v1",
+  "min_pairs": 6,
+  "question": "Do months with a higher bright-pixel fraction (above 115% of frame median within 0.75 solar radii) also tend to have a higher dark-pixel fraction (below 85% of median)?",
+  "training_counts": {
+    "days": 44,
+    "negative": 6,
+    "positive": 14,
+    "tied": 0,
+    "x": "bright_fraction",
+    "y": "dark_fraction"
+  },
+  "x": "bright_fraction",
+  "y": "dark_fraction"
+}
