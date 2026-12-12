@@ -206,6 +206,52 @@ class DiscoveryTest(unittest.TestCase):
             result, run(self.config, self.out, budget=6000, provider=no_more_calls)
         )
 
+    def test_exhausted_report_recovers_offline_after_export_failure(self):
+        provider = Mock(
+            return_value=(
+                json.dumps(ACTIONS["propose/1"]),
+                {"prompt_tokens": 100, "completion_tokens": 50},
+            )
+        )
+        with (
+            patch("heliades.discovery._write_report", side_effect=OSError("disk full")),
+            self.assertRaisesRegex(OSError, "disk full"),
+        ):
+            run(self.config, self.out, budget=6000, provider=provider)
+        self.assertEqual(self.names()[-1], "finish")
+        self.dev.unlink()
+        self.held.unlink()
+        result = run(self.config, self.out, budget=6000)
+        self.assertEqual(result["status"], "budget_exhausted")
+        self.assertEqual(self.report()["spending"]["calls"], 1)
+        self.assertEqual(provider.call_count, 1)
+
+    def test_confirmation_timeout_keeps_frozen_selection_and_receipts(self):
+        from subprocess import TimeoutExpired
+
+        ledger = self.root / "registry.sqlite"
+        usage = {"prompt_tokens": 100, "completion_tokens": 50}
+        provider = Mock(
+            side_effect=[(json.dumps(step), usage) for step in ACTIONS.values()]
+        )
+        opts = {"budget": 12000, "registry": ledger}
+        run(self.config, self.out, provider=provider, freeze_only=True, **opts)
+        frozen = (self.out / "frozen.json").read_bytes()
+        with (
+            patch(
+                "heliades.validation.subprocess.run",
+                side_effect=TimeoutExpired("worker", 240),
+            ),
+            self.assertRaisesRegex(ValueError, "resume the frozen study"),
+        ):
+            run(self.config, self.out, **opts)
+        self.assertEqual(self.names()[-1], "freeze")
+        self.assertTrue(ledger.exists())
+        self.assertEqual(run(self.config, self.out, **opts)["status"], "criterion_met")
+        self.assertEqual((self.out / "frozen.json").read_bytes(), frozen)
+        self.assertEqual(self.report()["spending"]["calls"], 2)
+        self.assertEqual(self.names().count("confirm"), 1)
+
     def test_freeze_only_and_shared_registry(self):
         ledger = self.root / "registry.sqlite"
         frozen = run(
@@ -278,6 +324,24 @@ class DiscoveryTest(unittest.TestCase):
         report["events"][1]["body"] = {}
         with self.assertRaisesRegex(ValueError, "changed event"):
             signatures(report)
+
+    def test_audit_rebuilds_dependencies_and_counterexamples(self):
+        from tools.audit_discovery import signatures
+
+        run(self.config, self.out, actions=ACTIONS)
+        report = self.report()
+        expected = signatures(report)
+        for key, field, replacement in (
+            ("freeze", "depends_on", ["project"]),
+            ("confirm", "counterexamples", ["invented"]),
+            ("finish", "seal", "changed"),
+        ):
+            changed = self.report()
+            changed["graph"][key][field] = replacement
+            with self.assertRaisesRegex(ValueError, "graph differs"):
+                signatures(changed)
+        del report["graph"]
+        self.assertEqual(signatures(report), expected)
 
     def test_failed_revision_creates_one_repair_branch(self):
         from heliades.research_graph import review

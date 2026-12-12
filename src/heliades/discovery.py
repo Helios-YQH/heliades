@@ -121,6 +121,35 @@ def _write_report(path, value):
         temporary.unlink(missing_ok=True)
 
 
+def _export(journal, out):
+    """Rebuild a completed report from the journal without issuing a model request."""
+    events = journal.events()
+    if events[-1]["name"] != "finish":
+        raise ValueError("incomplete discovery journal")
+    final = events[-1]["body"]
+    records = {event["name"]: event for event in events}
+    evidence = final["confirmation_evidence"]
+    report = {
+        **final,
+        "events": events,
+        "spending": journal.spending(),
+        "graph": research_graph(events),
+    }
+    if evidence:
+        if evidence != records["confirm"]["seal"]:
+            raise ValueError("changed confirmation reference")
+        outcome = records["confirm"]["body"]
+        report["outcome"] = outcome
+        report["conclusion"] = conclusion(records["freeze"]["body"], outcome, evidence)
+    else:
+        report["outcome"] = {
+            "status": final["status"],
+            "reason": final["decision"]["reason"],
+        }
+    _write_report(out / "discovery.json", report)
+    return final
+
+
 def run(
     config_path,
     out,
@@ -161,6 +190,8 @@ def run(
         },
     )
     events = journal.events()
+    if events[-1]["name"] == "finish":
+        return _export(journal, out)
     recorded = {event["name"]: event for event in events}
     last = events[-1]["seal"]
 
@@ -428,7 +459,7 @@ def run(
         outcome = {"status": status, "reason": decision["reason"]}
         evidence = None
 
-    final = step(
+    step(
         "finish",
         lambda: {
             "status": outcome["status"],
@@ -436,14 +467,4 @@ def run(
             "confirmation_evidence": evidence,
         },
     )
-    report = {
-        **final,
-        "outcome": outcome,
-        "events": journal.events(),
-        "spending": journal.spending(),
-    }
-    report["graph"] = research_graph(report["events"])
-    if evidence:
-        report["conclusion"] = conclusion(protocol, outcome, evidence)
-    _write_report(out / "discovery.json", report)
-    return final
+    return _export(journal, out)

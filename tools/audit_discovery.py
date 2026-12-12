@@ -5,21 +5,20 @@ import json
 from pathlib import Path
 
 from heliades.discovery_report import conclusion
+from heliades.research_graph import research_graph
 from heliades.survey import digest
 
 
 def signatures(report):
     events = report["events"]
-    previous = None
-    checked = {}
-    for index, event in enumerate(events):
-        name, body = event["name"], event["body"]
-        if name in checked or digest([index, previous, name, body]) != event["seal"]:
-            raise ValueError("changed event chain")
-        checked[name] = event
-        previous = event["seal"]
+    graph = research_graph(events)
+    # Older journals predate the graph export. Verify every graph that is present.
+    if "graph" in report and report["graph"] != graph:
+        raise ValueError("research graph differs from journal")
+    checked = {event["name"]: event for event in events}
     if (
-        events[-1]["name"] != "finish"
+        not events
+        or events[-1]["name"] != "finish"
         or checked["project"]["body"]["type"] != "discovery-v1"
     ):
         raise ValueError("incomplete discovery project")
