@@ -1,0 +1,58 @@
+{
+  "decide/1": {
+    "action": "revise",
+    "reason": "Both candidates underperform baseline; test a blur-invariant statistic on aligned data to separate real structure from degradation."
+  },
+  "decide/2": {
+    "action": "abstain",
+    "reason": "Both candidates underperform the bandpass baseline (negative effects, 0/3 and 0/5 wins); no revision available, so neither is confirmable."
+  },
+  "propose/1": {
+    "proposals": [
+      {
+        "alternative": "Any apparent cross-site ordering is chance or driven by the fixed bandpass baseline rather than real structure.",
+        "parameters": {
+          "formula": "g=grad(z)\nresult=mean(g[disk])"
+        },
+        "question": "Does a gradient-magnitude statistic rank within-month dates consistently across two GONG sites above the bandpass baseline?",
+        "reference": "2309.09591v1#p6",
+        "study": "cross_site"
+      },
+      {
+        "alternative": "Blur destroys the ranking, so the statistic is no better than the fixed baseline.",
+        "parameters": {
+          "formula": "result=quantile(z[disk],0.9)"
+        },
+        "question": "Does a high-quantile contrast statistic retain cross-site ranking after one-site blur better than the bandpass baseline?",
+        "reference": "2402.15407v1#p4",
+        "study": "blur_robustness"
+      }
+    ]
+  },
+  "propose/2": {
+    "proposals": [
+      {
+        "alternative": "Any apparent cross-site ordering is chance or driven by the fixed bandpass baseline rather than real structure.",
+        "parameters": {
+          "formula": "g=grad(z)\nresult=mean(g[disk])"
+        },
+        "question": "Does a blur-invariant gradient-magnitude statistic rank within-month dates consistently across two GONG sites above the bandpass baseline?",
+        "reference": "2309.09591v1#p6",
+        "study": "cross_site"
+      },
+      {
+        "alternative": "Blur destroys the ranking, so the statistic is no better than the fixed baseline.",
+        "parameters": {
+          "formula": "result=quantile(z[disk],0.9)"
+        },
+        "question": "Does a high-quantile contrast statistic retain cross-site ranking after one-site blur better than the bandpass baseline?",
+        "reference": "2402.15407v1#p4",
+        "study": "blur_robustness"
+      }
+    ]
+  },
+  "search": {
+    "query": "H-alpha solar survey repeatability image degradation cross-site concordance",
+    "reason": "Need literature on repeatable structure metrics in H-alpha surveys and on image degradation as a competing explanation, to design a falsifiable held-out test."
+  }
+}

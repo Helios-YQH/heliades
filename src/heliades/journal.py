@@ -9,6 +9,10 @@ from pathlib import Path
 from .survey import digest
 
 
+class BudgetExhausted(ValueError):
+    """No new provider call fits in the remaining budget."""
+
+
 class Journal:
     """One immutable design, ordered milestones and paid calls per project.
 
@@ -121,7 +125,7 @@ class Journal:
                 v["reserved"] if v["cost"] is None else v["cost"] for v in receipts.values()
             )
             if spent + reserve > self.cap:
-                raise ValueError("project budget exhausted")
+                raise BudgetExhausted("project budget exhausted")
             db.execute(
                 "INSERT INTO calls VALUES (?,?,?,NULL,NULL,?)",
                 (name, req, reserve, digest([name, req, reserve, None, None])),

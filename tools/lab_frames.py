@@ -66,6 +66,10 @@ def read_frame(path, stamp, site, checksum):
 def prepare(folder, split, out):
     days, path, sites, hour = ROOTS[split]
     pins = json.loads((CFG / path).read_text())
+    prepare_pairs(folder, split, out, pins, days, sites, hour)
+
+
+def prepare_pairs(folder, split, out, pins, days, sites, hour):
     dates, images, quality, offsets = [], [], [], []
     seen = set()
     for d in days:

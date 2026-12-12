@@ -1,0 +1,135 @@
+"""Freeze consumption by input digest before dispatching an independent evaluator."""
+
+import json
+import sqlite3
+import subprocess
+import sys
+from contextlib import closing
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from .solar_discovery import SolarStudies
+from .survey import digest
+
+
+def reserve(path, protocol):
+    # A crash can retry the same hypothesis, never switch it after unblinding.
+    signature = digest([protocol["plan"], protocol["rule"]])
+    packet = protocol["confirmation_sha256"]
+    with closing(sqlite3.connect(path, timeout=20)) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        db.execute(
+            "CREATE TABLE IF NOT EXISTS consumed (packet TEXT PRIMARY KEY, plan TEXT)"
+        )
+        db.execute("INSERT OR IGNORE INTO consumed VALUES (?, ?)", (packet, signature))
+        saved = db.execute(
+            "SELECT plan FROM consumed WHERE packet=?", (packet,)
+        ).fetchone()
+        if saved != (signature,):
+            raise ValueError(
+                "confirmation packet already reserved for another protocol"
+            )
+
+
+def evaluate(config_path, inputs, protocol):
+    """Compare the frozen contract with the installed measurement implementation."""
+    studies = SolarStudies(config_path, inputs)
+    plan = protocol["plan"]
+    study = plan["study"]
+    if (
+        protocol["rule"] != studies.rule(study)
+        or protocol["confirmation_sha256"] != studies.checksum(study, "confirmation")
+        or studies.parameters(study, plan["parameters"]) != plan["parameters"]
+    ):
+        raise ValueError("confirmation contract changed since freeze")
+    data = studies.independent(study)
+    try:
+        return studies.evaluate(plan, data, confirm=True)
+    except (ValueError, ArithmeticError) as exc:
+        return {"status": "measurement_failed", "error": str(exc)[:180]}
+
+
+def explore_image(config_path, inputs, candidate):
+    # Include only the development file and its checksum. Never send the full catalog.
+    payload = {"gong": {"development": inputs["gong"]["development"]}}
+    return _worker(config_path, payload, candidate, confirmation=False)
+
+
+def validate(config_path, inputs, protocol):
+    return _worker(config_path, inputs, protocol, confirmation=True)
+
+
+def _worker(config_path, inputs, task, *, confirmation):
+    # The child gets no provider, model history, environment secrets or inherited stdin.
+    payload = [str(config_path.resolve()), inputs, task, confirmation]
+    with TemporaryDirectory() as directory:
+        try:
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "-I",
+                    "-c",
+                    (
+                        "import runpy, sys; sys.path.insert(0, sys.argv[1]); "
+                        "runpy.run_module('heliades.validation', run_name='__main__')"
+                    ),
+                    str(Path(__file__).resolve().parents[1]),
+                ],
+                cwd=directory,
+                input=json.dumps(payload, allow_nan=False),
+                env={"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"},
+                text=True,
+                capture_output=True,
+                timeout=240,
+                check=True,
+            )
+        except subprocess.TimeoutExpired:
+            if not confirmation:
+                return {
+                    "status": "measurement_failed",
+                    "error": "development program timed out",
+                }
+            raise ValueError(
+                "confirmation timed out, resume the frozen study"
+            ) from None
+        except subprocess.CalledProcessError as exc:
+            if not confirmation and exc.returncode < 0:
+                return {
+                    "status": "measurement_failed",
+                    "error": "development worker interrupted",
+                }
+            raise ValueError(
+                "measurement worker failed, check installation and packets"
+            ) from None
+    record = json.loads(result.stdout)
+    if "invalid" in record:
+        raise ValueError(record["invalid"])
+    return record
+
+
+if __name__ == "__main__":
+    path, inputs, task, confirmation = json.load(sys.stdin)
+    if sys.platform == "linux":
+        import resource
+
+        for limit, cap in (
+            (resource.RLIMIT_AS, 4 * 1024**3),
+            (resource.RLIMIT_CPU, 210),
+            (resource.RLIMIT_CORE, 0),
+        ):
+            _, hard = resource.getrlimit(limit)
+            bound = cap if hard == resource.RLIM_INFINITY else min(cap, hard)
+            resource.setrlimit(limit, (bound, bound))
+    try:
+        if confirmation:
+            record = evaluate(Path(path), inputs, task)
+        else:
+            studies = SolarStudies(Path(path), inputs)
+            development = studies.development(task["study"])
+            try:
+                record = studies.evaluate(task, development)
+            except (ValueError, ArithmeticError) as exc:
+                record = {"status": "measurement_failed", "error": str(exc)[:180]}
+    except (OSError, KeyError, ValueError, ImportError) as error:
+        record = {"invalid": str(error)}
+    print(json.dumps(record, allow_nan=False))
