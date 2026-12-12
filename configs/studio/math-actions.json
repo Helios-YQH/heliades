@@ -1,0 +1,68 @@
+[
+  {
+    "op": "open",
+    "id": "cyclic",
+    "question": "How many labelled circular binary strings avoid 111?",
+    "alternative": "Closing the endpoints changes more than initial conditions.",
+    "reason": "Try a tribonacci recurrence on a ring."
+  },
+  {
+    "op": "open",
+    "id": "both",
+    "parent": "cyclic",
+    "question": "What if both 000 and 111 are forbidden?",
+    "alternative": "Complement symmetry might just halve the count.",
+    "reason": "Use a second constraint to test transfer."
+  },
+  {
+    "op": "batch",
+    "reason": "Compare exhaustive counts before guessing recurrences.",
+    "jobs": [
+      {
+        "id": "cyclic",
+        "files": {
+          "main.py": "def valid(i,n):\n s=bin(i)[2:].zfill(n)\n return '111' not in s+s[:2]\nresult=[sum(valid(i,int(n)) for i in range(1<<int(n))) for n in data['n']]"
+        }
+      },
+      {
+        "id": "both",
+        "files": {
+          "main.py": "def valid(i,n):\n s=bin(i)[2:].zfill(n)\n return all(t not in s+s[:2] for t in ('111','000'))\nresult=[sum(valid(i,int(n)) for i in range(1<<int(n))) for n in data['n']]"
+        }
+      }
+    ]
+  },
+  {
+    "op": "run",
+    "id": "both",
+    "reason": "A Fibonacci guess fails at n=6. Search integer recurrences on n=3..12 using small coefficients.",
+    "files": {
+      "main.py": "v=[6,6,10,20,28,46,78,122,198,324]\nresult=[]\nfor k in range(1,5):\n for j in range(7**k):\n  c=[(j//7**i)%7-3 for i in range(k)]\n  if all(sum(c[i]*v[m-i-1] for i in range(k))==v[m] for m in range(k,len(v))): result.append(c)"
+    }
+  },
+  {
+    "op": "run",
+    "id": "both",
+    "reason": "Check both recurrences by counting closed walks on adjacent-bit states through n=60 without enumeration.",
+    "files": {
+      "walks.py": "def trace(n,ban):\n ans=0\n for start in range(4):\n  counts=[int(i==start) for i in range(4)]\n  for step in range(n):\n   nxt=[0]*4\n   for i in range(4):\n    for j in (2*i,2*i+1):\n     if j not in ban: nxt[j%4]+=counts[i]\n   counts=nxt\n  ans+=counts[start]\n return ans",
+      "main.py": "result=[]\nfor seed,coef,ban in [([7,11,21],[1,1,1],[7]),([6,6,10,20],[0,1,2,1],[0,7])]:\n a=seed.copy()\n while len(a)<58: a.append(sum(a[-i-1]*v for i,v in enumerate(coef)))\n result.append({'mismatch':[n for n in range(3,61) if trace(n,ban)!=a[n-3]],'n60':a[-1]})"
+    }
+  },
+  {
+    "op": "close",
+    "id": "cyclic",
+    "reason": "Transfer check agrees.",
+    "lesson": "Forbid 111 alone: tribonacci starting 7,11,21 for n=3,4,5."
+  },
+  {
+    "op": "close",
+    "id": "both",
+    "reason": "Recurrence coefficients recovered, independently checked to n=60.",
+    "lesson": "Forbid both: a(n)=a(n-2)+2a(n-3)+a(n-4). Trace recurrence via characteristic polynomial."
+  },
+  {
+    "op": "finish",
+    "reason": "No mismatches against closed walks n=3..60. Needs proof, no novelty claim."
+  }
+]

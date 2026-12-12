@@ -4,6 +4,7 @@ import json
 import os
 import re
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from pathlib import Path
 from urllib.parse import urlencode
@@ -12,7 +13,8 @@ from urllib.request import urlopen
 from . import deepseek, lab_papers
 from .data import sha256
 from .journal import Journal, BudgetExhausted
-from .solar_discovery import SolarStudies, _read_gong
+from .solar_discovery import SolarStudies
+from .validation import explore_image
 from .survey import digest
 from .workspace import execute
 
@@ -31,6 +33,10 @@ disk mask, gauss(z,sigma), std, mean, quantile, abs. First study tests monthly
 ordering above chance, others compare to bandpass std before or after blur.
 {"op":"close","id":"slug","lesson":"evidence, limitations, when to revisit"}
 {"op":"finish","reason":"abstain or summarize; require independent confirmation"}
+Optionally add "nominate":"turn/N" to finish for one measured GONG turn.
+{"op":"batch","reason":"...","jobs":[{"id":"one","files":{"main.py":"result=1"}},
+{"id":"two","files":{"main.py":"result=2"}}]} runs two different active topics in parallel.
+{"op":"recall","id":"slug","turn":"turn/N"} reviews previous code and results.
 Use remaining turns to allocate research across branches and reuse failures."""
 
 
@@ -67,7 +73,10 @@ def snapshot(events):
         elif a["op"] == "close":
             topics[key]["state"] = "closed"
             lessons.append({"id": key, "lesson": a["lesson"], "event": e["name"]})
-        elif key in topics:
+        elif a["op"] == "batch":
+            for job in a["jobs"]:
+                topics[job["id"]]["turns"] += 1
+        elif a["op"] != "finish" and key in topics:
             topics[key]["turns"] += 1
     return topics, lessons
 
@@ -77,6 +86,8 @@ class Studio:
                  papers=None, online=False, live=False, domain="numeric"):
         import numpy as np
         self.folder, self.packet, self.papers = folder, packet, papers
+        if type(online) is not bool or type(live) is not bool or domain not in ("numeric", "gong"):
+            raise ValueError("invalid mode")
         if type(turns) is not int or not 1 <= turns <= 100 or not 1 <= len(goal) <= 900:
             raise ValueError("check goal and turn cap")
         with np.load(packet, allow_pickle=False) as arrays:
@@ -103,29 +114,57 @@ class Studio:
             status = "finished"
         elif remaining <= 0:
             status = "turn_limit"
-        elif self.live and self.log.spending()["paid_micro_usd"] + 6000 > self.log.cap:
+        elif (self.live and self.log.spending()["calls"] < len(events)
+              and self.log.spending()["paid_micro_usd"] + 6000 > self.log.cap):
             status = "budget_limit"
         return dict(status=status, remaining=remaining, seal=last["seal"], topics=topics,
                     lessons=lessons, spending=self.log.spending())
 
     def prompt(self, events):
         state = self.context(events)
-        short = lambda obj, n: json.dumps(obj, ensure_ascii=True, sort_keys=True)[:n]
+
+        def short(obj, n):
+            return json.dumps(obj, ensure_ascii=False, sort_keys=True)[:n]
+
         summary = {k: [v["state"], v["turns"], v["question"][:100]] for k, v in state["topics"].items()}
         body = dict(goal=self.design["goal"], domain=self.design["domain"],
                     arrays=self.design["schema"], remaining=state["remaining"],
+                    next_turn=len(events), measured=[e["name"] for e in events[1:]
+                        if e["body"]["output"].get("status") == "measured"],
                     topics=summary, prior=short(self.design["memory"], 1000),
                     lessons=short(state["lessons"][-3:], 850),
                     online=self.design["online"], local=bool(self.papers),
                     recent=[short(e["body"]["output"], 1200) for e in events[1:][-2:]],
-                    last=short(events[-1]["body"]["action"], 1100) if len(events)>1 else None)
-        return [{"role": "system", "content": RULES},
-                {"role": "user", "content": json.dumps(body, ensure_ascii=False)}]
+                    last=short(events[-1]["body"]["action"], 1100) if len(events) > 1 else None)
+        messages = [{"role": "system", "content": RULES}, {"role": "user"}]
+        for drop in ("", "prior", "last", "lessons"):
+            body.pop(drop, None)
+            messages[1]["content"] = json.dumps(body, ensure_ascii=False)
+            if len(json.dumps(messages).encode()) < 11400:
+                return messages
+        raise ValueError("reduce packet or topic metadata")
 
-    def perform(self, a, topics):
+    def perform(self, a, topics, events):
         field(a, "reason")
         op = field(a, "op")
+        if op != a["op"]:
+            raise ValueError("noncanonical action")
+        if op == "batch":
+            jobs = a.get("jobs")
+            if (not isinstance(jobs, list) or len(jobs) != 2
+                    or any(not isinstance(j, dict) or not isinstance(j.get("id"), str)
+                           or topics.get(j["id"], {}).get("state") != "active" for j in jobs)
+                    or jobs[0]["id"] == jobs[1]["id"]):
+                raise ValueError("need two different active topics")
+            def run_job(job):
+                return self.perform(dict(op="run", reason=a["reason"], id=job["id"],
+                                         files=job.get("files")), topics, events)
+            with ThreadPoolExecutor(2) as pool:
+                return {"branches": dict(zip([j["id"] for j in jobs], pool.map(run_job, jobs)))}
         if op == "finish":
+            if "nominate" in a and not any(e["name"] == a["nominate"] and
+                    e["body"]["output"].get("status") == "measured" for e in events[1:]):
+                raise ValueError("nominate a successful measured event")
             return {"status": "exploratory_only"}
         key = field(a, "id", 36)
         if not re.fullmatch("[a-z][a-z0-9_-]*", key) or a["id"] != key or op != a["op"]:
@@ -141,6 +180,12 @@ class Studio:
             raise ValueError("topic not active")
         if op == "close":
             return {"lesson": field(a, "lesson")}
+        if op == "recall":
+            turn = field(a, "turn")
+            for e in events[1:]:
+                if e["name"] == turn and e["body"]["action"].get("op") != "recall":
+                    return {"history": e["body"], "source": e["seal"]}
+            raise ValueError("no original turn")
         if op == "search":
             query = field(a, "query", 180)
             if a.get("source") == "arxiv" and self.design["online"]:
@@ -157,10 +202,13 @@ class Studio:
             if study not in ("cross_site", "repeatability", "blur_robustness"):
                 raise ValueError("unregistered test")
             adapter = SolarStudies(self.packet, {})
-            data = _read_gong(self.packet, self.design["sha256"])
-            data["sha256"] = self.design["sha256"]
-            params = adapter.parameters(study, {"formula": field(a, "formula", 1200)})
-            return adapter.evaluate({"study": study, "parameters": params}, data)
+            formula = field(a, "formula", 1200)
+            if formula != a["formula"] or study != a["study"]:
+                raise ValueError("remove extra surrounding whitespace")
+            params = adapter.parameters(study, {"formula": formula})
+            inputs = {"gong": {"development": {"path": self.packet.name,
+                                               "sha256": self.design["sha256"]}}}
+            return explore_image(self.packet, inputs, {"study": study, "parameters": params})
         raise ValueError("unsupported action")
 
     def step(self, action=None, *, seal=None, provider=None):
@@ -177,11 +225,15 @@ class Studio:
                 action = json.loads(receipt["text"])
             except ValueError:
                 action = None
-        if not isinstance(action, dict):
+        try:
+            json.dumps(action, allow_nan=False)
+        except (ValueError, TypeError):
+            action = None
+        if not isinstance(action, dict) or len(json.dumps(action)) > 60000:
             action = {"op": "invalid"}
         try:
-            output = self.perform(action, state["topics"])
-        except (ValueError, OSError, ArithmeticError, ET.ParseError) as exc:
+            output = self.perform(action, state["topics"], events)
+        except (ValueError, TypeError, OSError, ArithmeticError, ET.ParseError) as exc:
             output = {"error": str(exc)[:300]}
         self.log.append(name, {"action": action, "output": output}, seal)
         return output
@@ -213,7 +265,10 @@ class Studio:
         protocol = dict(plan=plan, rule=studies.rule(plan["study"]),
                         development_evidence=event["seal"], decision=report["seal"],
                         confirmation_sha256=studies.checksum(plan["study"], "confirmation"))
-        ledger = Journal(self.folder / "confirmation.sqlite",
+        dbpath = self.folder / "confirmation.sqlite"
+        if not freeze_only and not dbpath.exists():
+            raise ValueError("freeze the plan before confirmation")
+        ledger = Journal(dbpath,
                          dict(protocol=protocol, registry=str(registry.resolve())))
         events = ledger.events()
         if freeze_only:
@@ -239,11 +294,16 @@ def main(argv=None):
     params = json.loads(args.project.read_text())
     root = args.project.parent
     packet = root / params.pop("packet")
+    if "previous" in params:
+        prior = json.loads((root / params.pop("previous")).read_text())
+        params["memory"] = [{"source": prior["seal"], **v} for v in prior["lessons"]]
     if "papers" in params:
         path = root / params["papers"]
         params["papers"] = (path.parent, json.loads(path.read_text()))
     studio = Studio(args.folder, packet, **params)
     if args.step:
+        if studio.live:
+            p.error("external actions require live=false")
         data = json.loads(args.step.read_text())
         studio.step(data["action"], seal=data["seal"])
     if args.auto:
