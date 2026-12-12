@@ -2,10 +2,14 @@
 
 import argparse
 import json
+import os
+from functools import partial
 from pathlib import Path
 
 from .data import inspect_manifest
+from .deepseek import MAX_TURNS, complete
 from .fixtures import generate
+from .research import run_research
 from .runner import run_baseline
 from .smoke import evaluate
 
@@ -33,6 +37,12 @@ def main(argv=None):
     gong = commands.add_parser("inspect-gong", help="decode and inspect public GONG science FITS")
     gong.add_argument("--manifest", required=True, type=Path)
 
+    research = commands.add_parser("research", help="run the bounded DeepSeek exploration pilot")
+    research.add_argument("--manifest", required=True, type=Path)
+    research.add_argument("--out", required=True, type=Path)
+    research.add_argument("--max-turns", type=int, default=6,
+                          help=f"maximum paid requests, capped at {MAX_TURNS}")
+
     args = parser.parse_args(argv)
     try:
         if args.command == "generate-smoke":
@@ -51,6 +61,14 @@ def main(argv=None):
             result = {"results": str(args.out / "runs" / "smoke.json"), "checks": summary["checks"]}
             print(json.dumps(result))
             return 0 if all(summary["checks"].values()) else 1
+        elif args.command == "research":
+            key = os.environ.get("DEEPSEEK_API_KEY")
+            if not key:
+                raise ValueError("DEEPSEEK_API_KEY is required")
+            record = run_research(args.manifest, args.out, partial(complete, key), args.max_turns)
+            print(json.dumps({"status": record["status"], "out": str(args.out),
+                              "estimated_peak_usd": record["estimated_peak_usd"]}))
+            return 0 if record["status"] == "finished" else 1
         else:
             from .gong import inspect_gong
 
