@@ -56,10 +56,13 @@ def digest(value):
 def cohort(path, year):
     if year not in (2023, 2024, 2025):
         raise ValueError("unregistered year")
-    records = json.loads(path.read_text())
-    if len(records) != 24:
-        raise ValueError("expected all 24 prespecified date slots including misses")
-    expected = {f"{year}-{month:02}-{day:02}" for month in range(1, 13) for day in (2, 17)}
+    return validate_slots(json.loads(path.read_text()), year, 12)
+
+
+def validate_slots(records, year, months):
+    if len(records) != 2 * months:
+        raise ValueError("expected all prespecified date slots including misses")
+    expected = {f"{year}-{month:02}-{day:02}" for month in range(1, months + 1) for day in (2, 17)}
     if {r["date"] for r in records} != expected:
         raise ValueError("cohort dates do not match split")
     rows = []
@@ -98,6 +101,10 @@ def check_pair(x, y):
 
 def measure(rows, x, y):
     check_pair(x, y)
+    return paired_counts(rows, x, y)
+
+
+def paired_counts(rows, x, y):
     grouped = defaultdict(list)
     for r in rows:
         grouped[r["date"][:7]].append(r)
