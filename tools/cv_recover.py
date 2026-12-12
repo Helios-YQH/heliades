@@ -1,4 +1,4 @@
-"""Offline diagnostics only. Never eligible for selection."""
+"""Offline interface audit. The second pass remeasures scripts independently."""
 
 import json
 import sys

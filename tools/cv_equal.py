@@ -29,6 +29,7 @@ def compare_equal(folder, config):
         "agent": trial,
         "compact24": control,
         "paired": compare(trial, control),
+        "posthoc_full_width": score(data, reference="radial_symmetric"),
     }
 
 
