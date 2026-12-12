@@ -1,0 +1,104 @@
+"""Sample aligned GONG H-alpha site pairs using timestamps only."""
+
+import argparse
+import hashlib
+import json
+import re
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+from pathlib import Path
+from urllib.request import urlopen
+
+BASE = "https://gong2.nso.edu/HA/haf"
+DAYS = [
+    f"{year}{month:02}{day:02}"
+    for year in range(2021, 2026)
+    for month in range(1, 13)
+    for day in (5, 12, 19, 26)
+]
+
+
+def read(url):
+    for attempt in range(3):
+        try:
+            with urlopen(url, timeout=40) as stream:
+                payload = stream.read(15_000_001)
+            if len(payload) > 15_000_000:
+                raise ValueError("unexpected file size")
+            return payload
+        except OSError:
+            if attempt == 2:
+                raise
+            time.sleep(2**attempt)
+
+
+def choose(day, listing):
+    names = re.findall('href="(' + day + r'\d{6}[LU]h\.fits\.fz)"', listing)
+    if not re.search(day + r"\d{6}[A-Z]h\.fits\.fz", listing):
+        raise ValueError("unrecognized or empty directory")
+    offsets = {"L": [], "U": []}
+    for name in names:
+        t = datetime.strptime(name[:14], "%Y%m%d%H%M%S")
+        dt = (t.hour - 6) * 3600 + t.minute * 60 + t.second
+        if abs(dt) <= 2700:
+            offsets[name[14]].append((dt, name))
+    options = [
+        (max(abs(a), abs(b)), abs(a - b), x, y)
+        for a, x in offsets["L"]
+        for b, y in offsets["U"]
+        if abs(a - b) <= 60
+    ]
+    return list(min(options)[2:]) if options else []
+
+
+def fetch(folder, day, pin=None):
+    base = f"{BASE}/{day[:6]}/{day}/"
+    slot = folder / f"{day}.json"
+    if pin is None and slot.exists():
+        pin = json.loads(slot.read_text())
+    names = choose(day, read(base).decode()) if pin is None else list(pin)
+    hashes = {}
+    for name in names:
+        if not re.fullmatch(day + r"\d{6}[LU]h\.fits\.fz", name):
+            raise ValueError("invalid archive name")
+        path = folder / name
+        if not path.exists():
+            blob = read(base + name)
+            if not blob.startswith(b"SIMPLE"):
+                raise ValueError("not FITS")
+            tmp = path.with_suffix(".part")
+            tmp.write_bytes(blob)
+            tmp.replace(path)
+        hashes[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        if pin is not None and hashes[name] != pin[name]:
+            raise ValueError("changed FITS")
+    slot.write_text(json.dumps(hashes))
+    return hashes
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("folder", type=Path)
+    p.add_argument("--pins", type=Path)
+    args = p.parse_args()
+    args.folder.mkdir(exist_ok=True, parents=True)
+    pins = json.loads(args.pins.read_text()) if args.pins else None
+
+    def job(day):
+        try:
+            fetch(args.folder, day, pins[day] if pins is not None else None)
+        except (OSError, ValueError) as exc:
+            print(day, str(exc)[:120], flush=True)
+            return False
+        return True
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        done = list(pool.map(job, DAYS))
+    if not all(done):
+        raise SystemExit("incomplete archive, resume with same command")
+    print("pairs", sum(bool(json.loads((args.folder / f"{d}.json").read_text())) for d in DAYS))
+
+
+if __name__ == "__main__":
+    main()
