@@ -14,7 +14,7 @@ import numpy as np
 from .data import sha256
 from .survey import digest
 
-SPLITS = {"dev": (2021, 2022), "select": (2023,), "test": (2024, 2025)}
+SPLITS = {"dev": (2021, 2022), "select": (2023,), "test": (2024, 2025), "extension": (2026,)}
 Y, X = np.indices((96, 96))
 RADIUS = np.hypot(X - 47.5, Y - 47.5)
 MASK = RADIUS <= 45
@@ -55,7 +55,10 @@ def load_frame(path, site, expected):
 def packet(folder, pins, split):
     """Pairing uses headers, never pixel quality. Discard singleton months before evaluation."""
     dates = [
-        f"{y}{m:02}{d:02}" for y in SPLITS[split] for m in range(1, 13) for d in (5, 12, 19, 26)
+        f"{y}{m:02}{d:02}"
+        for y in SPLITS[split]
+        for m in range(1, 12 if y == 2026 else 13)
+        for d in (5, 12, 19, 26)
     ]
     active = [d for d in dates if pins[d]]
     groups = defaultdict(list)
@@ -134,13 +137,16 @@ def features(script, images):
 
 
 def baseline(name, images):
-    if name in ("radial", "radial_symmetric"):
+    if name in ("radial", "radial_symmetric", "compact24"):
         # Remove the azimuthal background on each image, then pool antipodes if requested.
         residual = images.copy()
         bins = RADIUS.astype(int)
         for r in range(45):
             idx = bins == r
             residual[:, idx] -= np.median(residual[:, idx], axis=1)[:, None]
+        if name == "compact24":
+            grid = residual.reshape(-1, 6, 16, 8, 12).mean(axis=(2, 4)).reshape(-1, 48)
+            return (grid[:, :24] + grid[:, ::-1][:, :24]) / 2
         if name == "radial_symmetric":
             residual = (residual + residual[:, ::-1, ::-1]) / 2
         return residual[:, MASK]

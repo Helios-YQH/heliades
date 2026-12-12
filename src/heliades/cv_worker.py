@@ -17,7 +17,7 @@ def compute(script, images):
         vm = quickjs.Context()
         vm.set_memory_limit(16 * 1024**2)
         vm.set_max_stack_size(128 * 1024)
-        vm.set_time_limit(0.12)
+        vm.set_time_limit(0.4)
         js = (
             """'use strict';
 globalThis.Date=undefined; Math.random=undefined;

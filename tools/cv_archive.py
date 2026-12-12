@@ -19,6 +19,9 @@ DAYS = [
 ]
 
 
+EXTRA = [f"2026{m:02}{d:02}" for m in range(1, 12) for d in (5, 12, 19, 26)]
+
+
 def read(url):
     for attempt in range(3):
         try:
@@ -81,9 +84,14 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
     p.add_argument("--pins", type=Path)
+    p.add_argument("--extension", action="store_true")
     args = p.parse_args()
+    dates = EXTRA if args.extension else DAYS
     args.folder.mkdir(exist_ok=True, parents=True)
     pins = json.loads(args.pins.read_text()) if args.pins else None
+
+    if pins is not None and set(pins) != set(dates):
+        p.error("wrong archive schedule")
 
     def job(day):
         try:
@@ -94,10 +102,10 @@ def main():
         return True
 
     with ThreadPoolExecutor(max_workers=6) as pool:
-        done = list(pool.map(job, DAYS))
+        done = list(pool.map(job, dates))
     if not all(done):
         raise SystemExit("incomplete archive, resume with same command")
-    print("pairs", sum(bool(json.loads((args.folder / f"{d}.json").read_text())) for d in DAYS))
+    print("pairs", sum(bool(json.loads((args.folder / f"{d}.json").read_text())) for d in dates))
 
 
 if __name__ == "__main__":

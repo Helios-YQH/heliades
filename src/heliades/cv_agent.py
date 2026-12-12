@@ -55,7 +55,7 @@ def load_pins(root, split):
     dates = [
         f"{year}{month:02}{day:02}"
         for year in SPLITS[split]
-        for month in range(1, 13)
+        for month in range(1, 12 if year == 2026 else 13)
         for day in (5, 12, 19, 26)
     ]
     return {d: json.loads((root / f"{d}.json").read_text()) for d in dates}

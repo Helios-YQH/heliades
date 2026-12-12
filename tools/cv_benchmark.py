@@ -104,6 +104,11 @@ def prepare(folder, proposals, out):
 def replay(folder, registered, out):
     proposals = json.loads((registered / "scripts.json").read_text())
     expected = json.loads((registered / "seal.json").read_text())
+    pins = json.loads((registered / "pins.json").read_text())
+    for split in ("dev", "select", "test"):
+        current = load_pins(folder, split)
+        if any(pins.get(k) != v for k, v in current.items()):
+            raise ValueError("archive metadata does not match frozen pins")
     dev = inputs(folder, "dev")
     if proposals["source"] != dev["source"]:
         raise ValueError("development input changed")

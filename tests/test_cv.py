@@ -136,3 +136,58 @@ class VisionTests(unittest.TestCase):
             self.assertNotIn("best_script", ctr[-1][-1]["content"])
             self.assertEqual(revise(name, record, data, Path(directory), call), result)
             self.assertEqual(len(ctr), 3)
+
+    def test_compact_grid_is_symmetric_and_24d(self):
+        from heliades.cv import baseline
+
+        a = self.np.random.default_rng(9).normal(size=(3, 96, 96))
+        x = baseline("compact24", a)
+        self.assertEqual(x.shape, (3, 24))
+        self.np.testing.assert_allclose(x, baseline("compact24", a[:, ::-1, ::-1]), atol=1e-12)
+        self.assertGreater(x.std(), 0.0)
+
+    def test_missing_pair_and_mismatched_dates_rejected(self):
+        from heliades.cv import packet
+        from tools.cv_archive import EXTRA
+
+        pins = {k: {} for k in EXTRA}
+        pins["20260105"] = {"20260105060000Lh.fits.fz": "1"}
+        with self.assertRaisesRegex(ValueError, "incomplete pair"):
+            packet(None, pins, "extension")
+        pins["20260105"]["20260112060000Uh.fits.fz"] = "2"
+        with self.assertRaisesRegex(ValueError, "wrong date"):
+            packet(None, pins, "extension")
+
+    def test_vm_local_width_and_global_isolation(self):
+        from heliades.cv import features
+
+        got = features(
+            "let n=96;globalThis.count=(globalThis.count||0)+1;return [n,count];", self.frames
+        )
+        self.assertEqual(got.tolist(), [[96, 1], [96, 1]])
+
+    def test_first_pass_runs_successful_code_before_freeze(self):
+        from heliades.cv_agent import run_arm
+
+        reqs = []
+
+        def call(messages):
+            reqs.append(messages)
+            choice = (
+                {"action": "try", "hypothesis": "test", "script": "return [p[2440],p[3865]];"}
+                if len(reqs) == 1
+                else {"action": "freeze", "id": "T1", "limitation": "synthetic data"}
+            )
+            return json.dumps(choice), {"prompt_tokens": 20, "completion_tokens": 10}
+
+        data = {
+            "images": self.np.stack([self.frames] * 2, axis=1),
+            "groups": [[0, 1]],
+            "source": "dev",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            result = run_arm("open-direct", data, {}, Path(directory), call)
+            self.assertEqual(result["status"], "frozen")
+            self.assertEqual(result["winner"]["metrics"]["normal"], 1.0)
+            run_arm("open-direct", data, {}, Path(directory), call)
+            self.assertEqual(len(reqs), 2)
