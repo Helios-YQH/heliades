@@ -1,0 +1,206 @@
+"""Contract checks for discovery before and after opening the confirmation packet."""
+
+import hashlib
+import json
+import sqlite3
+import unittest
+from datetime import date, timedelta
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import Mock, patch
+
+from heliades.data import sha256, write_json
+from heliades.discovery import run
+from heliades.solar_discovery import SolarStudies
+
+
+def slots(first, days, offset=4):
+    rows = []
+    for i in range(days):
+        current = first + timedelta(days=i)
+        observations = {}
+        for band, second in (("ha", 10), ("wl", 10 + offset)):
+            observations[band] = {
+                "utc": f"{current}T08:00:{second:02}+00:00",
+                "sha256": hashlib.sha256(f"{current}/{band}".encode()).hexdigest(),
+                "gradient": 0.2,
+                "exposure_s": 0.01,
+            }
+        rows.append(
+            {"minute": f"{current}T08:00:00+00:00", "observations": observations}
+        )
+    return rows
+
+
+PROPOSAL = {
+    "study": "timing",
+    "question": "Are most paired minutes within five seconds?",
+    "alternative": "Same-minute grouping includes much larger offsets.",
+    "parameters": {"seconds": 5, "fraction": 0.75},
+}
+CONFIRM = {
+    "action": "confirm",
+    "candidate": "1/1",
+    "reason": "Check timing on new days.",
+}
+ACTIONS = {"propose/1": {"proposals": [PROPOSAL]}, "decide/1": CONFIRM}
+
+
+class DiscoveryTest(unittest.TestCase):
+    def setUp(self):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        self.config = self.root / "config.json"
+        self.out = self.root / "runs"
+        self.dev = self.root / "dev.json"
+        self.held = self.root / "held.json"
+        write_json(self.dev, slots(date(2024, 6, 1), 3))
+        write_json(self.held, slots(date(2024, 7, 1), 13))
+        self.configure()
+
+    def configure(self):
+        write_json(
+            self.config,
+            {
+                "goal": "Find a measurable weakness in the survey.",
+                "inputs": {
+                    "kso": {
+                        "development": {
+                            "path": self.dev.name,
+                            "sha256": sha256(self.dev),
+                        },
+                        "confirmation": {
+                            "path": self.held.name,
+                            "sha256": sha256(self.held),
+                        },
+                    },
+                },
+            },
+        )
+
+    def report(self):
+        return json.loads((self.out / "discovery.json").read_text())
+
+    def names(self):
+        with sqlite3.connect(self.out / "discovery.sqlite") as db:
+            return [
+                row[0] for row in db.execute("SELECT name FROM events ORDER BY seq")
+            ]
+
+    def test_freeze_precedes_confirmation_and_resume(self):
+        missing = self.held.with_suffix(".missing")
+        self.held.rename(missing)
+        with self.assertRaises(FileNotFoundError):
+            run(self.config, self.out, actions=ACTIONS)
+        self.assertEqual(self.names()[-1], "freeze")
+        missing.rename(self.held)
+        self.assertEqual(
+            run(self.config, self.out, actions=ACTIONS)["status"], "criterion_met"
+        )
+        report = self.report()
+        self.assertEqual(report["outcome"]["wins"], 13)
+        self.assertEqual(report["outcome"]["p_one_sided"], 2**-13)
+        self.assertEqual(report["spending"]["calls"], 0)
+        self.assertEqual(report["confirmation_evidence"], report["events"][-2]["seal"])
+
+        first = (self.out / "discovery.json").read_bytes()
+        self.held.unlink()
+        self.dev.unlink()
+        self.assertEqual(
+            run(self.config, self.out, actions=ACTIONS)["status"], "criterion_met"
+        )
+        self.assertEqual(first, (self.out / "discovery.json").read_bytes())
+
+    def test_abstention_does_not_open_confirmation(self):
+        self.held.unlink()
+        actions = {
+            **ACTIONS,
+            "decide/1": {"action": "abstain", "reason": "Insufficient support."},
+        }
+        self.assertEqual(
+            run(self.config, self.out, actions=actions)["status"], "abstained"
+        )
+        self.assertNotIn("freeze", self.names())
+
+    def test_overlap_blocks_confirmation(self):
+        write_json(self.held, slots(date(2024, 6, 2), 13, offset=8))
+        self.configure()
+        with self.assertRaisesRegex(ValueError, "overlaps development"):
+            run(self.config, self.out, actions=ACTIONS)
+        self.assertEqual(self.names()[-1], "freeze")
+
+    def test_revision_does_not_reopen_finished_measurements(self):
+        actions = {
+            **ACTIONS,
+            "decide/1": {"action": "revise", "reason": "Check stricter timing."},
+            "propose/2": {
+                "proposals": [
+                    {**PROPOSAL, "parameters": {"seconds": 2, "fraction": 0.75}}
+                ]
+            },
+            "decide/2": {**CONFIRM, "candidate": "2/1"},
+        }
+        real = SolarStudies.evaluate
+        with patch.object(
+            SolarStudies, "evaluate", autospec=True, side_effect=real
+        ) as evaluate:
+            self.assertEqual(
+                run(self.config, self.out, actions=actions)["status"],
+                "criterion_not_met",
+            )
+            self.assertEqual(evaluate.call_count, 3)
+            run(self.config, self.out, actions=actions)
+            self.assertEqual(evaluate.call_count, 3)
+
+    def test_invalid_proposal_is_previous_feedback_after_revision(self):
+        script = iter(
+            [
+                {
+                    "proposals": [
+                        {**PROPOSAL, "parameters": {"seconds": 40, "fraction": 0.75}}
+                    ]
+                },
+                {"action": "revise", "reason": "Repair the timestamp tolerance."},
+                ACTIONS["propose/1"],
+                {**CONFIRM, "candidate": "2/1"},
+            ]
+        )
+        requests = []
+
+        def provider(messages):
+            requests.append(json.loads(messages[-1]["content"]))
+            return json.dumps(next(script)), {
+                "prompt_tokens": 100,
+                "completion_tokens": 50,
+            }
+
+        self.assertEqual(
+            run(self.config, self.out, budget=24000, provider=provider)["status"],
+            "criterion_met",
+        )
+        self.assertEqual(
+            requests[2]["rejected"][0][0]["reason"], "invalid timing hypothesis bounds"
+        )
+
+    def test_live_calls_do_not_receive_confirmation_and_stop_at_budget(self):
+        messages = []
+
+        def provider(request):
+            messages.extend(request)
+            return json.dumps(ACTIONS["propose/1"]), {
+                "prompt_tokens": 100,
+                "completion_tokens": 50,
+            }
+
+        result = run(self.config, self.out, budget=6000, provider=provider)
+        self.assertEqual(result["status"], "budget_exhausted")
+        self.assertEqual(self.report()["spending"]["calls"], 1)
+        self.assertNotIn("freeze", self.names())
+        context = json.dumps(messages)
+        self.assertNotIn(sha256(self.held), context)
+        self.assertNotIn(self.held.name, context)
+        no_more_calls = Mock(side_effect=AssertionError("must reuse receipts"))
+        self.assertEqual(
+            result, run(self.config, self.out, budget=6000, provider=no_more_calls)
+        )

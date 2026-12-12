@@ -49,9 +49,29 @@ def main(argv=None):
     site.add_argument("--station", required=True)
     site.add_argument("--window", type=float, default=5)
 
+    discovery = commands.add_parser(
+        "discover", help="explore research questions and freeze one independent test"
+    )
+    discovery.add_argument("--config", required=True, type=Path)
+    discovery.add_argument("--out", required=True, type=Path)
+    mode = discovery.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--actions", type=Path, help="offline scripted decisions")
+    mode.add_argument("--budget-micro-usd", type=int, help="cap for live or journaled model calls")
+
     args = parser.parse_args(argv)
     try:
-        if args.command == "site-replay":
+        if args.command == "discover":
+            from .discovery import run as discover
+
+            key = os.environ.get("DEEPSEEK_API_KEY")
+            result = discover(
+                args.config,
+                args.out,
+                provider=partial(complete, key) if key and args.actions is None else None,
+                budget=args.budget_micro_usd or 0,
+                actions=json.loads(args.actions.read_text()) if args.actions else None,
+            )
+        elif args.command == "site-replay":
             from .site import ingest as ingest_minutes
 
             result = ingest_minutes(args.journal, args.station, json.loads(args.minutes.read_text()),
