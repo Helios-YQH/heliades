@@ -1,0 +1,105 @@
+{
+  "active": [
+    "area",
+    "band",
+    "bright_extent",
+    "contrast",
+    "gradient"
+  ],
+  "any_false_alert": 274,
+  "bet": 0.8,
+  "boundary": 200,
+  "changes": [
+    [
+      "202301",
+      "band",
+      "promote"
+    ],
+    [
+      "202307",
+      "area",
+      "promote"
+    ],
+    [
+      "202309",
+      "area",
+      "withdraw"
+    ],
+    [
+      "202402",
+      "bright_extent",
+      "promote"
+    ],
+    [
+      "202402",
+      "gradient",
+      "promote"
+    ],
+    [
+      "202404",
+      "area",
+      "restore"
+    ],
+    [
+      "202405",
+      "bright_extent",
+      "withdraw"
+    ],
+    [
+      "202503",
+      "bright_extent",
+      "restore"
+    ],
+    [
+      "202503",
+      "gradient",
+      "withdraw"
+    ],
+    [
+      "202506",
+      "gradient",
+      "restore"
+    ],
+    [
+      "202508",
+      "bright_extent",
+      "withdraw"
+    ],
+    [
+      "202510",
+      "contrast",
+      "promote"
+    ],
+    [
+      "202511",
+      "bright_extent",
+      "restore"
+    ]
+  ],
+  "permutations": 10000,
+  "scope": "development only",
+  "scored": 450,
+  "seal": "97432a77bd8bb3a2aa6d0fad3b91e5a5789e126bdb32f0312312dfeebd6eebbb",
+  "source": "f8198c2a263604b3701503fb3da0a59391429d18f09ec5c218fe1ec7fa5d2d68",
+  "still_active_after_24": [],
+  "synthetic_zeros_to_withdraw": {
+    "area": 4,
+    "band": 9,
+    "bright_extent": 1,
+    "contrast": 1,
+    "gradient": 1
+  },
+  "topics": [
+    "area",
+    "asymmetry",
+    "band",
+    "bright",
+    "bright_extent",
+    "contrast",
+    "dark",
+    "dark_count",
+    "gradient",
+    "spread"
+  ],
+  "without_family_adjustment": 2503
+}
