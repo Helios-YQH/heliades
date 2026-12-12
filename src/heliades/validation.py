@@ -8,7 +8,7 @@ from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from .solar_discovery import SolarStudies
+from .solar_discovery import STUDIES, SolarStudies
 from .survey import digest
 
 
@@ -31,7 +31,29 @@ def reserve(path, protocol):
             )
 
 
-def evaluate(config_path, inputs, protocol):
+def register_units(path, instrument, data, packet=None):
+    """Allow retries on the original packet, never a new split of exposed units."""
+    keys = [(instrument, "day", day.isoformat()) for day in data["days"]]
+    keys.extend((instrument, "frame", sha) for sha in data["exposures"])
+    owner = packet or "development"
+    with closing(sqlite3.connect(path, timeout=20)) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        db.execute("""CREATE TABLE IF NOT EXISTS units
+            (instrument TEXT, kind TEXT, unit TEXT, owner TEXT,
+             PRIMARY KEY(instrument,kind,unit))""")
+        for key in keys:
+            row = db.execute(
+                "SELECT owner FROM units WHERE instrument=? AND kind=? AND unit=?", key
+            ).fetchone()
+            if row and row[0] != owner:
+                # Previously scored data may be used for development. Retain its owner.
+                if packet is not None:
+                    raise ValueError("confirmation overlaps previously registered " + key[1])
+            elif not row:
+                db.execute("INSERT INTO units VALUES (?,?,?,?)", (*key, owner))
+
+
+def evaluate(config_path, inputs, protocol, registry=None):
     """Compare the frozen contract with the installed measurement implementation."""
     studies = SolarStudies(config_path, inputs)
     plan = protocol["plan"]
@@ -43,6 +65,9 @@ def evaluate(config_path, inputs, protocol):
     ):
         raise ValueError("confirmation contract changed since freeze")
     data = studies.independent(study)
+    if registry:
+        reserve(registry, protocol)
+        register_units(registry, STUDIES[study][0], data, protocol["confirmation_sha256"])
     try:
         return studies.evaluate(plan, data, confirm=True)
     except (ValueError, ArithmeticError) as exc:
@@ -55,13 +80,14 @@ def explore_image(config_path, inputs, candidate):
     return _worker(config_path, payload, candidate, confirmation=False)
 
 
-def validate(config_path, inputs, protocol):
-    return _worker(config_path, inputs, protocol, confirmation=True)
+def validate(config_path, inputs, protocol, registry=None):
+    return _worker(config_path, inputs, protocol, confirmation=True, registry=registry)
 
 
-def _worker(config_path, inputs, task, *, confirmation):
+def _worker(config_path, inputs, task, *, confirmation, registry=None):
     # The child gets no provider, model history, environment secrets or inherited stdin.
-    payload = [str(config_path.resolve()), inputs, task, confirmation]
+    ledger = str(Path(registry).resolve()) if registry else None
+    payload = [str(config_path.resolve()), inputs, task, confirmation, ledger]
     with TemporaryDirectory() as directory:
         try:
             result = subprocess.run(
@@ -108,7 +134,7 @@ def _worker(config_path, inputs, task, *, confirmation):
 
 
 if __name__ == "__main__":
-    path, inputs, task, confirmation = json.load(sys.stdin)
+    path, inputs, task, confirmation, registry = json.load(sys.stdin)
     if sys.platform == "linux":
         import resource
 
@@ -122,7 +148,7 @@ if __name__ == "__main__":
             resource.setrlimit(limit, (bound, bound))
     try:
         if confirmation:
-            record = evaluate(Path(path), inputs, task)
+            record = evaluate(Path(path), inputs, task, registry)
         else:
             studies = SolarStudies(Path(path), inputs)
             development = studies.development(task["study"])

@@ -30,6 +30,8 @@ def signatures(report):
         "decision": digest(summary["decision"]),
     }
     for name, event in checked.items():
+        if name == "lessons":
+            results[name] = digest(event["body"])
         if name == "literature":
             body = event["body"]
             results[name] = digest(

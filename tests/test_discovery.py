@@ -258,7 +258,13 @@ class DiscoveryTest(unittest.TestCase):
             self.config, self.out, actions=ACTIONS, freeze_only=True, registry=ledger
         )
         self.assertEqual(frozen["status"], "frozen")
-        self.assertFalse(ledger.exists())
+        with sqlite3.connect(ledger) as db:
+            # Development exposure is recorded even on an abstention or freeze-only run.
+            self.assertEqual(db.execute("SELECT DISTINCT owner FROM units").fetchall(),
+                             [("development",)])
+            self.assertFalse(db.execute(
+                "SELECT name FROM sqlite_master WHERE name='consumed'"
+            ).fetchall())
         self.assertEqual(self.names()[-1], "freeze")
         result = run(self.config, self.out, actions=ACTIONS, registry=ledger)
         self.assertEqual(result["status"], "criterion_met")
