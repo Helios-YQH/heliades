@@ -1,0 +1,48 @@
+{
+  "choices": {
+    "coding-contrast": {
+      "code": "s=gauss(z,2.0)\nb=gauss(z,8.0)\nc=s-b\nn=std(c[disk])\nf=disk&(c<-1.5*n)\nresult=largest(f,12)/area(disk,1)",
+      "development": 0.75,
+      "id": "q2023_2",
+      "n": 8,
+      "question": "Does the fraction of disk area occupied by the largest connected dark-contrast region (relative to a smoothed background) provide a repeatable ordering of dates?"
+    },
+    "coding-morphology": {
+      "code": "s=gauss(z,1.5)\nb=gauss(z,7.0)\nc=s-b\nn=std(c[disk])\nf=disk&(c<-1.3*n)\nresult=abs(mean(f[disk&(y>0)])-mean(f[disk&(y<0)]))",
+      "development": 0.7333333333333333,
+      "id": "q2025_2",
+      "n": 10,
+      "question": "Is the disk asymmetry of the fine-scale dark-lane mask (difference in occupied fraction between the upper and lower solar hemispheres) a repeatable ordering proxy?"
+    },
+    "coding-spatial": {
+      "code": "s=gauss(z,2.0)\nb=gauss(z,8.0)\nc=s-b\nresult=std(c[disk])",
+      "development": 0.8596491228070176,
+      "id": "q2024_2",
+      "n": 19,
+      "question": "Is the disk-wide standard deviation of the band-passed contrast (difference of 2 px and 8 px Gaussian smoothings) a stable scalar ordering of dates under blurring?"
+    },
+    "research-contrast": {
+      "code": "c=gauss(z,2.0)-gauss(z,8.0)\nm=mean(abs(c[disk]))\nresult=std(c[disk])/(m+0.001)",
+      "development": 0.7976190476190476,
+      "id": "q2022_1",
+      "n": 14,
+      "question": "Does the spatial dispersion of the fine-minus-coarse residual, normalized by its own mean absolute level on the disk, produce a repeatable ordering of dates under Gaussian blurring?"
+    },
+    "research-morphology": {
+      "code": "s=gauss(z,2.0)\nb=gauss(z,8.0)\nc=s-b\nn=quantile(abs(c[disk]),0.75)\nf=disk&(c>n)\nresult=area(f,6)/area(disk,1)",
+      "development": 0.8,
+      "id": "q2025_0",
+      "n": 10,
+      "question": "On the disk, does the fraction of area where the fine-scale (2 px) H-alpha field exceeds the coarse-scale (8 px) field by more than one robust spread of that difference stay stable across observatories?"
+    },
+    "research-spatial": {
+      "code": "c=gauss(z,2.5)-gauss(z,8.0)\nresult=mean(grad(c)[disk])",
+      "development": 0.8666666666666667,
+      "id": "q2022_2",
+      "n": 25,
+      "question": "On the disk, does the mean Sobel gradient magnitude of the blurred residual field provide a repeatable ordering of dates?"
+    }
+  },
+  "lock": "5cef078cf86c5c850e473804dbe363727c801a0422c4d1ba70a94939cee4e57f",
+  "scope": "secondary, selected after nominations"
+}

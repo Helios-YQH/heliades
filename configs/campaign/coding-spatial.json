@@ -1,0 +1,308 @@
+{
+  "lock": {
+    "body": {
+      "code": "result=std((gauss(z,2.0)-gauss(z,8.0))[disk])",
+      "evidence": [
+        "66b2b704fc1d9756bcde52ca232ce98bdad204b943430f54ce6dcfb6caeaf018",
+        "c5188a44f388bd3322799f39c02b60233058b8b6a9ff0a6c48edb7e4d33a4250",
+        "48ef718a1e0cab18a03ac8d4da0b81ac46012afdcca2fc2f53eb18e50ec334eb",
+        "18fbffc9b0dad8653b2b3e56730115e9aee7b1b8509f30a89d475ce6533d119c",
+        "b50b1c80ae18dda21c4c49a65b5a80c7e9d6ffe84d6e2eeb70fff62b8c5516c1",
+        "abdd1acf723662d178a0908752f76ce1f86888d494bb403cafd7b75bc3305e6b",
+        "74c96c977be6cdeed5db1a1274d08a79c3b6e60e9377822974e79500041e9360",
+        "17c8205711b0e88df2e11059497bfb4725af7d9327dc5c0035426e62eae9b942",
+        "4b471c11170b4ba595f254d1015ca1275226477c22b2bfab45ce238ed6f20d53",
+        "4c31bd9647861c51a84250270594b0e453449fdd51691556418c36fa35fefb36",
+        "a3a7ee3406d00dad92a01faefd9922ec38c2349e24e0a2df5744523e28fafe1a",
+        "f3b0c4fc320220263a12e944d2515a98b89fdd62aba4b4b5a7c8944803cf9253",
+        "05614b8a1f03b8f2731545796d48d184728ed518bd4544709b8ed3c5870fa45a",
+        "17112de0e3a0e24d328ed5834188a3ca7dc96a9233369f73011df7bfc4e318ed",
+        "bed29444352aca27cc442363caa67d2a04cddf2aa69ec8797500e24a2c147f2f",
+        "811270a794ed970d8664be1358eed1a9d6477b417811a5b915dcc9f0c9e19dc6",
+        "21e9b3de4390f86ba1c22a7a7eaa312377613797d167f6eb3e4827f42b14f492",
+        "2344fa0df0e1caf1d93529f997ceb3e53556224f039be01b2b5bad1aff4353e6",
+        "d35308095757557cc62042bd52355ab8399cbbeecb4530b121bd5d7821c9f4cb",
+        "337203350095056ea7c1dc90f223ff1a5ac428af58ece5a908816f5456998b71",
+        "447c897fbb90ee79d52c1493e185f6f848bb22b3345ccd5e228328c6106e2d91",
+        "b3cac400df50869b2f1e1874e9112ad640724eb331def3e31030b5669e5e54fb",
+        "8097894b7960e44827f106acf6f451061fb0fc243c46b4af2db81adfef49d7e5",
+        "0418c3b87aa2fdcd2f357c18079afbc8f06793c0644df3688c8bdc85c7c1360c",
+        "af41fbd25b33c1c770c179bcce9945b9d3fa9edff92d5286e80adec58f7b2d8a",
+        "86e492acc8fc19b8f6df6681ff3cc545c97ab6912464bbd8d7138cf921d38f34",
+        "5e49fe9903195c15238339d175b935900fa07623f418181fa01e3cefe5151eaf",
+        "edc2b2f517786d54b1084ab76ba40c2b325f96dae443052bb16f1a7ae80675c4",
+        "77a2f5219427fd5a42be7f58f10337f6ed86741abd981a5e989af1361868c205",
+        "f1ebb4e7ca302c01dfcbcfba286b757d6e7d3052c6d60180f607dfceb318ffea",
+        "3ef87724ef58b4bf2f4745c4116aabb01e762e6bb31cbbed9c22a5cc99d6a149",
+        "c4164c302611019812af1010c17c2800ab2c02b37bc4512e6b575d0117842116",
+        "2461c183956262eef1ea25912836a1d88289fe00e903a77c92b1b5bbea58f8dc",
+        "66d3c48a744f6c6b0eb5616c027cdf04ccb278209f655c711a1690c13e860738",
+        "80f195ece3f86b11c817b33905d44b6d20028480e13266723e6752f30ace1574",
+        "2a4c2c3ef64aec4a3eac12687fb548bde1b0efa976745b280f934a1c48f853c2",
+        "562aac8c623208154f5776b1a4010b210141010cbb574a18e9363da467bb43dd",
+        "a1ec57438c3afb1cc1bcb0453123628c6f5c853d6785e3c4e5a728ee8fe0c270",
+        "b5d1fb411e3cfb12e6c3d8ea0545e8744d688b4bda23690c2b6a362c613dd6ea",
+        "5f867e43fe8f85415266e5695722eac7b04617204277bd9b65b029d606bdb814",
+        "930f3065b16f2d88024812bd71812167c15906001f143c20ca22e05a470989e6",
+        "3454b2ef162849368c454a96847cccdebc3fef1564d291e54776e2db6784e49f",
+        "1009643ea04a3ff2d55b9a25618abc1bd51d4e9bb78f57fb2df1e68420e9eaf2",
+        "8bf773a9e80a1592c3b633593db9b695cd0329c9cc4e192dbb81ca2aa62ac5cf",
+        "3512e8d64447ff7d315b5abb780f543f02f4dc3986d6f0108a981a030c8f2401",
+        "085d65a7b8a5688e8bde95b940f91d9ffa924dbcec5f77366ee2755929c1f3e7"
+      ],
+      "id": "band",
+      "origin": "fixed",
+      "risk": "Bandpass standard deviation can be inflated by limb darkening and residual flat-field gradients near the disk edge, which may differ between observatories.",
+      "variant": "simple"
+    },
+    "name": "lock",
+    "seal": "2eb1c7a44a1c5af16485f99ccbb0c1d32363d9ddf05b560dfc2cedaf15435a2b"
+  },
+  "propose/2022": {
+    "body": {
+      "accepted": {
+        "q2022_0": {
+          "code": "d=z[disk]\nt=quantile(d,0.10)\nm=disk&(z<=t)\nresult=abs(mean(z[m]))/mean(abs(d))",
+          "origin": "deepseek-flash",
+          "page": "2509.18214v1#p1",
+          "page_digest": "8ea2173770ca83431217ff71c9ae6a16d108604f35a194f1a57777b6c65285ae",
+          "question": "On the disk, how much of the total absolute deviation from the disk median is contributed by the darkest 10% of pixels, measured as a ratio of mean negative deviation in the lower decile to the overall mean absolute deviation?",
+          "risk": "Decile threshold is sensitive to noise and blur; ratio may saturate when dark features are sparse. Blurring reduces the lower tail, so concordance may be moderate.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        },
+        "q2022_1": {
+          "code": "m=disk&(z<-0.05)\nc=close_mask(m,2)\nresult=area(c,20)/maximum(area(m,1),1)",
+          "origin": "deepseek-flash",
+          "page": "2309.09591v1#p5",
+          "page_digest": "c6b5e9136686a35b7e0680dcd8e71e2db5552bc7a01f19bacbb3e3476e8a69c8",
+          "question": "How spatially clustered are the dark pixels on the disk, measured as the fraction of dark pixels that belong to connected components of at least 20 pixels after a small closing?",
+          "risk": "Fixed threshold and closing radius may not suit all seeing conditions; blurring merges small features and inflates clustering.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        }
+      },
+      "context": "da1f37041f13df0ceee8e2e661c6be7e392cb88173cb1f23c560cdb947b943a6",
+      "errors": [
+        "invalid or reserved variable"
+      ],
+      "query": "H-alpha image calibration quality morphology study",
+      "retrieved": [
+        "2509.18214v1#p1",
+        "2309.09591v1#p5",
+        "2402.15407v1#p2"
+      ]
+    },
+    "name": "propose/2022",
+    "seal": "a28fe943d2c8dabaec10964c49b33e508c4c4a757c9d55d6d92234190e85ad2c"
+  },
+  "propose/2023": {
+    "body": {
+      "accepted": {
+        "q2023_0": {
+          "code": "s=gauss(z,1.5)\nm=disk&(s<-0.04)\nc=open_mask(m,2)\nresult=area(c,12)/area(disk,1)",
+          "origin": "deepseek-flash",
+          "page": "2309.09591v1#p5",
+          "page_digest": "c6b5e9136686a35b7e0680dcd8e71e2db5552bc7a01f19bacbb3e3476e8a69c8",
+          "question": "On the disk, does the fraction of area covered by coherent dark patches (after smoothing at the plate scale) order dates consistently between observatories?",
+          "risk": "Threshold -0.04 and min size 12 are tuned to one dataset; blurred observations may merge patches and inflate area, changing ordering.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        },
+        "q2023_1": {
+          "code": "s=gauss(z,1.5)\nm=disk&(s<-0.04)\nw=where(m,sqrt(x**2+y**2),0.0)\nresult=sum(w)/maximum(count(m,4),1)",
+          "origin": "deepseek-flash",
+          "page": "2309.09591v1#p5",
+          "page_digest": "c6b5e9136686a35b7e0680dcd8e71e2db5552bc7a01f19bacbb3e3476e8a69c8",
+          "question": "Is the typical radial extent of dark structure, measured as the mean distance from disk center of dark pixels, a stable ordering proxy?",
+          "risk": "Radial weighting confounds center-to-limb darkening residuals; blurred images shift the dark-pixel centroid, risking rank flips.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        },
+        "q2023_2": {
+          "code": "s=gauss(z,1.5)\nb=gauss(z,6.0)\nm=disk&(s<-0.04)\nd=(b-s)[m]\nresult=mean(d)/maximum(std(z[disk]),0.001)",
+          "origin": "deepseek-flash",
+          "page": "2402.15407v1#p2",
+          "page_digest": "7ccb856161e86c5ddfb23819f92cf2daa3bfda4b26503171b83d2ce4bcad8bd3",
+          "question": "Does the contrast between smoothed dark cores and their local surroundings, averaged over dark regions, give a repeatable ordering?",
+          "risk": "Normalization by global std couples to overall activity level; blur reduces core-surround contrast non-uniformly across observatories.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        }
+      },
+      "context": "a4cb498f4cd653994d8d5b038dca2203f070bf9c378a80772838ea6ae92448b6",
+      "errors": [],
+      "query": "H-alpha image calibration quality morphology",
+      "retrieved": [
+        "2509.18214v1#p1",
+        "2309.09591v1#p5",
+        "2402.15407v1#p2"
+      ]
+    },
+    "name": "propose/2023",
+    "seal": "53bb0ede87d11f8887a4fa66578a76674802618ff48aaf50c50654f75ec853c4"
+  },
+  "propose/2024": {
+    "body": {
+      "accepted": {
+        "q2024_0": {
+          "code": "s=gauss(z,2.0)\nm=disk&(s<-0.03)\nc=open_mask(m,2)\nresult=area(c,10)/area(disk,1)",
+          "origin": "deepseek-flash",
+          "page": "2309.09591v1#p5",
+          "page_digest": "c6b5e9136686a35b7e0680dcd8e71e2db5552bc7a01f19bacbb3e3476e8a69c8",
+          "question": "On the disk, does the total area of locally dark, spatially coherent patches (after Gaussian smoothing at 2 px and thresholding at a fixed negative contrast) occupy a stable fraction of the disk, recoverable across observatories?",
+          "risk": "Fixed threshold may drift with seeing/plate scale; open_mask radius interacts with binned pixels; blurred concordance may drop if smoothing erases thin dark structures.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        },
+        "q2024_1": {
+          "code": "s=gauss(z,2.0)\nm=disk&(s<-0.03)\nc=open_mask(m,2)\nw=where(c,sqrt(x**2+y**2),0.0)\nresult=sum(w)/maximum(count(c,10),1)",
+          "origin": "deepseek-flash",
+          "page": "2309.09591v1#p5",
+          "page_digest": "c6b5e9136686a35b7e0680dcd8e71e2db5552bc7a01f19bacbb3e3476e8a69c8",
+          "question": "Does the mean radial position (in solar radii) of dark coherent patches on the disk provide a repeatable ordering of dates, reflecting where dark morphology concentrates?",
+          "risk": "Radial weighting is sensitive to limb darkening residuals and to the disk cutoff at r=0.85; count floor may bias toward center.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        },
+        "q2024_2": {
+          "code": "s=gauss(z,2.0)\nb=gauss(z,8.0)\nc=s-b\nresult=std(c[disk])",
+          "origin": "deepseek-flash",
+          "page": "2402.15407v1#p2",
+          "page_digest": "7ccb856161e86c5ddfb23819f92cf2daa3bfda4b26503171b83d2ce4bcad8bd3",
+          "question": "Is the disk-wide standard deviation of the band-passed contrast (difference of 2 px and 8 px Gaussian smoothings) a stable scalar ordering of dates under blurring?",
+          "risk": "Band-pass amplitude scales with seeing and pixel binning; may correlate with overall contrast rather than morphology; blurring reduces high-frequency power.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        }
+      },
+      "context": "5829cbeaf52dfde68da5c10adf2c060fdea1a441e5c1424aea5682d9c6ee192d",
+      "errors": [],
+      "query": "H-alpha image calibration quality morphology study",
+      "retrieved": [
+        "2509.18214v1#p1",
+        "2309.09591v1#p5",
+        "2402.15407v1#p2"
+      ]
+    },
+    "name": "propose/2024",
+    "seal": "49065fdd8b807a6640d9a53d4d8c0c61339803e7dcdaa17aadeb789830734378"
+  },
+  "propose/2025": {
+    "body": {
+      "accepted": {
+        "q2025_0": {
+          "code": "s=gauss(z,2.0)\nm=disk&(s<-0.04)\nc=open_mask(m,2)\nresult=area(c,12)/area(disk,1)",
+          "origin": "deepseek-flash",
+          "page": "2309.09591v1#p5",
+          "page_digest": "c6b5e9136686a35b7e0680dcd8e71e2db5552bc7a01f19bacbb3e3476e8a69c8",
+          "question": "On the disk, does the total area fraction covered by smoothed dark structures (z below a fixed negative threshold after Gaussian smoothing) order dates consistently between observatories?",
+          "risk": "Threshold and opening radius are fixed; blurred observations may merge small dark patches, changing area non-monotonically. Sensitive to limb-darkening residual near disk edge.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        },
+        "q2025_1": {
+          "code": "s=gauss(z,2.0)\nm=disk&(s<-0.04)\nc=open_mask(m,2)\nw=where(c,sqrt(x**2+y**2),0.0)\nresult=sum(w)/maximum(count(c,12),1)",
+          "origin": "deepseek-flash",
+          "page": "2309.09591v1#p5",
+          "page_digest": "c6b5e9136686a35b7e0680dcd8e71e2db5552bc7a01f19bacbb3e3476e8a69c8",
+          "question": "Is the radial concentration of smoothed dark structures (mean radius of dark pixels normalized by disk radius) a repeatable ordering proxy across observatories?",
+          "risk": "Mean radius is dominated by the disk-edge geometry; blurring can shift the centroid of dark regions. Weak if few dark pixels survive opening.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        }
+      },
+      "context": "a475673c00e41f8738abbd11e1380cfdf35dc9d48e42367b7520b03b6cc84c92",
+      "errors": [
+        "duplicate"
+      ],
+      "query": "H-alpha image calibration quality morphology survey",
+      "retrieved": [
+        "2509.18214v1#p8",
+        "2309.09591v1#p5",
+        "2402.15407v1#p2"
+      ]
+    },
+    "name": "propose/2025",
+    "seal": "32ae6a0dbebd3043056806e26c37b4dc25beba5dca21c6d012c8b9511c348e89"
+  },
+  "propose/base": {
+    "body": {
+      "accepted": {
+        "area": {
+          "code": "s=gauss(z,2.0)\nb=gauss(z,8.0)\nc=s-b\nn=std(c[disk])\nf=disk&(c<-2.0*n)&(s<-0.01)\nresult=area(f,6)/area(disk,1)",
+          "origin": "fixed",
+          "question": "Is the area proxy repeatable?"
+        },
+        "asymmetry": {
+          "code": "result=abs(mean(z[disk&(y>0)])-mean(z[disk&(y<0)]))",
+          "origin": "fixed",
+          "question": "Is the asymmetry proxy repeatable?"
+        },
+        "band": {
+          "code": "result=std((gauss(z,2.0)-gauss(z,8.0))[disk])",
+          "origin": "fixed",
+          "question": "Is the band proxy repeatable?"
+        },
+        "bright": {
+          "code": "result=mean(z[disk]>0.06)",
+          "origin": "fixed",
+          "question": "Is the bright proxy repeatable?"
+        },
+        "bright_extent": {
+          "code": "result=largest(disk&(z>0.06),6)/area(disk,1)",
+          "origin": "fixed",
+          "question": "Is the bright_extent proxy repeatable?"
+        },
+        "contrast": {
+          "code": "result=std(z[disk])",
+          "origin": "fixed",
+          "question": "Is the contrast proxy repeatable?"
+        },
+        "dark": {
+          "code": "result=mean(z[disk]<-0.06)",
+          "origin": "fixed",
+          "question": "Is the dark proxy repeatable?"
+        },
+        "dark_count": {
+          "code": "result=count(disk&(z<-0.06),6)",
+          "origin": "fixed",
+          "question": "Is the dark_count proxy repeatable?"
+        },
+        "gradient": {
+          "code": "result=mean(grad(z)[disk])",
+          "origin": "fixed",
+          "question": "Is the gradient proxy repeatable?"
+        },
+        "spread": {
+          "code": "result=quantile(z[disk],0.95)-quantile(z[disk],0.05)",
+          "origin": "fixed",
+          "question": "Is the spread proxy repeatable?"
+        }
+      },
+      "errors": []
+    },
+    "name": "propose/base",
+    "seal": "6d1ba82f172284873c677c5615f6be6787178a77a903a0ca97a0e52e61e4f1ee"
+  }
+}

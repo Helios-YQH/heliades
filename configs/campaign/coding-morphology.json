@@ -1,0 +1,307 @@
+{
+  "lock": {
+    "body": {
+      "code": "result=std((gauss(z,2.0)-gauss(z,8.0))[disk])",
+      "evidence": [
+        "7bff97ae50d09da225c7b6f0d36d43c42b778364ebdd7c0c935036885cc9cb7e",
+        "ca5502814e887b7bed605dcbaf4c91aef84e11667f026f7634054f5f13adb667",
+        "62d31c8cdd6e9ec219790eedbfe8322eda6e6259c54cc0b5f243fc0ca7aa1ad4",
+        "f4fdb705b1064d2a5fd69abdf914d56d5f1d14967080337e8d19a8310df629ae",
+        "5815f3fe862737ac7f9014004fc602e81fe75928c67ad2de48e95b50ecc37bb0",
+        "a9e1f10cd9794414be7ff69e6c40ace1348630a0274f84d4c066b055478696fe",
+        "6aa754c65f16f31a614a53a1155f2b8c893dd44ac5d49df79993f82c5060e2be",
+        "3611cf4a8e798ee6727882cfe5eb7869580c6cf90d9d3c9457740307baae15bf",
+        "928af8af0734f2510ad55a85912366e7b6b3a807305f7d6faf23692a42fada8b",
+        "cab0f8275dae4bd59c05cf06f7beb1bc8086dfddeb062197f89a4efef0e62e9a",
+        "0d2700f33f42bacf879290c409751a881fe0a3683ec720f0b25bfef350d3b036",
+        "8035808ea2e96527ef7d6a80e57ad3da4efa43a033b8ec9821d17c7be582e3a2",
+        "dabf6777d5752b23d1a2b454be4884875fd7e7a65f34d850c90857ff9d6fe91a",
+        "106468d0ab8e7fdcb1968702a6d8c663ad8bb72eabfdeaec95b1d6fcf887f6cb",
+        "97032b763dbe762f265bba4445cf946558d6c4b9c193225f4e2ee0da5579b5ad",
+        "06760cf77dcb6c3ce69ae923d5cd0e4146000aa2171e140bf92bc17f3b140f29",
+        "9357e842a2e252995fd3f0a8d048549af213b33006e2123e1147e008958d4c6e",
+        "5f3551b7d2eab79daff5f80bb0feecb79949ff7b162c3bde140f4b4408ae6538",
+        "2b93ed6af68edb889e52e0d3a34274fca9487f4f715b3d270ecbc070f96164b7",
+        "09da14f4dad1d78e706b1f463e52dfd4ccdb4e150f3908b0949a3c072195cdcf",
+        "67b0b020befcad01c9e1f2ae9513ec37f0a51231b447f81239713331da2a35d4",
+        "dd15547a623e8e21338fe420137df7e8e95b07b04ae05c30d1c684f02c3d568e",
+        "762ea296ebd50d780d9c12dea561968a8171b01ecbfe3936f0eb2e31ca829b10",
+        "38cf082139200d130828260ffe0af47a8ddb7b75881f96b807679ba0a0d7e202",
+        "f7372f4ab6a3d8b6f9dcc6976fd018eec011c214c3c8e45eb0fb8619d4d9a3b3",
+        "74c7337f146cdaf442418e7160b9ab3ffd0f17ec5a0d2803a236aa7105a46b2c",
+        "a2c41da47f59adcd3e3e6e338b9ff8a23c01c1d891a8da2eb9fb050e3c748958",
+        "01a389e0b67b8bd35e81891d8c0aec1582670b0e35954353ec58db7c4e864b84",
+        "fa02403171273ec19329f3c4ecd1ef6a0d4da38f79082107a5eb88a19ca6a22c",
+        "511b452113a2eea7280c9e79b67658f09a360396fbba86bf919a53721cab75b9",
+        "cdd44b15a4f5fe743ed9282fd472f86740da59564dfdf3e4daf7e81a2a71aebf",
+        "29cf87d6789fd9f0cf1d0e222678b2fc4ae645a8aaa20009d84b59ab46b62f32",
+        "9fa00fdba5a0206c0fa74aa583cec90edc4d5514f8f36375473da5aac39906e6",
+        "81ee6d31305bd4ace3b283ae826635e557c3f6b2a1ec55dee3ae78bf852a4e0e",
+        "acbb0050bdc40d48c8b4762bf5ca0c93d5732f7a00aaf36c634dde3a0f818fe4",
+        "12d5ab38b19d9ed8cc54c4aa864509695cbbef16f2212bc8a4d7eb351314575f",
+        "b5596ca1e2eccc8383e79059255ade8dc091bab0bb7482f123eb5f19b0498ba8",
+        "443ce6f04ff94ec9f6ed6320dcf45d931b60fdd580163629e55d710a445b1e6a",
+        "29bbf3b0e465083f46a95b192b9001954a7874fba783e7d68ae650b386cbbf79",
+        "8f5ee76b936921ffdf82f1cbbbcf04be7af09ded8b82845739a21805d390340b",
+        "f0ff35ad93806725dfc7eee0a1a7322c7b7e1e2f7e413e633121405434ddb986",
+        "fa7ff2b969075ee90141388246aee5d43c2a5bef6c2ee96fc26ebc9fecb5c460",
+        "8cfc08d41abc49e1b9c18ae4cafb1cda3a02eda74e9302ca7b2b42211284569b",
+        "3ec7bf2e6f0de2c2c3d8f5bc0ff3a20d1473de81252f423bfb78bb1ded6161e5",
+        "8c7b5582affade99d2ff90270e175d565c6529110dcc3f618136f395157e5559",
+        "cd0288b019ef7f845bd1d142e75b593d69191c30ebeccff106f2d93611db6bb0"
+      ],
+      "id": "band",
+      "origin": "fixed",
+      "risk": "Bandpass standard deviation can be inflated by limb darkening and large-scale vignetting gradients that differ between observatories, so cross-station agreement may partly reflect instrumental flat-fielding rather than solar morphology.",
+      "variant": "simple"
+    },
+    "name": "lock",
+    "seal": "c0f8c0571a8363e65ddbfd23ba249130070ea97f2cee90a016954aee5cadef6c"
+  },
+  "propose/2022": {
+    "body": {
+      "accepted": {
+        "q2022_0": {
+          "code": "s=gauss(z,1.5)\nb=gauss(z,9.0)\nc=s-b\nn=std(c[disk])\nf=disk&(c<-1.5*n)&(s<-0.005)\nresult=area(f,8)/area(disk,1)",
+          "origin": "deepseek-flash",
+          "page": "2309.09591v1#p5",
+          "page_digest": "c6b5e9136686a35b7e0680dcd8e71e2db5552bc7a01f19bacbb3e3476e8a69c8",
+          "question": "On the disk, does the fraction of area covered by coherent dark structures (after subtracting a large-scale background) stay stable when the image is blurred, giving a repeatable ordering of dates?",
+          "risk": "Threshold depends on std of residual; blur may merge small structures and change area. Sensitive to limb-darkening residual near disk edge.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        },
+        "q2022_1": {
+          "code": "s=gauss(z,1.5)\nb=gauss(z,7.0)\nc=s-b\nv=std(c[disk])\nresult=v/(std(z[disk])+0.001)",
+          "origin": "deepseek-flash",
+          "page": "2309.09591v1#p5",
+          "page_digest": "c6b5e9136686a35b7e0680dcd8e71e2db5552bc7a01f19bacbb3e3476e8a69c8",
+          "question": "Is the typical spatial scale of dark structure, measured as the ratio of fine-scale to coarse-scale residual variance on the disk, a blur-robust ordering statistic?",
+          "risk": "Ratio can be dominated by noise at small scales; blur reduces fine-scale variance so ordering may shift.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        },
+        "q2022_2": {
+          "code": "s=gauss(z,2.0)\nb=gauss(z,9.0)\nc=s-b\nn=std(c[disk])\nf=disk&(c<-1.5*n)\nresult=abs(mean(f[disk&(y>0)])-mean(f[disk&(y<0)]))",
+          "origin": "deepseek-flash",
+          "page": "2402.15407v1#p2",
+          "page_digest": "7ccb856161e86c5ddfb23819f92cf2daa3bfda4b26503171b83d2ce4bcad8bd3",
+          "question": "Does the asymmetry of dark-structure coverage between the two solar hemispheres, computed from a smoothed thresholded map, provide a repeatable date ordering?",
+          "risk": "Hemispheric split is arbitrary relative to solar equator; blur may smooth across the boundary and reduce asymmetry.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        }
+      },
+      "context": "1b0b01b792a9d0fee31f5ea1243be63980201b1aa6e926f23713a828c3ce2d72",
+      "errors": [],
+      "query": "H-alpha image calibration quality morphology",
+      "retrieved": [
+        "2509.18214v1#p1",
+        "2309.09591v1#p5",
+        "2402.15407v1#p2"
+      ]
+    },
+    "name": "propose/2022",
+    "seal": "c74f793564b9c32f54fb0aa76b40d60ca0c2dc05c74bdf116232dd5be3a7d908"
+  },
+  "propose/2023": {
+    "body": {
+      "accepted": {
+        "q2023_0": {
+          "code": "s=gauss(z,2.0)\nb=gauss(z,7.0)\nc=s-b\nn=std(c[disk])\nf=disk&(c<-1.8*n)&(s<-0.01)\nresult=area(f,8)/area(disk,1)",
+          "origin": "deepseek-flash",
+          "page": "2509.18214v1#p1",
+          "page_digest": "8ea2173770ca83431217ff71c9ae6a16d108604f35a194f1a57777b6c65285ae",
+          "question": "On the disk, does the fraction of area occupied by coherent dark lanes (negative fine-scale contrast relative to a smoothed background) stay stable across observatories, measured as the area of connected dark-contrast regions divided by disk area?",
+          "risk": "Threshold multiples of the fine-scale std may drift with seeing; blurred observations could merge lanes and inflate area.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        },
+        "q2023_1": {
+          "code": "s=gauss(z,1.5)\nb=gauss(z,8.0)\nc=s-b\nv=std(c[disk])\nresult=v/(std(z[disk])+0.001)",
+          "origin": "deepseek-flash",
+          "page": "2309.09591v1#p5",
+          "page_digest": "c6b5e9136686a35b7e0680dcd8e71e2db5552bc7a01f19bacbb3e3476e8a69c8",
+          "question": "Does the disk show a repeatable excess of fine-scale contrast power relative to total intensity variance, i.e. is the ratio of std of band-passed contrast to std of raw contrast stable across dates and observatories?",
+          "risk": "Ratio is sensitive to the chosen blur scales; Gaussian blurring of the input will systematically lower the numerator.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        },
+        "q2023_2": {
+          "code": "s=gauss(z,2.0)\nb=gauss(z,8.0)\nc=s-b\nn=std(c[disk])\nf=disk&(c<-1.5*n)\nresult=abs(mean(f[disk&(y>0)])-mean(f[disk&(y<0)]))",
+          "origin": "deepseek-flash",
+          "page": "2402.15407v1#p2",
+          "page_digest": "7ccb856161e86c5ddfb23819f92cf2daa3bfda4b26503171b83d2ce4bcad8bd3",
+          "question": "Is the disk's dark-lane coverage distributed asymmetrically between the north and south hemispheres, measured as the absolute difference in dark-contrast area fraction above and below the equator?",
+          "risk": "Hemispheric asymmetry may be dominated by a few large lanes; blurred observations can shift the boundary and change the difference.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        }
+      },
+      "context": "e1b08a976849a4278acaf922a150ed1fcdab2febfe3fe3b7d9ca40b61591c63a",
+      "errors": [],
+      "query": "H-alpha image calibration quality morphology",
+      "retrieved": [
+        "2509.18214v1#p1",
+        "2309.09591v1#p5",
+        "2402.15407v1#p2"
+      ]
+    },
+    "name": "propose/2023",
+    "seal": "75dbafe98af288a98aabb419333ad5e615cf61cb9773a2998d7b50741f44c686"
+  },
+  "propose/2024": {
+    "body": {
+      "accepted": {
+        "q2024_0": {
+          "code": "s=gauss(z,2.0)\nb=gauss(z,7.0)\nc=s-b\nn=std(c[disk])\nf=disk&(c<-1.6*n)&(s<-0.008)\nresult=area(f,10)/area(disk,1)",
+          "origin": "deepseek-flash",
+          "page": "2309.09591v1#p5",
+          "page_digest": "c6b5e9136686a35b7e0680dcd8e71e2db5552bc7a01f19bacbb3e3476e8a69c8",
+          "question": "On the disk, does the fraction of area occupied by coherent dark elongated structures (detected as connected components of a band-pass map below a fixed negative threshold) stay stable when the image is Gaussian-blurred, giving a repeatable ordering of dates within a month?",
+          "risk": "Threshold tied to per-image std may drift with seeing; blurring can merge small components and change area non-monotonically.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        }
+      },
+      "context": "836f062538d5324574c3b81fd73bb0ed21d298832b2ef12fb6171855873d5212",
+      "errors": [
+        "duplicate",
+        "duplicate"
+      ],
+      "query": "H-alpha image calibration quality morphology",
+      "retrieved": [
+        "2509.18214v1#p1",
+        "2309.09591v1#p5",
+        "2402.15407v1#p2"
+      ]
+    },
+    "name": "propose/2024",
+    "seal": "c3972074fd3990ebfc94bbd71ea76f0cf3c5b7f94f426b067ae9a36187828899"
+  },
+  "propose/2025": {
+    "body": {
+      "accepted": {
+        "q2025_0": {
+          "code": "s=gauss(z,1.5)\nb=gauss(z,6.0)\nc=s-b\nn=std(c[disk])\nf=disk&(c<-1.2*n)\nresult=area(f,4)/area(disk,1)",
+          "origin": "deepseek-flash",
+          "page": "2509.18214v1#p1",
+          "page_digest": "8ea2173770ca83431217ff71c9ae6a16d108604f35a194f1a57777b6c65285ae",
+          "question": "On the disk, does the total area fraction occupied by fine-scale dark lanes (negative residual after subtracting a broad Gaussian background) stay stable across observatories, measured as the fraction of disk pixels where the fine-minus-broad residual falls below a fixed multiple of its disk standard deviation?",
+          "risk": "Threshold multiple and minimum component size are tuned; blurring may merge fine lanes and lower the fraction, and the fixed 1.2 sigma cut may not transfer across differing noise levels.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        },
+        "q2025_1": {
+          "code": "l=abs(laplace(z))\nresult=mean(l[disk])/(std(z[disk])+0.001)",
+          "origin": "deepseek-flash",
+          "page": "2309.09591v1#p5",
+          "page_digest": "c6b5e9136686a35b7e0680dcd8e71e2db5552bc7a01f19bacbb3e3476e8a69c8",
+          "question": "Does the disk-averaged magnitude of the Laplacian of the contrast map, a scale-free measure of fine mottling, order dates consistently between original and blurred observations?",
+          "risk": "Laplacian is sensitive to pixel noise and plate scale; normalization by std may not fully remove seeing differences, and blurring strongly suppresses high-frequency content.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        },
+        "q2025_2": {
+          "code": "s=gauss(z,1.5)\nb=gauss(z,7.0)\nc=s-b\nn=std(c[disk])\nf=disk&(c<-1.3*n)\nresult=abs(mean(f[disk&(y>0)])-mean(f[disk&(y<0)]))",
+          "origin": "deepseek-flash",
+          "page": "2402.15407v1#p2",
+          "page_digest": "7ccb856161e86c5ddfb23819f92cf2daa3bfda4b26503171b83d2ce4bcad8bd3",
+          "question": "Is the disk asymmetry of the fine-scale dark-lane mask (difference in occupied fraction between the upper and lower solar hemispheres) a repeatable ordering proxy?",
+          "risk": "Hemispheric split is arbitrary relative to solar orientation; small masks give noisy fractions, and blurring can shift the mask boundary and change the asymmetry.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        }
+      },
+      "context": "b78beea6e313e23bf36e17e6bccc5be9d7643157710512cdfe2c462635fa5cd0",
+      "errors": [],
+      "query": "H-alpha image calibration quality morphology study",
+      "retrieved": [
+        "2509.18214v1#p1",
+        "2309.09591v1#p5",
+        "2402.15407v1#p2"
+      ]
+    },
+    "name": "propose/2025",
+    "seal": "d110b0e5f388b595145de130b67c54983a544d250642f0dbccc4799bce7e63e4"
+  },
+  "propose/base": {
+    "body": {
+      "accepted": {
+        "area": {
+          "code": "s=gauss(z,2.0)\nb=gauss(z,8.0)\nc=s-b\nn=std(c[disk])\nf=disk&(c<-2.0*n)&(s<-0.01)\nresult=area(f,6)/area(disk,1)",
+          "origin": "fixed",
+          "question": "Is the area proxy repeatable?"
+        },
+        "asymmetry": {
+          "code": "result=abs(mean(z[disk&(y>0)])-mean(z[disk&(y<0)]))",
+          "origin": "fixed",
+          "question": "Is the asymmetry proxy repeatable?"
+        },
+        "band": {
+          "code": "result=std((gauss(z,2.0)-gauss(z,8.0))[disk])",
+          "origin": "fixed",
+          "question": "Is the band proxy repeatable?"
+        },
+        "bright": {
+          "code": "result=mean(z[disk]>0.06)",
+          "origin": "fixed",
+          "question": "Is the bright proxy repeatable?"
+        },
+        "bright_extent": {
+          "code": "result=largest(disk&(z>0.06),6)/area(disk,1)",
+          "origin": "fixed",
+          "question": "Is the bright_extent proxy repeatable?"
+        },
+        "contrast": {
+          "code": "result=std(z[disk])",
+          "origin": "fixed",
+          "question": "Is the contrast proxy repeatable?"
+        },
+        "dark": {
+          "code": "result=mean(z[disk]<-0.06)",
+          "origin": "fixed",
+          "question": "Is the dark proxy repeatable?"
+        },
+        "dark_count": {
+          "code": "result=count(disk&(z<-0.06),6)",
+          "origin": "fixed",
+          "question": "Is the dark_count proxy repeatable?"
+        },
+        "gradient": {
+          "code": "result=mean(grad(z)[disk])",
+          "origin": "fixed",
+          "question": "Is the gradient proxy repeatable?"
+        },
+        "spread": {
+          "code": "result=quantile(z[disk],0.95)-quantile(z[disk],0.05)",
+          "origin": "fixed",
+          "question": "Is the spread proxy repeatable?"
+        }
+      },
+      "errors": []
+    },
+    "name": "propose/base",
+    "seal": "70cc27d13e020145093b8b9aff610f1ae67a4671b1c8ba88090112b1943582dc"
+  }
+}

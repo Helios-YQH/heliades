@@ -1,0 +1,255 @@
+{
+  "lock": {
+    "body": {
+      "code": "result=std((gauss(z,2.0)-gauss(z,7.0))[disk])",
+      "evidence": [
+        "344d6c7549ab3035ce74fe1f735941967563832db36cf3dae01c73858d712961",
+        "6321128ab93ea25ae482e7bcda1d61bd39964c3f7a61c5056acf6d4067efb182",
+        "098a2eba3c8f34f448f85d19f883b87ae97afd6d48dae4db783924c9153ce530",
+        "35db730a064cc4d4d9815e58f013b2821d1bf86155017fc5f3ebc6bca617e679",
+        "1dbf9913b2f366c8fedab490c0976bb33805f862c937989410743e9a4c9d20af",
+        "1a4f699ba1edef2211a249222f1e7f853f8b56d171969af1bb912af959575f1c"
+      ],
+      "id": "q2025_1",
+      "origin": "deepseek-flash",
+      "risk": "Laplacian of bandpassed field is sensitive to residual noise and pixel-scale artifacts, which may differ between observatories despite matched binning.",
+      "variant": "simple"
+    },
+    "name": "lock",
+    "seal": "4f24dd1543e63416a368812d51157eeb2e5b192b1e65e8fd1c331c87a913b962"
+  },
+  "propose/2022": {
+    "body": {
+      "accepted": {
+        "q2022_0": {
+          "code": "s=gauss(z,1.5)\nb=gauss(z,7.0)\nc=s-b\nm=disk&(c>0.02)\nresult=area(m,4)/area(disk,1)",
+          "origin": "deepseek-flash",
+          "page": "2309.09591v1#p5",
+          "page_digest": "c6b5e9136686a35b7e0680dcd8e71e2db5552bc7a01f19bacbb3e3476e8a69c8",
+          "question": "On the disk, does the fraction of area covered by fine-scale bright structure (positive residual after subtracting a broad Gaussian background) order dates consistently between observatories?",
+          "risk": "If the fine-scale bright fraction changes rank between original and blurred images for most dates, the proxy is not repeatable; a matched control using dark residual area should not track it.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        },
+        "q2022_1": {
+          "code": "c=gauss(z,2.0)-gauss(z,9.0)\nresult=std(c[disk])",
+          "origin": "deepseek-flash",
+          "page": "2309.09591v1#p5",
+          "page_digest": "c6b5e9136686a35b7e0680dcd8e71e2db5552bc7a01f19bacbb3e3476e8a69c8",
+          "question": "On the disk, is the spatial dispersion of the intermediate-scale residual (difference of two Gaussian scales) a stable ordering proxy across observatories?",
+          "risk": "If this dispersion correlates strongly with the plain intensity std control, it adds no distinct ordering information; failure would be high rank disagreement between original and blurred.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        },
+        "q2022_2": {
+          "code": "c=gauss(z,2.5)-gauss(z,8.0)\nresult=mean(grad(c)[disk])",
+          "origin": "deepseek-flash",
+          "page": "2402.15407v1#p2",
+          "page_digest": "7ccb856161e86c5ddfb23819f92cf2daa3bfda4b26503171b83d2ce4bcad8bd3",
+          "question": "On the disk, does the mean Sobel gradient magnitude of the blurred residual field provide a repeatable ordering of dates?",
+          "risk": "If gradient magnitude is dominated by limb or noise structure and flips ordering under blur, it is not a valid proxy; a control on raw z gradient should behave differently.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        }
+      },
+      "context": "d32766411106813a037d288bbd1d13735a8b32ff2b1a12381d68fe6b7625be8f",
+      "errors": [],
+      "query": "H-alpha image calibration quality morphology survey",
+      "retrieved": [
+        "2509.18214v1#p8",
+        "2309.09591v1#p5",
+        "2402.15407v1#p2"
+      ]
+    },
+    "name": "propose/2022",
+    "seal": "28153f4799f793a46fea6b24d5ccf75cbce1e890111d414dd9be99d398e3c6c8"
+  },
+  "propose/2023": {
+    "body": {
+      "accepted": {},
+      "context": "993054f21a146b6936e5cf60e36f078f7a10132b9c6dd75970c4eaa44c229b46",
+      "errors": [
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "query": "H-alpha image calibration quality morphology structure",
+      "retrieved": [
+        "2509.18214v1#p1",
+        "2309.09591v1#p5",
+        "2402.15407v1#p9"
+      ]
+    },
+    "name": "propose/2023",
+    "seal": "d86c162f28cb686639ae6c40a2fb2b830528eea230818aa672a930f21f459ef9"
+  },
+  "propose/2024": {
+    "body": {
+      "accepted": {
+        "q2024_0": {
+          "code": "s=gauss(z,1.5)\nb=gauss(z,6.0)\nc=s-b\nm=disk&(c<-1.5*std(c[disk]))&(s<-0.02)\nresult=area(m,8)/area(disk,1)",
+          "origin": "deepseek-flash",
+          "page": "2309.09591v1#p5",
+          "page_digest": "c6b5e9136686a35b7e0680dcd8e71e2db5552bc7a01f19bacbb3e3476e8a69c8",
+          "question": "On the disk, does the total area of locally dark, coherent patches (relative to a smoothed background) occupy a repeatable fraction of the disk across dates, recoverable by two observatories?",
+          "risk": "If the ordering of dates flips between original and blurred images, or the matched control (same area on a sign-flipped map) scores comparably, the proxy is not repeatable.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        },
+        "q2024_1": {
+          "code": "c=gauss(z,1.5)-gauss(z,5.0)\nl=abs(laplace(c))\nresult=mean(l[disk])",
+          "origin": "deepseek-flash",
+          "page": "2309.09591v1#p5",
+          "page_digest": "c6b5e9136686a35b7e0680dcd8e71e2db5552bc7a01f19bacbb3e3476e8a69c8",
+          "question": "Does the disk-averaged magnitude of the Laplacian of the fine-scale contrast field, a measure of small-scale edge density, order dates consistently under blurring?",
+          "risk": "If blurring by more than one pixel scale collapses the ordering, or a control using grad instead of laplace gives the same ordering, the proxy is not distinct.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        },
+        "q2024_2": {
+          "code": "m=disk&(z>0.05)\nmc=close_mask(m,3)\nresult=area(mc,10)/area(disk,1)",
+          "origin": "deepseek-flash",
+          "page": "2402.15407v1#p2",
+          "page_digest": "7ccb856161e86c5ddfb23819f92cf2daa3bfda4b26503171b83d2ce4bcad8bd3",
+          "question": "Is the fraction of the disk covered by closed bright coherent regions (after morphological closing) a stable ordering proxy across observatories?",
+          "risk": "If the matched control using open_mask instead of close_mask yields the same date ordering, the closing operation adds no repeatable information.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        }
+      },
+      "context": "eb5b8e50f88242c2303eeb75af40394dc4a8e8f5c5f08afe400b4d218d165093",
+      "errors": [],
+      "query": "H-alpha image calibration quality morphology",
+      "retrieved": [
+        "2509.18214v1#p1",
+        "2309.09591v1#p5",
+        "2402.15407v1#p2"
+      ]
+    },
+    "name": "propose/2024",
+    "seal": "d8c85b4f4fc7d705c451188fe55b0282d0e7e277f04e5ad4d1e7432c218dc613"
+  },
+  "propose/2025": {
+    "body": {
+      "accepted": {
+        "q2025_0": {
+          "code": "s=gauss(z,2.0)\nb=gauss(z,9.0)\nc=s-b\nm=disk&(c<-1.2*std(c[disk]))&(s<-0.02)\nresult=area(m,10)/area(disk,1)",
+          "origin": "deepseek-flash",
+          "page": "2509.18214v1#p1",
+          "page_digest": "8ea2173770ca83431217ff71c9ae6a16d108604f35a194f1a57777b6c65285ae",
+          "question": "On the disk, does the total area of locally dark, coherent patches (relative to a smoothed background) occupy a repeatable fraction of the disk across dates, recoverable by two observatories?",
+          "risk": "Falsified if original-vs-blurred concordance falls below 0.5 or if the matched control (same threshold on |c|) scores higher, indicating the sign of the residual is not the driver.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        },
+        "q2025_1": {
+          "code": "c=gauss(z,2.0)-gauss(z,7.0)\nl=abs(laplace(c))\nresult=mean(l[disk])",
+          "origin": "deepseek-flash",
+          "page": "2309.09591v1#p5",
+          "page_digest": "c6b5e9136686a35b7e0680dcd8e71e2db5552bc7a01f19bacbb3e3476e8a69c8",
+          "question": "Does the disk-averaged magnitude of the Laplacian of the band-pass residual track a repeatable fine-scale roughness ordering of dates under blur?",
+          "risk": "Falsified if blur concordance drops below 0.5 or if a control using grad(c) instead of laplace(c) matches or exceeds it, meaning curvature is not the informative quantity.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        },
+        "q2025_2": {
+          "code": "c=gauss(z,2.5)-gauss(z,8.0)\nresult=quantile(c[disk],0.9)-quantile(c[disk],0.1)",
+          "origin": "deepseek-flash",
+          "page": "2402.15407v1#p2",
+          "page_digest": "7ccb856161e86c5ddfb23819f92cf2daa3bfda4b26503171b83d2ce4bcad8bd3",
+          "question": "Is the disk-wide spread between the 90th and 10th percentile of the band-pass residual a stable ordering proxy that survives Gaussian blurring?",
+          "risk": "Falsified if original and blurred concordance differ by more than 0.2, or if a control using std(c[disk]) alone equals it, showing percentiles add nothing.",
+          "scope": {
+            "claim": "order_of_numeric_proxy_only",
+            "flags": []
+          }
+        }
+      },
+      "context": "22eac342f88417df967eea4ede6b28e7ba7c22c07e86c84a966f6f4203ec33d3",
+      "errors": [],
+      "query": "H-alpha image calibration quality morphology",
+      "retrieved": [
+        "2509.18214v1#p1",
+        "2309.09591v1#p5",
+        "2402.15407v1#p2"
+      ]
+    },
+    "name": "propose/2025",
+    "seal": "528ba77a633a172b7945eff8a589d3caa40be39b00d29cb387d910ccd9a123ba"
+  },
+  "propose/base": {
+    "body": {
+      "accepted": {
+        "area": {
+          "code": "s=gauss(z,2.0)\nb=gauss(z,8.0)\nc=s-b\nn=std(c[disk])\nf=disk&(c<-2.0*n)&(s<-0.01)\nresult=area(f,6)/area(disk,1)",
+          "origin": "fixed",
+          "question": "Is the area proxy repeatable?"
+        },
+        "asymmetry": {
+          "code": "result=abs(mean(z[disk&(y>0)])-mean(z[disk&(y<0)]))",
+          "origin": "fixed",
+          "question": "Is the asymmetry proxy repeatable?"
+        },
+        "band": {
+          "code": "result=std((gauss(z,2.0)-gauss(z,8.0))[disk])",
+          "origin": "fixed",
+          "question": "Is the band proxy repeatable?"
+        },
+        "bright": {
+          "code": "result=mean(z[disk]>0.06)",
+          "origin": "fixed",
+          "question": "Is the bright proxy repeatable?"
+        },
+        "bright_extent": {
+          "code": "result=largest(disk&(z>0.06),6)/area(disk,1)",
+          "origin": "fixed",
+          "question": "Is the bright_extent proxy repeatable?"
+        },
+        "contrast": {
+          "code": "result=std(z[disk])",
+          "origin": "fixed",
+          "question": "Is the contrast proxy repeatable?"
+        },
+        "dark": {
+          "code": "result=mean(z[disk]<-0.06)",
+          "origin": "fixed",
+          "question": "Is the dark proxy repeatable?"
+        },
+        "dark_count": {
+          "code": "result=count(disk&(z<-0.06),6)",
+          "origin": "fixed",
+          "question": "Is the dark_count proxy repeatable?"
+        },
+        "gradient": {
+          "code": "result=mean(grad(z)[disk])",
+          "origin": "fixed",
+          "question": "Is the gradient proxy repeatable?"
+        },
+        "spread": {
+          "code": "result=quantile(z[disk],0.95)-quantile(z[disk],0.05)",
+          "origin": "fixed",
+          "question": "Is the spread proxy repeatable?"
+        }
+      },
+      "errors": []
+    },
+    "name": "propose/base",
+    "seal": "c738b3c6725bb1da14d0059c23cc3e72c6de1f8bfbb4149a99df5b554774f8df"
+  }
+}
