@@ -42,6 +42,10 @@ class StationTests(unittest.TestCase):
         result = ingest(self.path, "mock", [first, second, missing])
         self.assertEqual(result["status"], {"close_pair": 1, "offset_pair": 1, "missing": 1})
         self.assertEqual(result["frames"], 4)
+        twin = ingest(
+            self.path.with_name("other.sqlite"), "mock", [first, second, missing], window=5
+        )
+        self.assertEqual(result["last_seal"], twin["last_seal"])
         self.assertEqual(ingest(self.path, "mock", [first, second, missing]), result)
         with self.assertRaises(ValueError):
             ingest(self.path, "mock", [slot(offset=-4)])

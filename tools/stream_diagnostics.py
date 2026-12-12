@@ -8,17 +8,11 @@ from statistics import mean
 
 from heliades.campaign import REFERENCE
 from heliades.data import write_json
-from heliades.lab_stats import simpler_control
 from heliades.measurements import MonthlyImages
-from heliades.stream_agent import TESTS, diagnostic, summarize
+from heliades.stream_agent import TESTS, diagnostic, meaningful_tests, summarize
 
 from .lab_checks import fingerprint
 from .lab_evaluate import CFG, packet
-
-
-def meaningful_tests(code):
-    """Avoid literal self-comparisons. Other algebraic identities may remain."""
-    return [t for t in TESTS if t != "simple" or simpler_control(code) != code]
 
 
 def analyze(adapter, rows):

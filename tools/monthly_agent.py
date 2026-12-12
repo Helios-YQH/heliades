@@ -21,6 +21,7 @@ def main():
     g.add_argument("--live", action="store_true")
     g.add_argument("--replay", type=Path)
     p.add_argument("--through", type=int, choices=range(1, 49), default=48, metavar="MONTH_COUNT")
+    p.add_argument("--guarded", action="store_true")
     args = p.parse_args()
     data = packet(args.packet, "external")
     src = fingerprint(data)
@@ -38,6 +39,7 @@ def main():
             (lambda m: complete(key, m)) if args.live else None,
             replay,
             args.through,
+            args.guarded,
         )
     )
 

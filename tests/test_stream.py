@@ -42,6 +42,16 @@ class StreamTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 run_agent(image, path / "tamper", replay=record, through=3)
 
+    def test_coverage_and_identity_checks(self):
+        from heliades.campaign import REFERENCE
+        from heliades.stream_agent import guarded_menu, meaningful_tests
+
+        pool = {"a": {"n": 0}, "b": {"n": 4}}
+        self.assertEqual(list(guarded_menu(pool)), ["a"])
+        self.assertNotIn("simple", meaningful_tests(REFERENCE["contrast"]))
+        self.assertNotIn("simple", meaningful_tests(REFERENCE["band"]))
+        self.assertIn("simple", meaningful_tests(REFERENCE["area"]))
+
     def test_no_confirmation_overlap(self):
         from tools.campaign_confirm import reason
         from tools.cv_archive import CONFIRM, DAYS, FOLLOWUP, HOLDOUT, TRANSFER

@@ -9,6 +9,7 @@ from .deepseek import MODEL, estimate_usd
 from .investigator import parse
 from .journal import Journal
 from .lab_math import compile_formula
+from .lab_stats import simpler_control
 from .survey import digest
 
 SYSTEM = """Study station-to-station repeatability of numerical solar H-alpha image proxies.
@@ -47,6 +48,17 @@ def context(rows, index):
             )
         eligible[name] = entry
     return eligible
+
+
+def guarded_menu(eligible):
+    """Explore each open proxy before exploiting successes."""
+    untried = {k: v for k, v in eligible.items() if not v["n"]}
+    return untried or eligible
+
+
+def meaningful_tests(code):
+    """Skip literal self-comparisons. General algebraic equivalence is not established."""
+    return [t for t in TESTS if t != "simple" or simpler_control(code) != code]
 
 
 def decide(journal, label, prompt, payload, client, frozen):
@@ -102,7 +114,7 @@ def summarize(rows):
     }
 
 
-def run_agent(adapter, folder, client=None, replay=None, through=48):
+def run_agent(adapter, folder, client=None, replay=None, through=48, guarded=False):
     from .data import write_json
 
     folder.mkdir(parents=True, exist_ok=True)
@@ -113,6 +125,13 @@ def run_agent(adapter, folder, client=None, replay=None, through=48):
         "period": MONTHS,
         "budget_micro_usd": 95000,
     }
+    if guarded:
+        design.update(
+            task="monthly-refutation-v2",
+            budget_micro_usd=20000,
+            coverage="untried first",
+            allowed={k: meaningful_tests(c) for k, c in REFERENCE.items()},
+        )
     journal = Journal(folder / "stream.sqlite", design)
     events = journal.events()
     trail = {e["name"]: e["body"] for e in events}
@@ -137,6 +156,8 @@ def run_agent(adapter, folder, client=None, replay=None, through=48):
             return turns[label]["answer"]
 
         eligible = context(rows, i)
+        if guarded:
+            eligible = guarded_menu(eligible)
         if reservation in trail:
             turns.update(trail[reservation])
             pick = turns[m + "/pick"]["answer"]
@@ -164,9 +185,15 @@ def run_agent(adapter, folder, client=None, replay=None, through=48):
                 "ties": metrics["ties"],
                 "pairs": metrics["pairs"],
             }
-            requested = ask("challenge", CHALLENGE, initial)
+            options = meaningful_tests(code) if guarded else TESTS
+            instruction = CHALLENGE
+            if guarded:
+                instruction += (
+                    " The only eligible diagnostics are " + ", ".join(options) + ". Use only these."
+                )
+            requested = ask("challenge", instruction, initial)
             test = requested.get("test")
-            if test in TESTS:
+            if test in options:
                 row["valid_actions"] += 1
             else:
                 test = "blur"
@@ -209,7 +236,11 @@ def run_agent(adapter, folder, client=None, replay=None, through=48):
             flush=True,
         )
     record = {"design": digest(design), "decisions": decisions, "seal": last}
-    if replay is not None and through == len(MONTHS) and replay != record:
+    if (
+        replay is not None
+        and (through == len(MONTHS) or len(decisions) >= len(frozen))
+        and replay != record
+    ):
         raise ValueError("trajectory does not reproduce")
     write_json(folder / "actions.json", record)
     write_json(folder / "stream.json", {"summary": summarize(rows), "months": rows})

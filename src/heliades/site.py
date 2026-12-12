@@ -50,7 +50,7 @@ def ingest(path, station, slots, window=5.0):
         or not 0 <= window <= 60
     ):
         raise ValueError("invalid station or matching tolerance")
-    study = Journal(path, {"type": "station-v1", "station": station, "window_s": window})
+    study = Journal(path, {"type": "station-v1", "station": station, "window_s": float(window)})
     events = study.events()
     byminute = {timestamp(e["name"]): e["body"] for e in events[1:]}
     seen = {
