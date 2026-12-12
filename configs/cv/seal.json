@@ -1,0 +1,7 @@
+{
+  "agent": "texture-direct",
+  "baseline": "radial_symmetric",
+  "method": "gong-match-macro-v1",
+  "proposals": "bb5925db354007d265335e3d4413e446fa607ef97fe47e84a73c85b841bff0ef",
+  "validation": "ffc4c431c5f64b5747a0ae3e6d5e75ce67b13cd6cc6e7cdd9c35f4fb433af3cd"
+}
