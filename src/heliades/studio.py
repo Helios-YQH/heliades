@@ -271,6 +271,9 @@ class Studio:
         protocol = dict(plan=plan, rule=studies.rule(plan["study"]),
                         development_evidence=event["seal"], decision=report["seal"],
                         confirmation_sha256=studies.checksum(plan["study"], "confirmation"))
+        from .history import check_binding
+
+        check_binding(protocol)
         dbpath = self.folder / "confirmation.sqlite"
         if not freeze_only and not dbpath.exists():
             raise ValueError("freeze the plan before confirmation")

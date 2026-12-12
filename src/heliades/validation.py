@@ -10,19 +10,26 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .data import resolve_asset, sha256
+from .history import BOUND, check_binding
 from .solar_discovery import STUDIES, SolarStudies
 from .survey import digest
 
 
 def reserve(path, protocol):
     # A crash can retry the same hypothesis, never switch it after unblinding.
-    signature = digest([protocol["plan"], protocol["rule"]])
+    role = check_binding(protocol)
     packet = protocol["confirmation_sha256"]
+    signature = digest([protocol["plan"], protocol["rule"]])
+    if role == "archival_replay":
+        signature = BOUND[packet]
     with closing(sqlite3.connect(path, timeout=20)) as db, db:
         db.execute("BEGIN IMMEDIATE")
         db.execute(
             "CREATE TABLE IF NOT EXISTS consumed (packet TEXT PRIMARY KEY, plan TEXT)"
         )
+        if role == "archival_replay":
+            db.execute("CREATE TABLE IF NOT EXISTS replays (protocol TEXT PRIMARY KEY, packet TEXT)")
+            db.execute("INSERT OR IGNORE INTO replays VALUES (?,?)", (digest(protocol), packet))
         db.execute("INSERT OR IGNORE INTO consumed VALUES (?, ?)", (packet, signature))
         saved = db.execute(
             "SELECT plan FROM consumed WHERE packet=?", (packet,)
@@ -47,6 +54,8 @@ def register_units(path, instrument, data, packet=None):
             row = db.execute(
                 "SELECT owner FROM units WHERE instrument=? AND kind=? AND unit=?", key
             ).fetchone()
+            if row and row[0] == "sealed":
+                raise ValueError("observation is reserved and not released")
             if row and row[0] != owner:
                 # Previously scored data may be used for development. Retain its owner.
                 if packet is not None:
@@ -57,6 +66,7 @@ def register_units(path, instrument, data, packet=None):
 
 def evaluate(config_path, inputs, protocol, registry=None):
     """Compare the frozen contract with the installed measurement implementation."""
+    role = check_binding(protocol)
     studies = SolarStudies(config_path, inputs)
     plan = protocol["plan"]
     study = plan["study"]
@@ -71,9 +81,12 @@ def evaluate(config_path, inputs, protocol, registry=None):
         reserve(registry, protocol)
         register_units(registry, STUDIES[study][0], data, protocol["confirmation_sha256"])
     try:
-        return studies.evaluate(plan, data, confirm=True)
+        result = studies.evaluate(plan, data, confirm=True)
     except (ValueError, ArithmeticError) as exc:
-        return {"status": "measurement_failed", "error": str(exc)[:180]}
+        result = {"status": "measurement_failed", "error": str(exc)[:180]}
+    if role == "archival_replay":
+        result["evidence_role"] = role
+    return result
 
 
 def explore_image(config_path, inputs, candidate):

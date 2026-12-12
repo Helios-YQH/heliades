@@ -49,6 +49,10 @@ def main(argv=None):
     site.add_argument("--station", required=True)
     site.add_argument("--window", type=float, default=5)
 
+    seed = commands.add_parser("seed-registry", help="register past dates and exposures from manifests")
+    seed.add_argument("path", type=Path)
+    seed.add_argument("--configs", type=Path, default=Path("configs"))
+
     fund = commands.add_parser("init-allowance", help="create a shared API ceiling in micro-USD")
     fund.add_argument("path", type=Path)
     fund.add_argument("--cap", required=True, type=int)
@@ -78,7 +82,11 @@ def main(argv=None):
 
     args = parser.parse_args(argv)
     try:
-        if args.command == "init-allowance":
+        if args.command == "seed-registry":
+            from .history import seed
+
+            result = seed(args.path, args.configs)
+        elif args.command == "init-allowance":
             from .funding import initialize
 
             result = initialize(args.path, args.cap, args.paid, args.held)
