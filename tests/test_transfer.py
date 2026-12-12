@@ -24,6 +24,17 @@ class TransferTest(unittest.TestCase):
     configure = fixtures.DiscoveryTest.configure
     report = fixtures.DiscoveryTest.report
 
+    def test_same_project_cannot_dispatch_twice(self):
+        lease = sqlite3.connect(self.root / "coordinator.sqlite")
+        try:
+            lease.execute("BEGIN IMMEDIATE")
+            with self.assertRaisesRegex(ValueError, "already running"):
+                run(self.config, self.root, actions=ACTIONS)
+            self.assertFalse((self.root / "discovery.sqlite").exists())
+        finally:
+            lease.close()
+        self.assertEqual(run(self.config, self.root, actions=ACTIONS)["status"], "criterion_met")
+
     def test_external_turns_restore_without_api_and_exclude_holdout(self):
         old = self.root / "old"
         run(self.config, old, actions=ACTIONS)

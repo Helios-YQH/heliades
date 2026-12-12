@@ -2,12 +2,14 @@
 
 import json
 import sqlite3
+import shutil
 import subprocess
 import sys
 from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from .data import resolve_asset, sha256
 from .solar_discovery import STUDIES, SolarStudies
 from .survey import digest
 
@@ -87,8 +89,19 @@ def validate(config_path, inputs, protocol, registry=None):
 def _worker(config_path, inputs, task, *, confirmation, registry=None):
     # The child gets no provider, model history, environment secrets or inherited stdin.
     ledger = str(Path(registry).resolve()) if registry else None
-    payload = [str(config_path.resolve()), inputs, task, confirmation, ledger]
     with TemporaryDirectory() as directory:
+        if not confirmation:
+            # Only stage a verified copy, never a link or the real project path.
+            # Isolation here is by interpreter and input contract, not a kernel sandbox.
+            spec = inputs["gong"]["development"]
+            packet = Path(directory) / "development.npz"
+            shutil.copyfile(resolve_asset(config_path, spec["path"]), packet)
+            packet.chmod(0o400)
+            if sha256(packet) != spec["sha256"]:
+                raise ValueError("gong development SHA-256 mismatch")
+            inputs = {"gong": {"development": {"path": packet.name, "sha256": spec["sha256"]}}}
+            config_path = packet.parent / "input.json"
+        payload = [str(config_path.resolve()), inputs, task, confirmation, ledger]
         try:
             result = subprocess.run(
                 [

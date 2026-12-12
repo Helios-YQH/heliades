@@ -402,7 +402,7 @@ class DiscoveryTest(unittest.TestCase):
 
         inputs = {
             "gong": {
-                "development": {"path": "dev.npz"},
+                "development": {"path": self.dev.name, "sha256": sha256(self.dev)},
                 "confirmation": {"path": "secret.npz"},
             }
         }
@@ -413,5 +413,8 @@ class DiscoveryTest(unittest.TestCase):
             outcome = explore_image(self.config, inputs, {"study": "cross_site"})
         self.assertEqual(outcome["status"], "measurement_failed")
         self.assertNotIn("secret.npz", child.call_args.kwargs["input"])
+        self.assertNotIn(str(self.config.parent), child.call_args.kwargs["input"])
+        self.assertFalse(Path(child.call_args.kwargs["cwd"]).exists())
+        self.assertTrue(self.dev.is_file())
         self.assertNotIn("DEEPSEEK_API_KEY", child.call_args.kwargs["env"])
         self.assertIn("-I", child.call_args.args[0])

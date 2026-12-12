@@ -1,7 +1,9 @@
 """Resumable research loop. Protocols are frozen before opening confirmation data."""
 
 import json
-from functools import partial
+import sqlite3
+from contextlib import closing
+from functools import partial, wraps
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -157,6 +159,24 @@ def _export(journal, out):
     return final
 
 
+def _single_writer(function):
+    """Prevent simultaneous execution even before the next journal milestone."""
+    @wraps(function)
+    def guarded(config_path, out, **kwargs):
+        out.mkdir(parents=True, exist_ok=True)
+        # A separate lock avoids holding the journal or shared allowance across I/O.
+        with closing(sqlite3.connect(out / "coordinator.sqlite", timeout=0)) as lease:
+            try:
+                lease.execute("BEGIN IMMEDIATE")
+            except sqlite3.OperationalError as error:
+                if error.sqlite_errorcode in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                    raise ValueError("discovery coordinator already running") from None
+                raise
+            return function(config_path, out, **kwargs)
+    return guarded
+
+
+@_single_writer
 def run(
     config_path,
     out,
@@ -194,7 +214,6 @@ def run(
         if external or actions is not None:
             raise ValueError("shared allowance is for provider calls only")
         pool = {"path": str(allowance.resolve()), "id": status(allowance)["id"]}
-    out.mkdir(parents=True, exist_ok=True)
     journal = Journal(
         out / "discovery.sqlite",
         {
