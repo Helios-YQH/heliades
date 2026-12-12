@@ -278,3 +278,49 @@ class DiscoveryTest(unittest.TestCase):
         report["events"][1]["body"] = {}
         with self.assertRaisesRegex(ValueError, "changed event"):
             signatures(report)
+
+    def test_failed_revision_creates_one_repair_branch(self):
+        from heliades.research_graph import review
+
+        actions = {
+            **ACTIONS,
+            "decide/1": {
+                "action": "revise",
+                "reason": "Check a narrower timing window.",
+            },
+            "propose/2": ACTIONS["propose/1"],
+            "propose/3": {
+                "proposals": [
+                    {**PROPOSAL, "parameters": {"seconds": 2, "fraction": 0.75}}
+                ]
+            },
+            "decide/2": {**CONFIRM, "candidate": "3/1"},
+        }
+        result = run(self.config, self.out, actions=actions, repair=True)
+        self.assertEqual(result["status"], "criterion_not_met")
+        report = self.report()
+        self.assertNotIn("explore/2/1", report["graph"])
+        self.assertIn("propose/2", report["graph"]["propose/3"]["depends_on"])
+        self.assertEqual(len(report["graph"]["confirm"]["counterexamples"]), 13)
+        self.assertEqual(
+            review(report["events"], "explore/3/1")["recheck"],
+            ["decide/2", "freeze", "confirm", "finish"],
+        )
+        self.assertEqual(
+            review(report["events"], "explore/1/1")["conclusion"], "review_required"
+        )
+        with self.assertRaisesRegex(ValueError, "unknown evidence"):
+            review(report["events"], "explore/2/1")
+
+    def test_explicit_abstention_does_not_trigger_repair(self):
+        actions = {
+            **ACTIONS,
+            "decide/1": {
+                "action": "revise",
+                "reason": "Check a narrower timing window.",
+            },
+            "propose/2": {"proposals": []},
+        }
+        result = run(self.config, self.out, actions=actions, repair=True)
+        self.assertEqual(result["status"], "abstained")
+        self.assertNotIn("propose/3", self.names())

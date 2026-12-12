@@ -10,6 +10,7 @@ from .deepseek import MAX_REQUEST_BYTES, MODEL, estimate_usd
 from .discovery_report import conclusion
 from .journal import BudgetExhausted, Journal
 from .lab_papers import pages, search
+from .research_graph import research_graph
 from .survey import digest
 
 
@@ -130,6 +131,7 @@ def run(
     sources=None,
     freeze_only=False,
     registry=None,
+    repair=False,
 ):
     from .solar_discovery import SolarStudies
 
@@ -153,6 +155,7 @@ def run(
             "mode": "scripted" if actions is not None else MODEL,
             "actions_sha256": digest(actions) if actions is not None else None,
             "budget_micro_usd": budget,
+            **({"repair": True} if repair else {}),
             **({"literature": library} if library else {}),
             **({"registry": str(registry.resolve())} if registry is not None else {}),
         },
@@ -213,6 +216,15 @@ def run(
                 "goal": config["goal"],
                 "studies": studies.inventory(),
                 "prior": observations(),
+                **(
+                    {
+                        "repair": "Your revision failed. Submit one or two new measurements. Change the "
+                        "actual formula or parameters. Avoid repeating rejected programs. "
+                        "Use another registered study if the comparison is uninformative."
+                    }
+                    if round_no == 3
+                    else {}
+                ),
                 "papers": references,
                 "previous_decision": recorded.get("decide/1", {}).get("body"),
                 "rejected": [
@@ -293,7 +305,7 @@ def run(
             for key, evaluation in evaluations.items()
         }
 
-    def decide(round_no):
+    def decide(round_no, attempt):
         body = ask(
             f"decide/{round_no}",
             "decide",
@@ -301,7 +313,7 @@ def run(
                 "goal": config["goal"],
                 "measured": observations(),
                 "can_revise": round_no == 1,
-                "rejected": recorded[f"propose/{round_no}"]["body"]["rejected"],
+                "rejected": recorded[f"propose/{attempt}"]["body"]["rejected"],
             },
         )
         try:
@@ -329,6 +341,13 @@ def run(
         except (ArithmeticError, ValueError) as exc:
             return {"status": "measurement_failed", "error": str(exc)[:180]}
 
+    def experiment(attempt):
+        proposal = step(f"propose/{attempt}", partial(propose, attempt))
+        for key, candidate in proposal["accepted"].items():
+            candidates[key] = candidate
+            evaluations[key] = step(f"explore/{key}", partial(explore, candidate))
+        return proposal
+
     try:
         references = {}
         if library:
@@ -338,14 +357,24 @@ def run(
             if library and not references:
                 decision = {"action": "abstain", "reason": "no matching literature"}
                 break
-            proposal = step(f"propose/{round_no}", partial(propose, round_no))
-            for key, candidate in proposal["accepted"].items():
-                candidates[key] = candidate
-                evaluations[key] = step(f"explore/{key}", partial(explore, candidate))
+            attempt = round_no
+            proposal = experiment(attempt)
+            if (
+                repair
+                and round_no == 2
+                and (proposal["accepted"] or proposal["rejected"])
+            ):
+                usable = any(
+                    evaluations[key]["status"] == "measured"
+                    for key in proposal["accepted"]
+                )
+                if not usable:
+                    attempt = 3
+                    proposal = experiment(attempt)
             if not proposal["accepted"] and not proposal["rejected"]:
                 decision = {"action": "abstain", "reason": "no proposals"}
                 break
-            decision = step(f"decide/{round_no}", partial(decide, round_no))
+            decision = step(f"decide/{round_no}", partial(decide, round_no, attempt))
             if decision["action"] != "revise":
                 break
     except BudgetExhausted:
@@ -409,6 +438,7 @@ def run(
         "events": journal.events(),
         "spending": journal.spending(),
     }
+    report["graph"] = research_graph(report["events"])
     if evidence:
         report["conclusion"] = conclusion(protocol, outcome, evidence)
     _write_report(out / "discovery.json", report)

@@ -55,15 +55,24 @@ def main(argv=None):
     discovery.add_argument("--config", required=True, type=Path)
     discovery.add_argument("--out", required=True, type=Path)
     discovery.add_argument("--sources", type=Path, help="pinned manifest beside local PDFs")
+    discovery.add_argument("--repair", action="store_true", help="retry one failed revision")
     discovery.add_argument("--registry", type=Path, help="shared confirmation consumption database")
     discovery.add_argument("--freeze-only", action="store_true", help="stop before confirmation")
     mode = discovery.add_mutually_exclusive_group(required=True)
     mode.add_argument("--actions", type=Path, help="offline scripted decisions")
     mode.add_argument("--budget-micro-usd", type=int, help="cap for live or journaled model calls")
 
+    review = commands.add_parser("review-discovery", help="trace downstream evidence dependencies")
+    review.add_argument("report", type=Path)
+    review.add_argument("--changed", required=True, help="changed event, e.g. explore/1/1")
+
     args = parser.parse_args(argv)
     try:
-        if args.command == "discover":
+        if args.command == "review-discovery":
+            from .research_graph import review as trace_change
+
+            result = trace_change(json.loads(args.report.read_text())["events"], args.changed)
+        elif args.command == "discover":
             from .discovery import run as discover
 
             key = os.environ.get("DEEPSEEK_API_KEY")
@@ -75,6 +84,7 @@ def main(argv=None):
                 sources=args.sources,
                 freeze_only=args.freeze_only,
                 registry=args.registry,
+                repair=args.repair,
                 actions=json.loads(args.actions.read_text()) if args.actions else None,
             )
         elif args.command == "site-replay":

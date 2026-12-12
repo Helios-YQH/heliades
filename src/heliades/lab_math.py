@@ -135,6 +135,20 @@ def node(expr, env):
         a, index = child(expr.value), child(expr.slice)
         if isinstance(index, np.ndarray) and index.dtype == bool and index.shape == DISK.shape:
             return plane(a)[index]
+    # Interpret only the literal cast. Never dispatch a user-selected method.
+    if (
+        isinstance(expr, ast.Call)
+        and isinstance(expr.func, ast.Attribute)
+        and expr.func.attr == "astype"
+        and len(expr.args) == 1
+        and isinstance(expr.args[0], ast.Name)
+        and expr.args[0].id == "float"
+        and not expr.keywords
+    ):
+        value = child(expr.func.value)
+        if not isinstance(value, np.ndarray):
+            raise ValueError("astype(float) requires an array")
+        return np.asarray(value, dtype=float)
     if isinstance(expr, ast.Call) and isinstance(expr.func, ast.Name):
         key = expr.func.id
         if key in FUNCTIONS and len(expr.args) == ARITY[key] and not expr.keywords:

@@ -60,7 +60,12 @@ class LabTests(unittest.TestCase):
         np.testing.assert_allclose(fields(image * 3)["z"], env["z"])
         self.assertEqual(compile_formula("result=area(z<-0.3,6)")(env), 6)
         self.assertEqual(compile_formula("result=count(z<-0.3,7)")(env), 0)
+        cast = compile_formula("result=mean((z[disk]<-0.3).astype(float))")
+        self.assertEqual(cast(env), 6 / env["disk"].sum())
         for code in (
+            "result=mean(z.astype(object))",
+            "result=mean(z.astype(float,copy=False))",
+            "result=mean(z.flatten())",
             "import os",
             "result=open(1)",
             "result=I.shape",

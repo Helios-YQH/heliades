@@ -18,6 +18,12 @@ TEST = [
     for m in range(1, 13)
     for d in (3, 10, 17, 24)
 ]
+REPLICATION = [
+    f"{y}{m:02}{d:02}"
+    for y in (2017, 2021)
+    for m in range(1, 13)
+    for d in (7, 14, 21, 28)
+]
 GOAL = (
     "Find a falsifiable way to measure repeatable structure in solar H-alpha surveys. "
     "Use literature and the paired image data. Investigate competing explanations "
@@ -26,8 +32,9 @@ GOAL = (
 )
 
 
-def build(root, pins):
-    if set(pins) != set(DEV + TEST):
+def build(root, pins, replication=False):
+    calendar = REPLICATION if replication else TEST
+    if set(pins) != set(DEV + calendar):
         raise ValueError("wrong discovery calendar")
     raw = root / "archive"
     raw.mkdir(parents=True, exist_ok=True)
@@ -36,9 +43,9 @@ def build(root, pins):
         return fetch(raw, day, pins[day], "BC", 18)
 
     with ThreadPoolExecutor(max_workers=6) as pool:
-        list(pool.map(acquire, DEV + TEST))
+        list(pool.map(acquire, DEV + calendar))
     inputs = {}
-    for split, dates in (("development", DEV), ("confirmation", TEST)):
+    for split, dates in (("development", DEV), ("confirmation", calendar)):
         path = root / (split + ".npz")
         with TemporaryDirectory(dir=root) as temp:
             packet = Path(temp) / path.name
@@ -49,12 +56,21 @@ def build(root, pins):
             if not path.exists():
                 packet.replace(path)
         inputs[split] = {"path": path.name, "sha256": checksum}
-    write_json(root / "project.json", {"goal": GOAL, "inputs": {"gong": inputs}})
+    goal = GOAL
+    if replication:
+        goal = (
+            "Independently replicate or falsify a literature-motivated above-chance "
+            "ordering result for the solar survey. Propose an image measurement and "
+            "include repeatability as a primary candidate. Assess sensitivity to blur "
+            "and the strong bandpass baseline separately."
+        )
+    write_json(root / "project.json", {"goal": goal, "inputs": {"gong": inputs}})
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("pins", type=Path)
+    parser.add_argument("--replication", action="store_true")
     args = parser.parse_args()
-    build(args.root, json.loads(args.pins.read_text()))
+    build(args.root, json.loads(args.pins.read_text()), args.replication)

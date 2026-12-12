@@ -34,7 +34,7 @@ IMAGE_SCHEMA = {
         "z is radial-normalized contrast. I, x, y, r are maps, disk a boolean mask. "
         "Functions std(vector), mean(vector), abs(map), quantile(vector,q), "
         "gauss(map,sigma), grad(map) returns magnitude only, area(mask,min_pixels), "
-        "count(mask,min_pixels). No other arguments, imports, slices or attributes."
+        "count(mask,min_pixels). Only .astype(float) casts. No imports or slices."
     )
 }
 TIMING_SCHEMA = {
