@@ -12,6 +12,7 @@ dependencies = []
 [project.optional-dependencies]
 fits = ["astropy>=6,<9"]
 survey = ["astropy>=6,<9", "numpy>=2,<3", "quickjs==1.19.4"]
+lab = ["astropy>=6,<9", "numpy>=2,<3", "scipy>=1.12,<2", "opencv-python-headless>=4.10,<5"]
 
 [project.scripts]
 heliades = "heliades.cli:main"

@@ -22,6 +22,11 @@ DAYS = [
 EXTRA = [f"2026{m:02}{d:02}" for m in range(1, 12) for d in (5, 12, 19, 26)]
 
 
+TRANSFER = [
+    f"{y}{m:02}{d:02}" for y in range(2022, 2026) for m in range(1, 13) for d in (4, 11, 18, 25)
+]
+
+
 def read(url):
     for attempt in range(3):
         try:
@@ -36,34 +41,36 @@ def read(url):
             time.sleep(2**attempt)
 
 
-def choose(day, listing):
-    names = re.findall('href="(' + day + r'\d{6}[LU]h\.fits\.fz)"', listing)
+def choose(day, listing, stations="LU", hour=6):
+    if stations not in ("LU", "BC"):
+        raise ValueError("invalid site pair")
+    names = re.findall('href="(' + day + r"\d{6}[" + stations + r']h\.fits\.fz)"', listing)
     if not re.search(day + r"\d{6}[A-Z]h\.fits\.fz", listing):
         raise ValueError("unrecognized or empty directory")
-    offsets = {"L": [], "U": []}
+    offsets = {site: [] for site in stations}
     for name in names:
         t = datetime.strptime(name[:14], "%Y%m%d%H%M%S")
-        dt = (t.hour - 6) * 3600 + t.minute * 60 + t.second
+        dt = (t.hour - hour) * 3600 + t.minute * 60 + t.second
         if abs(dt) <= 2700:
             offsets[name[14]].append((dt, name))
     options = [
         (max(abs(a), abs(b)), abs(a - b), x, y)
-        for a, x in offsets["L"]
-        for b, y in offsets["U"]
+        for a, x in offsets[stations[0]]
+        for b, y in offsets[stations[1]]
         if abs(a - b) <= 60
     ]
     return list(min(options)[2:]) if options else []
 
 
-def fetch(folder, day, pin=None):
+def fetch(folder, day, pin=None, stations="LU", hour=6):
     base = f"{BASE}/{day[:6]}/{day}/"
     slot = folder / f"{day}.json"
     if pin is None and slot.exists():
         pin = json.loads(slot.read_text())
-    names = choose(day, read(base).decode()) if pin is None else list(pin)
+    names = choose(day, read(base).decode(), stations, hour) if pin is None else list(pin)
     hashes = {}
     for name in names:
-        if not re.fullmatch(day + r"\d{6}[LU]h\.fits\.fz", name):
+        if not re.fullmatch(day + r"\d{6}[" + stations + r"]h\.fits\.fz", name):
             raise ValueError("invalid archive name")
         path = folder / name
         if not path.exists():
@@ -84,9 +91,12 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
     p.add_argument("--pins", type=Path)
-    p.add_argument("--extension", action="store_true")
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--extension", action="store_true")
+    group.add_argument("--transfer", action="store_true")
     args = p.parse_args()
-    dates = EXTRA if args.extension else DAYS
+    dates = TRANSFER if args.transfer else EXTRA if args.extension else DAYS
+    stations, hour = ("BC", 18) if args.transfer else ("LU", 6)
     args.folder.mkdir(exist_ok=True, parents=True)
     pins = json.loads(args.pins.read_text()) if args.pins else None
 
@@ -95,7 +105,7 @@ def main():
 
     def job(day):
         try:
-            fetch(args.folder, day, pins[day] if pins is not None else None)
+            fetch(args.folder, day, pins[day] if pins is not None else None, stations, hour)
         except (OSError, ValueError) as exc:
             print(day, str(exc)[:120], flush=True)
             return False
