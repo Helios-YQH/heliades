@@ -23,6 +23,19 @@ ROOTS = {
 }
 
 
+# This date failed the existing geometry contract before any transfer scores
+# were calculated. Keep both archive hashes in the download and audit trail.
+EXCLUDED = {"holdout": {"20191226": "20191226060230Lh.fits.fz"}}
+
+
+def check_exclusion(folder, pins, name):
+    if len(pins) != 2 or name not in pins or any(sha256(folder / n) != v for n, v in pins.items()):
+        raise ValueError("changed exclusion input")
+    h = fits.getheader(folder / name, 1)
+    if h.get("ECLIPSE") != 1 or h.get("RADIUS") != 0 or "FNDLMBMA" in h or "FNDLMBMI" in h:
+        raise ValueError("exclusion reason changed")
+
+
 def read_frame(path, stamp, site, checksum):
     if sha256(path) != checksum:
         raise ValueError("raw hash changed")
@@ -55,6 +68,9 @@ def prepare(folder, split, out):
     dates, images, quality, offsets = [], [], [], []
     seen = set()
     for d in days:
+        if d in EXCLUDED.get(split, {}):
+            check_exclusion(folder, pins[d], EXCLUDED[split][d])
+            continue
         if not pins[d]:
             continue
         if len(pins[d]) != 2:

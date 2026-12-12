@@ -12,7 +12,7 @@ from heliades.lab_math import scope
 from heliades.lab_stats import compact, concordance, experiment
 from heliades.survey import digest
 
-from .lab_frames import CFG, ROOTS
+from .lab_frames import CFG, EXCLUDED, ROOTS
 
 BASELINES = {
     "bright": "result = mean(z[disk] > 0.06)",
@@ -32,7 +32,7 @@ DESIGN = {
 def packet(path, split):
     days, pins, _, _ = ROOTS[split]
     archive = json.loads((CFG / pins).read_text())
-    expected = [d for d in days if archive[d]]
+    expected = [d for d in days if archive[d] and d not in EXCLUDED.get(split, {})]
     with np.load(path, allow_pickle=False) as f:
         if (
             f["dates"].tolist() != expected
