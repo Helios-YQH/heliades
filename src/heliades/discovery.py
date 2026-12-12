@@ -335,6 +335,10 @@ def run(
 
     def explore(candidate):
         # Dataset integrity errors propagate. A bad measurement is candidate feedback.
+        if candidate["study"] != "timing":
+            from .validation import explore_image
+
+            return explore_image(config_path, config["inputs"], candidate)
         instrument = studies.development(candidate["study"])
         try:
             return studies.evaluate(candidate, instrument)

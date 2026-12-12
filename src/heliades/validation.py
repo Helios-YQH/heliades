@@ -49,9 +49,19 @@ def evaluate(config_path, inputs, protocol):
         return {"status": "measurement_failed", "error": str(exc)[:180]}
 
 
+def explore_image(config_path, inputs, candidate):
+    # Include only the development file and its checksum. Never send the full catalog.
+    payload = {"gong": {"development": inputs["gong"]["development"]}}
+    return _worker(config_path, payload, candidate, confirmation=False)
+
+
 def validate(config_path, inputs, protocol):
+    return _worker(config_path, inputs, protocol, confirmation=True)
+
+
+def _worker(config_path, inputs, task, *, confirmation):
     # The child gets no provider, model history, environment secrets or inherited stdin.
-    payload = [str(config_path.resolve()), inputs, protocol]
+    payload = [str(config_path.resolve()), inputs, task, confirmation]
     with TemporaryDirectory() as directory:
         try:
             result = subprocess.run(
@@ -74,12 +84,22 @@ def validate(config_path, inputs, protocol):
                 check=True,
             )
         except subprocess.TimeoutExpired:
+            if not confirmation:
+                return {
+                    "status": "measurement_failed",
+                    "error": "development program timed out",
+                }
             raise ValueError(
                 "confirmation timed out, resume the frozen study"
             ) from None
-        except subprocess.CalledProcessError:
+        except subprocess.CalledProcessError as exc:
+            if not confirmation and exc.returncode < 0:
+                return {
+                    "status": "measurement_failed",
+                    "error": "development worker interrupted",
+                }
             raise ValueError(
-                "confirmation worker failed, check installation and packets"
+                "measurement worker failed, check installation and packets"
             ) from None
     record = json.loads(result.stdout)
     if "invalid" in record:
@@ -88,9 +108,28 @@ def validate(config_path, inputs, protocol):
 
 
 if __name__ == "__main__":
-    path, inputs, protocol = json.load(sys.stdin)
+    path, inputs, task, confirmation = json.load(sys.stdin)
+    if sys.platform == "linux":
+        import resource
+
+        for limit, cap in (
+            (resource.RLIMIT_AS, 4 * 1024**3),
+            (resource.RLIMIT_CPU, 210),
+            (resource.RLIMIT_CORE, 0),
+        ):
+            _, hard = resource.getrlimit(limit)
+            bound = cap if hard == resource.RLIM_INFINITY else min(cap, hard)
+            resource.setrlimit(limit, (bound, bound))
     try:
-        record = evaluate(Path(path), inputs, protocol)
+        if confirmation:
+            record = evaluate(Path(path), inputs, task)
+        else:
+            studies = SolarStudies(Path(path), inputs)
+            development = studies.development(task["study"])
+            try:
+                record = studies.evaluate(task, development)
+            except (ValueError, ArithmeticError) as exc:
+                record = {"status": "measurement_failed", "error": str(exc)[:180]}
     except (OSError, KeyError, ValueError, ImportError) as error:
         record = {"invalid": str(error)}
     print(json.dumps(record, allow_nan=False))

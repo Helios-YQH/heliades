@@ -324,3 +324,24 @@ class DiscoveryTest(unittest.TestCase):
         result = run(self.config, self.out, actions=actions, repair=True)
         self.assertEqual(result["status"], "abstained")
         self.assertNotIn("propose/3", self.names())
+
+    def test_development_worker_has_no_confirmation_or_provider_context(self):
+        from subprocess import TimeoutExpired
+
+        from heliades.validation import explore_image
+
+        inputs = {
+            "gong": {
+                "development": {"path": "dev.npz"},
+                "confirmation": {"path": "secret.npz"},
+            }
+        }
+        with patch(
+            "heliades.validation.subprocess.run",
+            side_effect=TimeoutExpired("worker", 240),
+        ) as child:
+            outcome = explore_image(self.config, inputs, {"study": "cross_site"})
+        self.assertEqual(outcome["status"], "measurement_failed")
+        self.assertNotIn("secret.npz", child.call_args.kwargs["input"])
+        self.assertNotIn("DEEPSEEK_API_KEY", child.call_args.kwargs["env"])
+        self.assertIn("-I", child.call_args.args[0])
