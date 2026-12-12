@@ -1,4 +1,5 @@
 """Fixed 2024 KSO transfer. Stage and pin both timelines before measuring pixels."""
+import csv
 import json
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -63,6 +64,14 @@ def compare(errors):
 
 def run(root):
     train, test = stage(root, 6), stage(root, 7)
+    cfg = Path("configs/survey")
+    with (cfg / "archive.tsv").open() as f:
+        june = {Path(r["url"]).name: r["sha256"] for r in csv.DictReader(f, delimiter="\t")
+                if r["split"].startswith("kso") and r["url"]}
+    july = json.loads((cfg / "july-pins.json").read_text())
+    for rows, expected in ((train, june), (test, july)):
+        if {Path(s["url"]).name: s["sha256"] for s in rows if s["url"]} != expected:
+            raise ValueError("archive differs from the registered replay")
     if sum(bool(s["url"]) for s in train) != 91:
         raise ValueError("unexpected training coverage")
     def measure(rows):

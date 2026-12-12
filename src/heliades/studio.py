@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
-from . import deepseek, lab_papers
+from . import deepseek, funding, lab_papers
 from .data import sha256
 from .journal import Journal, BudgetExhausted
 from .solar_discovery import SolarStudies
@@ -83,7 +83,7 @@ def snapshot(events):
 
 class Studio:
     def __init__(self, folder, packet, goal, *, turns=16, budget=0, memory=None,
-                 papers=None, online=False, live=False, domain="numeric"):
+                 papers=None, online=False, live=False, domain="numeric", allowance=None):
         import numpy as np
         self.folder, self.packet, self.papers = folder, packet, papers
         if type(online) is not bool or type(live) is not bool or domain not in ("numeric", "gong"):
@@ -101,6 +101,9 @@ class Studio:
                            online=online, papers=papers[1] if papers else None,
                            provider=deepseek.MODEL if live else "external",
                            budget_micro_usd=budget)
+        if allowance is not None:
+            pool = funding.status(allowance)
+            self.design["funding"] = {"path": str(Path(allowance).resolve()), "id": pool["id"]}
         self.log = Journal(folder / "studio.sqlite", self.design)
         self.live = live
 
@@ -117,6 +120,9 @@ class Studio:
         elif (self.live and self.log.spending()["calls"] < len(events)
               and self.log.spending()["paid_micro_usd"] + 6000 > self.log.cap):
             status = "budget_limit"
+        if status == "active" and self.live and self.log.pool and self.log.spending()["calls"] < len(events):
+            if funding.status(self.log.pool["path"])["available"] < 6000:
+                status = "shared_budget_limit"
         return dict(status=status, remaining=remaining, seal=last["seal"], topics=topics,
                     lessons=lessons, spending=self.log.spending())
 
@@ -245,7 +251,7 @@ class Studio:
     def confirm(self, config, registry, *, freeze_only=True):
         """Only re-evaluate registered formulas. Never run arbitrary code on holdout."""
         from .discovery import load_config
-        from .validation import reserve, validate
+        from .validation import register_units, reserve, validate
         report = self.report()
         if report["status"] != "finished":
             raise ValueError("finish and nominate a measured event first")
@@ -274,8 +280,9 @@ class Studio:
         if freeze_only:
             return {"protocol": protocol, "seal": events[0]["seal"]}
         if len(events) == 1:
+            register_units(registry, "gong", studies.development(plan["study"]))
             reserve(registry, protocol)
-            result = validate(config, inputs, protocol)
+            result = validate(config, inputs, protocol, registry)
             ledger.append("result", result, events[0]["seal"])
         return ledger.events()[-1]
 
@@ -294,6 +301,8 @@ def main(argv=None):
     params = json.loads(args.project.read_text())
     root = args.project.parent
     packet = root / params.pop("packet")
+    if "allowance" in params:
+        params["allowance"] = root / params["allowance"]
     if "previous" in params:
         prior = json.loads((root / params.pop("previous")).read_text())
         params["memory"] = [{"source": prior["seal"], **v} for v in prior["lessons"]]

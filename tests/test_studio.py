@@ -9,7 +9,7 @@ import numpy as np
 
 from heliades.studio import Studio, arxiv
 from heliades.workspace import execute
-from tools.july_control import compare
+from tools.studio_kso import compare
 
 OPEN = dict(op="open", id="a", question="does x vary?", alternative="noise", reason="test")
 FINISH = dict(op="finish", reason="insufficient")
@@ -43,6 +43,19 @@ class StudioTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             s.confirm(self.packet, self.root/"registry")
 
+    def test_portable_freeze_and_recovery(self):
+        from tools.replay_studio import CONFIG
+        from heliades.journal import Journal
+        frozen = json.loads((CONFIG / "freeze.json").read_text())
+        seals = []
+        for d in ("one", "two"):
+            log = Journal(self.root / d / "confirmation.sqlite",
+                          dict(protocol=frozen["protocol"], registry=str(self.root / d / "shared.db")))
+            event = log.events()[0]
+            self.assertEqual(event["body"]["protocol"], frozen["protocol"])
+            seals.append(event["seal"])
+        self.assertNotEqual(*seals)
+
     def test_dependencies_and_memory(self):
         s = self.start()
         self.do(s, OPEN)
@@ -73,6 +86,15 @@ class StudioTests(unittest.TestCase):
         self.do(s, None, provider=lambda m: (json.dumps(OPEN), {"prompt_tokens": 10, "completion_tokens": 5}))
         self.assertEqual(s.report()["status"], "budget_limit")
         self.assertEqual(s.report()["spending"]["calls"], 1)
+
+    def test_pool(self):
+        from heliades.funding import initialize
+        path = self.root / "pool"
+        initialize(path, 6000)
+        s = self.start(live=True, budget=12000, allowance=path)
+        self.do(s, None, provider=lambda m: (json.dumps(OPEN), {"prompt_tokens": 20, "completion_tokens": 10}))
+        other = Studio(self.root / "second", self.packet, "two", live=True, budget=12000, allowance=path)
+        self.assertEqual(other.report()["status"], "shared_budget_limit")
 
     def test_pending_bill(self):
         s = self.start(live=True, budget=6000)

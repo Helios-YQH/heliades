@@ -49,6 +49,13 @@ def main(argv=None):
     site.add_argument("--station", required=True)
     site.add_argument("--window", type=float, default=5)
 
+    fund = commands.add_parser("init-allowance", help="create a shared API ceiling in micro-USD")
+    fund.add_argument("path", type=Path)
+    fund.add_argument("--cap", required=True, type=int)
+    fund.add_argument("--paid", default=0, type=int)
+    fund.add_argument("--held", default=0, type=int)
+    commands.add_parser("allowance").add_argument("path", type=Path)
+
     discovery = commands.add_parser(
         "discover", help="explore research questions and freeze one independent test"
     )
@@ -58,8 +65,11 @@ def main(argv=None):
     discovery.add_argument("--repair", action="store_true", help="retry one failed revision")
     discovery.add_argument("--registry", type=Path, help="shared confirmation consumption database")
     discovery.add_argument("--freeze-only", action="store_true", help="stop before confirmation")
+    discovery.add_argument("--allowance", type=Path, help="shared provider allowance database")
+    discovery.add_argument("--prior", type=Path, help="completed source discovery report")
     mode = discovery.add_mutually_exclusive_group(required=True)
     mode.add_argument("--actions", type=Path, help="offline scripted decisions")
+    mode.add_argument("--external", action="store_true", help="return one prompt at a time without API dispatch")
     mode.add_argument("--budget-micro-usd", type=int, help="cap for live or journaled model calls")
 
     review = commands.add_parser("review-discovery", help="trace downstream evidence dependencies")
@@ -68,7 +78,15 @@ def main(argv=None):
 
     args = parser.parse_args(argv)
     try:
-        if args.command == "review-discovery":
+        if args.command == "init-allowance":
+            from .funding import initialize
+
+            result = initialize(args.path, args.cap, args.paid, args.held)
+        elif args.command == "allowance":
+            from .funding import status
+
+            result = status(args.path)
+        elif args.command == "review-discovery":
             from .research_graph import review as trace_change
 
             result = trace_change(json.loads(args.report.read_text())["events"], args.changed)
@@ -79,12 +97,15 @@ def main(argv=None):
             result = discover(
                 args.config,
                 args.out,
-                provider=partial(complete, key) if key and args.actions is None else None,
+                provider=partial(complete, key) if key and not args.external and args.actions is None else None,
                 budget=args.budget_micro_usd or 0,
                 sources=args.sources,
                 freeze_only=args.freeze_only,
                 registry=args.registry,
                 repair=args.repair,
+                prior=args.prior,
+                external=args.external,
+                allowance=args.allowance,
                 actions=json.loads(args.actions.read_text()) if args.actions else None,
             )
         elif args.command == "site-replay":

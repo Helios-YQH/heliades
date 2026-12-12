@@ -19,11 +19,20 @@ def research_graph(events):
         node = {"seal": previous}
         if name == "project":
             parents = []
+        elif name == "lessons":
+            if digest(body) != events[0]["body"].get("lessons_sha256"):
+                raise ValueError("lesson fingerprint changed")
+            parents = ["project"]
+            node["sources"] = {k: v["evidence"] for k, v in body["cards"].items()}
         elif name == "literature":
             parents = ["project"]
             node["pages"] = [hit["id"] for hit in body["hits"]]
         elif stage == "propose":
             parents = ["literature" if "literature" in nodes else "project"]
+            if "lessons" in nodes:
+                parents.append("lessons")
+                node["citations"] = {k: v["lesson"] for k, v in body["accepted"].items()
+                                     if "lesson" in v}
             if last_decision:
                 parents.append(last_decision)
             if latest_proposal and name == "propose/3":

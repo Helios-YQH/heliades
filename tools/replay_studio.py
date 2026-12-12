@@ -41,7 +41,8 @@ def replay(root, domain, confirm=False):
         if confirm:
             registry = root / "shared.db"
             config = root / "catalog.json"
-            if studio.confirm(config, registry) != frozen:
+            # The journal seal also binds the local registry path. Compare portable fields.
+            if studio.confirm(config, registry)["protocol"] != frozen["protocol"]:
                 raise ValueError("protocol drift")
             report["validation"] = studio.confirm(config, registry, freeze_only=False)
     elif any(e["body"]["output"].get("error") for e in report["events"]):

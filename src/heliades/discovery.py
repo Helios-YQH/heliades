@@ -1,7 +1,9 @@
 """Resumable research loop. Protocols are frozen before opening confirmation data."""
 
 import json
-from functools import partial
+import sqlite3
+from contextlib import closing
+from functools import partial, wraps
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -12,6 +14,7 @@ from .journal import BudgetExhausted, Journal
 from .lab_papers import pages, search
 from .research_graph import research_graph
 from .survey import digest
+from .transfer import AwaitingReply, exchange, lessons
 
 
 def _prompt(stage, context):
@@ -49,6 +52,12 @@ def _prompt(stage, context):
             "worked, revise when possible."
         ),
     }
+    if "lessons" in context and stage == "propose":
+        instructions[stage] += (
+            " Past development measurements are exploratory, including their counterexamples."
+            " You may cite one using lesson (card id) and adaptation (brief change or disagreement)."
+            " Do not present prior scores as independent evidence."
+        )
     return [
         {
             "role": "system",
@@ -150,6 +159,24 @@ def _export(journal, out):
     return final
 
 
+def _single_writer(function):
+    """Prevent simultaneous execution even before the next journal milestone."""
+    @wraps(function)
+    def guarded(config_path, out, **kwargs):
+        out.mkdir(parents=True, exist_ok=True)
+        # A separate lock avoids holding the journal or shared allowance across I/O.
+        with closing(sqlite3.connect(out / "coordinator.sqlite", timeout=0)) as lease:
+            try:
+                lease.execute("BEGIN IMMEDIATE")
+            except sqlite3.OperationalError as error:
+                if error.sqlite_errorcode in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                    raise ValueError("discovery coordinator already running") from None
+                raise
+            return function(config_path, out, **kwargs)
+    return guarded
+
+
+@_single_writer
 def run(
     config_path,
     out,
@@ -161,6 +188,9 @@ def run(
     freeze_only=False,
     registry=None,
     repair=False,
+    prior=None,
+    external=False,
+    allowance=None,
 ):
     from .solar_discovery import SolarStudies
 
@@ -169,21 +199,32 @@ def run(
         not isinstance(actions, dict) or provider is not None or budget
     ):
         raise ValueError("scripted replay takes a JSON action object and a zero budget")
+    if external and (provider is not None or actions is not None or budget):
+        raise ValueError("external handoff cannot dispatch paid or scripted actions")
+    memory = lessons(json.loads(prior.read_text()), config["inputs"]) if prior else None
     library = {}
     if sources is not None:
         library = json.loads(sources.read_text(encoding="utf-8"))
         if not isinstance(library, dict) or not library:
             raise ValueError("a nonempty paper manifest is required")
-    out.mkdir(parents=True, exist_ok=True)
+    pool = None
+    if allowance is not None:
+        from .funding import status
+
+        if external or actions is not None:
+            raise ValueError("shared allowance is for provider calls only")
+        pool = {"path": str(allowance.resolve()), "id": status(allowance)["id"]}
     journal = Journal(
         out / "discovery.sqlite",
         {
             "type": "discovery-v1",
             "config": config,
             "policy": SolarStudies.version,
-            "mode": "scripted" if actions is not None else MODEL,
+            "mode": "scripted" if actions is not None else ("external" if external else MODEL),
+            **({"lessons_sha256": digest(memory)} if memory else {}),
             "actions_sha256": digest(actions) if actions is not None else None,
             "budget_micro_usd": budget,
+            **({"funding": pool} if pool else {}),
             **({"repair": True} if repair else {}),
             **({"literature": library} if library else {}),
             **({"registry": str(registry.resolve())} if registry is not None else {}),
@@ -205,6 +246,13 @@ def run(
 
     studies = SolarStudies(config_path, config["inputs"])
     available = studies.catalog()
+    if registry is not None:
+        from .solar_discovery import STUDIES
+        from .validation import register_units
+
+        for instrument in config["inputs"]:
+            study = next(s for s in available if STUDIES[s][0] == instrument)
+            register_units(registry, instrument, studies.development(study))
     candidates = {}
     evaluations = {}
 
@@ -220,6 +268,8 @@ def run(
             > MAX_REQUEST_BYTES
         ):
             raise ValueError("discovery context exceeds the provider limit")
+        if external:
+            return exchange(journal, out, name, messages)
         receipt = journal.request(name, messages, provider, estimate_usd)
         return _parse(receipt["text"])
 
@@ -257,6 +307,7 @@ def run(
                     else {}
                 ),
                 "papers": references,
+                **({"lessons": memory["cards"]} if memory else {}),
                 "previous_decision": recorded.get("decide/1", {}).get("body"),
                 "rejected": [
                     event["body"]["rejected"]
@@ -273,7 +324,14 @@ def run(
         seen = set()
         for index, item in enumerate(choices, 1):
             try:
+                citation = {}
+                if memory and isinstance(item, dict) and "lesson" in item:
+                    lesson = _short(item["lesson"])
+                    if lesson not in memory["cards"]:
+                        raise ValueError("unknown development lesson")
+                    citation = {"lesson": lesson, "adaptation": _short(item.get("adaptation"))}
                 if not isinstance(item, dict) or set(item) != {
+                    *citation,
                     "study",
                     "question",
                     "alternative",
@@ -307,6 +365,7 @@ def run(
                 "question": question,
                 "alternative": alternative,
                 "parameters": parameters,
+                **citation,
                 **({"reference": item["reference"].strip()} if references else {}),
             }
         return {"accepted": accepted, "rejected": rejected}
@@ -384,6 +443,8 @@ def run(
         return proposal
 
     try:
+        if memory:
+            step("lessons", lambda: memory)
         references = {}
         if library:
             reading = step("literature", retrieve)
@@ -412,8 +473,10 @@ def run(
             decision = step(f"decide/{round_no}", partial(decide, round_no, attempt))
             if decision["action"] != "revise":
                 break
-    except BudgetExhausted:
-        decision = {"action": "budget_exhausted", "reason": "project budget exhausted"}
+    except AwaitingReply as pending:
+        return pending.args[0]
+    except BudgetExhausted as exhausted:
+        decision = {"action": "budget_exhausted", "reason": str(exhausted)}
 
     if decision["action"] == "confirm":
         key = decision["candidate"]
@@ -446,7 +509,7 @@ def run(
 
             if registry is not None:
                 reserve(registry, protocol)
-            return validate(config_path, config["inputs"], protocol)
+            return validate(config_path, config["inputs"], protocol, registry)
 
         outcome = step("confirm", confirm)
         evidence = recorded["confirm"]["seal"]

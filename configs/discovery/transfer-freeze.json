@@ -1,0 +1,36 @@
+{
+  "protocol": {
+    "candidate": "2/1",
+    "confirmation_sha256": "bfd97e452c121382d14923a34a3ec863a16ef539d7ec40011779d35170b60465",
+    "development_evidence": "c63bec7d16d7183888588ecc71fe6bd5a95b73b50456e5d425e0cce3c9100fa6",
+    "plan": {
+      "adaptation": "Scale the smooth deficit by its own spread to reduce sensitivity to global contrast before testing repeatability.",
+      "alternative": "The previous agreement depended on overall contrast amplitude and disappears when each image is rescaled.",
+      "lesson": "1/1",
+      "parameters": {
+        "formula": "d=gauss(z,10)-gauss(z,2)\nm=r<0.75\na=d/std(d[m])-1.5\nv=(a+abs(a))*0.5\nresult=mean(v[m])"
+      },
+      "question": "Can the dark-tail excess above 1.5 inner-disk standard deviations rank dates across sites above chance?",
+      "reference": "2402.15407v1#p1",
+      "study": "repeatability"
+    },
+    "rule": {
+      "assumption": "The sign test assumes independent non-tied group signs under the null.",
+      "baseline": "result=std((gauss(z,2.0)-gauss(z,8.0))[disk])",
+      "comparison": "monthly cross-site ordering concordance minus 0.5 (ties earn half)",
+      "group": "month",
+      "minimum_non_tied_groups": 12,
+      "one_sided_alpha": 0.05,
+      "scope": "Numeric survey proxy or FITS timestamps within the registered partition.",
+      "tie_tolerance": 1e-12
+    }
+  },
+  "seal": "db95eebd46a986b5c583fa7782b0c7b8ea425d8778e20f17d21c25df49674ada",
+  "spending": {
+    "budget_micro_usd": 0,
+    "calls": 0,
+    "paid_micro_usd": 0,
+    "pending": {}
+  },
+  "status": "frozen"
+}

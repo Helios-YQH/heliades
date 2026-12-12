@@ -1,0 +1,56 @@
+{
+  "decide/1": {
+    "action": "revise",
+    "reason": "Area lost all five months. Test whether dark-tail ranks survive scaling by the image's own contrast to challenge a common contrast explanation."
+  },
+  "decide/2": {
+    "action": "confirm",
+    "candidate": "2/1",
+    "reason": "Scaled excess won 5/5 months vs chance. New dates can falsify repeatability. Blur loss leaves seeing plausible and the baseline is stronger."
+  },
+  "propose/1": {
+    "proposals": [
+      {
+        "adaptation": "Replace a global bright quantile with dark regions selected by local contrast and minimum area.",
+        "alternative": "Blur erases small components or merges adjacent regions, shifting area rankings more than bandpass scatter.",
+        "lesson": "1/2",
+        "parameters": {
+          "formula": "d=gauss(z,9)-gauss(z,1.5)\nm=(d>0.045)&disk\nresult=area(m,18)"
+        },
+        "question": "Does the area of extended local dark deficits outperform bandpass scatter in ordering dates after one-site blur?",
+        "reference": "2309.09591v1#p9",
+        "study": "blur_robustness"
+      },
+      {
+        "adaptation": "Replace the local gradient with smoothed deficits. Ask about repeatability before claiming superiority.",
+        "alternative": "Site-specific scattered light and seeing dominate the negative tail, preventing repeatable rankings.",
+        "lesson": "1/1",
+        "parameters": {
+          "formula": "d=gauss(z,10)-gauss(z,2)\na=d-0.025\nv=(a+abs(a))*0.5\nresult=mean(v[r<0.75])"
+        },
+        "question": "Does integrated excess dark contrast in the inner disk rank dates above chance across sites?",
+        "reference": "2402.15407v1#p1",
+        "study": "repeatability"
+      }
+    ]
+  },
+  "propose/2": {
+    "proposals": [
+      {
+        "adaptation": "Scale the smooth deficit by its own spread to reduce sensitivity to global contrast before testing repeatability.",
+        "alternative": "The previous agreement depended on overall contrast amplitude and disappears when each image is rescaled.",
+        "lesson": "1/1",
+        "parameters": {
+          "formula": "d=gauss(z,10)-gauss(z,2)\nm=r<0.75\na=d/std(d[m])-1.5\nv=(a+abs(a))*0.5\nresult=mean(v[m])"
+        },
+        "question": "Can the dark-tail excess above 1.5 inner-disk standard deviations rank dates across sites above chance?",
+        "reference": "2402.15407v1#p1",
+        "study": "repeatability"
+      }
+    ]
+  },
+  "search": {
+    "query": "H-alpha filament absorption segmentation contrast seeing variability",
+    "reason": "Check whether extended dark absorption can motivate a scale-selective statistic less sensitive to local image gradients."
+  }
+}

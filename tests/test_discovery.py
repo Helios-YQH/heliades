@@ -258,7 +258,13 @@ class DiscoveryTest(unittest.TestCase):
             self.config, self.out, actions=ACTIONS, freeze_only=True, registry=ledger
         )
         self.assertEqual(frozen["status"], "frozen")
-        self.assertFalse(ledger.exists())
+        with sqlite3.connect(ledger) as db:
+            # Development exposure is recorded even on an abstention or freeze-only run.
+            self.assertEqual(db.execute("SELECT DISTINCT owner FROM units").fetchall(),
+                             [("development",)])
+            self.assertFalse(db.execute(
+                "SELECT name FROM sqlite_master WHERE name='consumed'"
+            ).fetchall())
         self.assertEqual(self.names()[-1], "freeze")
         result = run(self.config, self.out, actions=ACTIONS, registry=ledger)
         self.assertEqual(result["status"], "criterion_met")
@@ -396,7 +402,7 @@ class DiscoveryTest(unittest.TestCase):
 
         inputs = {
             "gong": {
-                "development": {"path": "dev.npz"},
+                "development": {"path": self.dev.name, "sha256": sha256(self.dev)},
                 "confirmation": {"path": "secret.npz"},
             }
         }
@@ -407,5 +413,8 @@ class DiscoveryTest(unittest.TestCase):
             outcome = explore_image(self.config, inputs, {"study": "cross_site"})
         self.assertEqual(outcome["status"], "measurement_failed")
         self.assertNotIn("secret.npz", child.call_args.kwargs["input"])
+        self.assertNotIn(str(self.config.parent), child.call_args.kwargs["input"])
+        self.assertFalse(Path(child.call_args.kwargs["cwd"]).exists())
+        self.assertTrue(self.dev.is_file())
         self.assertNotIn("DEEPSEEK_API_KEY", child.call_args.kwargs["env"])
         self.assertIn("-I", child.call_args.args[0])
