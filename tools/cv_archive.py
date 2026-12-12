@@ -27,6 +27,14 @@ TRANSFER = [
 ]
 
 
+FOLLOWUP = [
+    f"{year}{month:02}{day:02}"
+    for year in (2020, 2021, 2026)
+    for month in range(1, 12 if year == 2026 else 13)
+    for day in (4, 11, 18, 25)
+]
+
+
 def read(url):
     for attempt in range(3):
         try:
@@ -94,9 +102,18 @@ def main():
     group = p.add_mutually_exclusive_group()
     group.add_argument("--extension", action="store_true")
     group.add_argument("--transfer", action="store_true")
+    group.add_argument("--followup", action="store_true")
     args = p.parse_args()
-    dates = TRANSFER if args.transfer else EXTRA if args.extension else DAYS
-    stations, hour = ("BC", 18) if args.transfer else ("LU", 6)
+    dates = (
+        FOLLOWUP
+        if args.followup
+        else TRANSFER
+        if args.transfer
+        else EXTRA
+        if args.extension
+        else DAYS
+    )
+    stations, hour = ("BC", 18) if args.transfer or args.followup else ("LU", 6)
     args.folder.mkdir(exist_ok=True, parents=True)
     pins = json.loads(args.pins.read_text()) if args.pins else None
 

@@ -11,12 +11,13 @@ from astropy.io import fits
 from heliades.data import sha256
 from heliades.survey import digest
 
-from .cv_archive import DAYS, TRANSFER
+from .cv_archive import DAYS, FOLLOWUP, TRANSFER
 
 CFG = Path(__file__).resolve().parents[1] / "configs"
 ROOTS = {
     "dev": (DAYS[:144], "cv/pins.json", ("LE", "UD"), 6),
     "select": (DAYS[144:], "cv/pins.json", ("LE", "UD"), 6),
+    "followup": (FOLLOWUP, "lab/followup.json", ("BB", "CT"), 18),
     "external": (TRANSFER, "lab/transfer.json", ("BB", "CT"), 18),
 }
 

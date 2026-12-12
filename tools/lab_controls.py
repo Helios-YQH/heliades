@@ -46,10 +46,10 @@ def control(images, scripts):
             "n": len(rows),
             "median_delta": {k: float(np.median([row[k] for row in rows])) for k in rows[0]},
             "long_dark_greater_abs": sum(
-                bool(abs(row["long_dark"]) > abs(row["round_dark"])) for row in rows
+                bool(abs(row["long_dark"]) > abs(row["round_dark"]) + 1e-12) for row in rows
             ),
             "round_dark_greater_abs": sum(
-                bool(abs(row["long_dark"]) < abs(row["round_dark"])) for row in rows
+                bool(abs(row["long_dark"]) < abs(row["round_dark"]) - 1e-12) for row in rows
             ),
         }
     return report
