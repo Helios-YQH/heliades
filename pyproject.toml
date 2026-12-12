@@ -11,6 +11,7 @@ dependencies = []
 
 [project.optional-dependencies]
 fits = ["astropy>=6,<9"]
+survey = ["astropy>=6,<9", "numpy>=2,<3", "quickjs==1.19.4"]
 
 [project.scripts]
 heliades = "heliades.cli:main"

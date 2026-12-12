@@ -1,0 +1,313 @@
+split	date	band	minute	sha256	url
+exploration	2023-01-02	ha		93a1de4dfd8f3fbef361ffd1611608026c8850544675d503e1514d5b1c3d883a	https://gong2.nso.edu/HA/haf/202301/20230102/20230102020012Lh.fits.fz
+exploration	2023-01-17	ha		dec1573d80666a7511d302116029904b2f8f2d40f0b7b797684bd639ff4effe0	https://gong2.nso.edu/HA/haf/202301/20230117/20230117020012Lh.fits.fz
+exploration	2023-02-02	ha		47b7d1b3525c3184074ac83f02d8c4290e98501573abd0db69b2fb467a90a2e5	https://gong2.nso.edu/HA/haf/202302/20230202/20230202020012Lh.fits.fz
+exploration	2023-02-17	ha		819c7d56e6ce45a2297235253d745bc62207141563b2116c560a8a58f1ec69df	https://gong2.nso.edu/HA/haf/202302/20230217/20230217020012Lh.fits.fz
+exploration	2023-03-02	ha		aa0acc5906f00d13795c20a14c09164f877566051b8fce6bad1597099c2dca42	https://gong2.nso.edu/HA/haf/202303/20230302/20230302020012Lh.fits.fz
+exploration	2023-03-17	ha		122ed26ef4aa7b967787e19e29c07f512876d8575a5d4480d531c63152ffa9f5	https://gong2.nso.edu/HA/haf/202303/20230317/20230317020012Lh.fits.fz
+exploration	2023-04-02	ha		2c0189e3181ef858864526a59328d0f6e938a6b9fa79e8e0e3c4c6bfe94342ea	https://gong2.nso.edu/HA/haf/202304/20230402/20230402020012Lh.fits.fz
+exploration	2023-04-17	ha		34bf30a7912d890b1ab5abe86f769d7f4e68edb9020ba97eb1328f26dce57420	https://gong2.nso.edu/HA/haf/202304/20230417/20230417015942Lh.fits.fz
+exploration	2023-05-02	ha		2ba3eda5e3dd8a1e08b273654f7016153ee4aac6990968911a5ce4d78a8e161d	https://gong2.nso.edu/HA/haf/202305/20230502/20230502015942Lh.fits.fz
+exploration	2023-05-17	ha		1c18fe3d9cfcbaf0dd2bbb1b8f07664fc1fa1022d1ccf85f7baa4790be8349ac	https://gong2.nso.edu/HA/haf/202305/20230517/20230517015942Lh.fits.fz
+exploration	2023-06-02	ha		d3645d4480512e3d6527abaea6a8aae1ccfea8bf32cd06d50817d920e9dbcdeb	https://gong2.nso.edu/HA/haf/202306/20230602/20230602015942Lh.fits.fz
+exploration	2023-06-17	ha		""	""
+exploration	2023-07-02	ha		""	""
+exploration	2023-07-17	ha		c9a4e494f7a4daa1bf147eeb4eecfc8d6baa96a8f17baf643b1b692492ce316b	https://gong2.nso.edu/HA/haf/202307/20230717/20230717015942Lh.fits.fz
+exploration	2023-08-02	ha		96e3f33f4378632fa356682676a160d88ab6c637b1559ec315c5b3eace3f464d	https://gong2.nso.edu/HA/haf/202308/20230802/20230802015942Lh.fits.fz
+exploration	2023-08-17	ha		61e5995d28fb76d012753d8a019e581b4df26e670a06b985c00449e26fb7db37	https://gong2.nso.edu/HA/haf/202308/20230817/20230817015942Lh.fits.fz
+exploration	2023-09-02	ha		aa18dd1a9df2e259dadc2f3a277a4d94bc7e62629e94566890462101beb29f76	https://gong2.nso.edu/HA/haf/202309/20230902/20230902015942Lh.fits.fz
+exploration	2023-09-17	ha		b8a5d6d5e39d5eb57b0752a1ec333b6603c7e51540dd53e5bb604208bb23c82e	https://gong2.nso.edu/HA/haf/202309/20230917/20230917015942Lh.fits.fz
+exploration	2023-10-02	ha		8fe636265e0e8788c07a8801dce6503ac50621f2311ac9537c194cb04b226fcd	https://gong2.nso.edu/HA/haf/202310/20231002/20231002015942Lh.fits.fz
+exploration	2023-10-17	ha		7a0249ab766ffa5ddf31fcf7a00fa124f2a124dcdee7ff8c21bf1e52fec73da5	https://gong2.nso.edu/HA/haf/202310/20231017/20231017015930Lh.fits.fz
+exploration	2023-11-02	ha		""	""
+exploration	2023-11-17	ha		4583a31f8d6546cf88be8e9d718f078570dd9938c68a347ad795d7cd866240bd	https://gong2.nso.edu/HA/haf/202311/20231117/20231117015930Lh.fits.fz
+exploration	2023-12-02	ha		c20af7d701fe598c038b719dfc3fd900abe26c418264b4d79813cdc8416a93ac	https://gong2.nso.edu/HA/haf/202312/20231202/20231202015930Lh.fits.fz
+exploration	2023-12-17	ha		8359ab1e3025c1737bc348a3f34d3b1d470065ba565dd3d9b5efa106f1bdec5c	https://gong2.nso.edu/HA/haf/202312/20231217/20231217015930Lh.fits.fz
+confirmation	2024-01-02	ha		397f122d2f5c60ffeab508a13a52bb9ad79ef87ac4e999f1147f556de81a1eb1	https://gong2.nso.edu/HA/haf/202401/20240102/20240102015930Lh.fits.fz
+confirmation	2024-01-17	ha		aad077d0ed8dca6f54d72d2596759808eb9dce4902c94dc04b3f5383973d9932	https://gong2.nso.edu/HA/haf/202401/20240117/20240117020430Lh.fits.fz
+confirmation	2024-02-02	ha		341265a5a307437935ebc12e2123f47f3512382e016a80eb39c69ee703efabe5	https://gong2.nso.edu/HA/haf/202402/20240202/20240202015530Lh.fits.fz
+confirmation	2024-02-17	ha		a48e033d464375421fcc2474d166f1688b794268fa55f4760e4fda96d68a90db	https://gong2.nso.edu/HA/haf/202402/20240217/20240217015930Lh.fits.fz
+confirmation	2024-03-02	ha		edec26588b783a209ee835fe9ca9853291289fabca71128f5ea94a01192175d4	https://gong2.nso.edu/HA/haf/202403/20240302/20240302020012Lh.fits.fz
+confirmation	2024-03-17	ha		aadaf1bc0f7611c1230c1219fe9bcec3c6deed8d7eed353a376254c37a8c2163	https://gong2.nso.edu/HA/haf/202403/20240317/20240317015942Lh.fits.fz
+confirmation	2024-04-02	ha		6b6ddb4f85f0c0ca585edac6b053789e2760e56f3887b9eb4cc0735c532ca069	https://gong2.nso.edu/HA/haf/202404/20240402/20240402015942Lh.fits.fz
+confirmation	2024-04-17	ha		f6a76ed1788a85a0f6941fa205a48862864a51907331309a93d04996401f666a	https://gong2.nso.edu/HA/haf/202404/20240417/20240417015942Lh.fits.fz
+confirmation	2024-05-02	ha		a576caec91a2a2eeadd9fc13f5f1fbfee853cd5805b51d3dc3f6c56f7d992749	https://gong2.nso.edu/HA/haf/202405/20240502/20240502015942Lh.fits.fz
+confirmation	2024-05-17	ha		266083aeb28551c297530475bff8693b93a84fecf6ad4a98b787f8f3b25d1166	https://gong2.nso.edu/HA/haf/202405/20240517/20240517015942Lh.fits.fz
+confirmation	2024-06-02	ha		1a1dab2ae380d653f06f9d6c6f9aca90f17a35f78d3b048fc5ccfd1ccd8f85d8	https://gong2.nso.edu/HA/haf/202406/20240602/20240602021442Lh.fits.fz
+confirmation	2024-06-17	ha		320694e9ec79fe1ece1ee96b2f9bd32bfb0e00f467a49b7a69f584b03c28cfca	https://gong2.nso.edu/HA/haf/202406/20240617/20240617015842Lh.fits.fz
+confirmation	2024-07-02	ha		4cdbea8998cfce9712600c5a8e56ca1ebd718de1fc84f8240bdfb6289dc35418	https://gong2.nso.edu/HA/haf/202407/20240702/20240702015942Lh.fits.fz
+confirmation	2024-07-17	ha		38a84b952823578461581c3281bd69913aed5650ca5dc266f22bccedbc688d23	https://gong2.nso.edu/HA/haf/202407/20240717/20240717015942Lh.fits.fz
+confirmation	2024-08-02	ha		927a8e743b994fa74b834fb127242280338c89e5aca0f42a548bb52ba1271a07	https://gong2.nso.edu/HA/haf/202408/20240802/20240802021342Lh.fits.fz
+confirmation	2024-08-17	ha		1e40def6faf038bc1919c016125a0b261c72ccbbc13c45e97eb0d05a428965c5	https://gong2.nso.edu/HA/haf/202408/20240817/20240817015942Lh.fits.fz
+confirmation	2024-09-02	ha		382576f12db171888328185be8ec753f6c486b0a4a9b91b64be26fc804919e30	https://gong2.nso.edu/HA/haf/202409/20240902/20240902015942Lh.fits.fz
+confirmation	2024-09-17	ha		20da1776961088868f29f2d5d8acecf175519d195527ba436c9e7168a1fadf17	https://gong2.nso.edu/HA/haf/202409/20240917/20240917014042Lh.fits.fz
+confirmation	2024-10-02	ha		bfd48be58abd0802fe15fff6e30c1bbe0a99593470fecd462491e635682c0dd3	https://gong2.nso.edu/HA/haf/202410/20241002/20241002015942Lh.fits.fz
+confirmation	2024-10-17	ha		""	""
+confirmation	2024-11-02	ha		d3d03e1a74073deaa820b41eea9a878bcc34104b993834978e66c480930b878f	https://gong2.nso.edu/HA/haf/202411/20241102/20241102015942Lh.fits.fz
+confirmation	2024-11-17	ha		abb9719827f94713edb380eb9e1362e80fee37d8aedefd2c0fbe28862baf3fbc	https://gong2.nso.edu/HA/haf/202411/20241117/20241117015942Lh.fits.fz
+confirmation	2024-12-02	ha		18cc1a43ae2bd85d05e9294fedfd0964f1a5d023e4d492d348336ebb6db69961	https://gong2.nso.edu/HA/haf/202412/20241202/20241202015942Lh.fits.fz
+confirmation	2024-12-17	ha		3960f284f12c199dc40925f1670a89b6c7088ca2679f0b664c8347f609daa95f	https://gong2.nso.edu/HA/haf/202412/20241217/20241217015942Lh.fits.fz
+prospective	2025-01-02	ha		f3b2ccc0f8d48ad19894c26b16b33772754e01afa912e94d556fdca62a5e4384	https://gong2.nso.edu/HA/haf/202501/20250102/20250102015942Lh.fits.fz
+prospective	2025-01-17	ha		de38b35011f3b236fad8e6a6b6e575c2920e9958e6eec0c63a8a65ab1455df15	https://gong2.nso.edu/HA/haf/202501/20250117/20250117020942Lh.fits.fz
+prospective	2025-02-02	ha		2a324fdeb8534a89a3c056d8b1944b4cc75fc75c1a145040f5919bd0cdff2f0f	https://gong2.nso.edu/HA/haf/202502/20250202/20250202015942Lh.fits.fz
+prospective	2025-02-17	ha		2d4642298f6295a90e2f7fe4fe04c591782f1d9dac74b2755964f5b74ed2190d	https://gong2.nso.edu/HA/haf/202502/20250217/20250217015942Lh.fits.fz
+prospective	2025-03-02	ha		4fde0c080ad85ab241a150e375c8a6d59cb3a38026bb77eba37d38998d113067	https://gong2.nso.edu/HA/haf/202503/20250302/20250302015942Lh.fits.fz
+prospective	2025-03-17	ha		fed8dedcb3552fd3fe6b0d680875fc75ff9e070752ca3593c9abc847f108ed34	https://gong2.nso.edu/HA/haf/202503/20250317/20250317015942Lh.fits.fz
+prospective	2025-04-02	ha		""	""
+prospective	2025-04-17	ha		b326a71112ddef7a608f086a147652cf017e61ccb6f025785006290a7ce4981f	https://gong2.nso.edu/HA/haf/202504/20250417/20250417015942Lh.fits.fz
+prospective	2025-05-02	ha		5c57a15ffdf61c88c2ace8203f60fc9bfeb71ab16d3993954d5ba2b72a6af222	https://gong2.nso.edu/HA/haf/202505/20250502/20250502015942Lh.fits.fz
+prospective	2025-05-17	ha		cbc66a641a76d1cc27aeaa499d149988aecdbc1c62ef9eff3dc880065e8f1079	https://gong2.nso.edu/HA/haf/202505/20250517/20250517015942Lh.fits.fz
+prospective	2025-06-02	ha		376e3904235f385baf9824c0f7722b7dfa19d85b7a5b5c66192c48d03d797e29	https://gong2.nso.edu/HA/haf/202506/20250602/20250602015942Lh.fits.fz
+prospective	2025-06-17	ha		6ea5b015b95148e30886ba912926a5a78aac22f96722507e6ffc8611566df888	https://gong2.nso.edu/HA/haf/202506/20250617/20250617015942Lh.fits.fz
+prospective	2025-07-02	ha		1b7d012f77fc7dc7f10f1e2d9c7df26e8bcbcff691e0a23410ae6c2d4847422b	https://gong2.nso.edu/HA/haf/202507/20250702/20250702015942Lh.fits.fz
+prospective	2025-07-17	ha		1a2ee457a570cda58fb0efb0712a1cc5525b97a9e66664d11aaa2baccc767136	https://gong2.nso.edu/HA/haf/202507/20250717/20250717015942Lh.fits.fz
+prospective	2025-08-02	ha		afa2169bbbc5d4934988836679a2edff47c9a476e9aa64881693063695906513	https://gong2.nso.edu/HA/haf/202508/20250802/20250802015942Lh.fits.fz
+prospective	2025-08-17	ha		24ee9073f38996c7efd0672649bf745b666f17281ca58b026b91d285e8e374dd	https://gong2.nso.edu/HA/haf/202508/20250817/20250817015942Lh.fits.fz
+prospective	2025-09-02	ha		33a643acdbad8898428fd61d5efcb34c385d4f8f6323091872c6c832cf1619ab	https://gong2.nso.edu/HA/haf/202509/20250902/20250902015942Lh.fits.fz
+prospective	2025-09-17	ha		88e72a7595906042166b91032f9531bc537fab015c3b8ebafa8e059491f0eb92	https://gong2.nso.edu/HA/haf/202509/20250917/20250917015942Lh.fits.fz
+prospective	2025-10-02	ha		746ee5c1b18a204cb28c0cacf4fd414b4e033770ae14c991b0029c49ca47fbb5	https://gong2.nso.edu/HA/haf/202510/20251002/20251002015942Lh.fits.fz
+prospective	2025-10-17	ha		40ba44831475f253ebeee2927415236ec5140fcd6bdff62fef0c6f9ad8cc6245	https://gong2.nso.edu/HA/haf/202510/20251017/20251017015942Lh.fits.fz
+prospective	2025-11-02	ha		90aa23925d8fca38273bd0b3b0872b900e6f22825290d205bb0b1f3c401541cb	https://gong2.nso.edu/HA/haf/202511/20251102/20251102015942Lh.fits.fz
+prospective	2025-11-17	ha		6b5cec903f3937558e54e8a6aa1bf8cef11e7ae6a55844030b65c011b696c0e2	https://gong2.nso.edu/HA/haf/202511/20251117/20251117015942Lh.fits.fz
+prospective	2025-12-02	ha		19bf0e030ebe76dd73a7d318cec953ef0c5476ca55ae03e02edef3138f5a6b4b	https://gong2.nso.edu/HA/haf/202512/20251202/20251202015942Lh.fits.fz
+prospective	2025-12-17	ha		89c4a7c84846c9df9a4561060028e5d24c0b5880b4a20fc94dd4c51dbd42db3a	https://gong2.nso.edu/HA/haf/202512/20251217/20251217015942Lh.fits.fz
+kso	2024-06-17	ha	0	8fd4bc787682144f2856aa3f6c0f6c0ca868f26780c5b0130ae6280b500aec7e	https://cesar.kso.ac.at/halpha3a/2024/20240617/processed/kanz_halph_fi_20240617_080026.fts.gz
+kso	2024-06-17	ha	1	026d9755340d16f13f714c00267f67b319992da562fe5ec85d0fe43173eae05e	https://cesar.kso.ac.at/halpha3a/2024/20240617/processed/kanz_halph_fi_20240617_080123.fts.gz
+kso	2024-06-17	ha	2	dbad623a01241db7242533e9ae408ead89073b0d34fe85bef6e39fa8afc05d9a	https://cesar.kso.ac.at/halpha3a/2024/20240617/processed/kanz_halph_fi_20240617_080223.fts.gz
+kso	2024-06-17	ha	3	e065ae8557dd362b85d371de64992d34124a71baa27ba98010c34557158924f3	https://cesar.kso.ac.at/halpha3a/2024/20240617/processed/kanz_halph_fi_20240617_080318.fts.gz
+kso	2024-06-17	ha	4	b2fb1dface362f0791262204eaed506bca1aec325dd461c0468a4d308d91f3d6	https://cesar.kso.ac.at/halpha3a/2024/20240617/processed/kanz_halph_fi_20240617_080425.fts.gz
+kso	2024-06-17	ha	5	5cc29539fc51f0221420872fd60281d022d0c2e3af738ed09d833850618c89b6	https://cesar.kso.ac.at/halpha3a/2024/20240617/processed/kanz_halph_fi_20240617_080527.fts.gz
+kso	2024-06-17	ha	6	a25630169ba93487e2ef0895ba55ead340d72616c14ae1e728849cdd8e80a436	https://cesar.kso.ac.at/halpha3a/2024/20240617/processed/kanz_halph_fi_20240617_080627.fts.gz
+kso	2024-06-17	ha	7	cfb41f19a1f4ffe8858831dc757d66e4f08ad98b3405ab2207c75edaf2627d00	https://cesar.kso.ac.at/halpha3a/2024/20240617/processed/kanz_halph_fi_20240617_080722.fts.gz
+kso	2024-06-17	ha	8	3d6588d808900b35a52c2be02454a42cece96ebdce71208023059a0bcdda6beb	https://cesar.kso.ac.at/halpha3a/2024/20240617/processed/kanz_halph_fi_20240617_080823.fts.gz
+kso	2024-06-17	ha	9	7a6b1f381a04a7a783727908123a09f08392ca33f710c0a588a1f7fdf03249a1	https://cesar.kso.ac.at/halpha3a/2024/20240617/processed/kanz_halph_fi_20240617_080924.fts.gz
+kso	2024-06-17	wl	0	645ede5a8fee1f754f6bfea17de4003bd6e7dcb5cca69f3080e1b7d9a38f4855	https://cesar.kso.ac.at/phokada/2024/20240617/processed/kanz_bband_fi_20240617_080005.fts.gz
+kso	2024-06-17	wl	1	690f297b9138204eb1f1b02480fb7713e3f12f2f32cc156bb01b68cddf5b8943	https://cesar.kso.ac.at/phokada/2024/20240617/processed/kanz_bband_fi_20240617_080105.fts.gz
+kso	2024-06-17	wl	2	2911011f44768a6f0dbd74289402ab2ec7df518f644eb1e2d28f41637ed26be4	https://cesar.kso.ac.at/phokada/2024/20240617/processed/kanz_bband_fi_20240617_080205.fts.gz
+kso	2024-06-17	wl	3	7ee96939844b0b4256bb65f7b8b77fe846931224aa80f0db30de10d4436daaa7	https://cesar.kso.ac.at/phokada/2024/20240617/processed/kanz_bband_fi_20240617_080305.fts.gz
+kso	2024-06-17	wl	4	c3f94c3646159742e693b90e6d0bf5ccb506141b1449ef4c0d30510d0542f858	https://cesar.kso.ac.at/phokada/2024/20240617/processed/kanz_bband_fi_20240617_080405.fts.gz
+kso	2024-06-17	wl	5	d7c2cfad21a2aac2bf98a53b553ce94a68f67032523b1e5be9b79dacfb8d8d99	https://cesar.kso.ac.at/phokada/2024/20240617/processed/kanz_bband_fi_20240617_080505.fts.gz
+kso	2024-06-17	wl	6	006e7fecc4a540fb97725b6870cefe43d90245c8339f5f5437dfeb75f9b00f6e	https://cesar.kso.ac.at/phokada/2024/20240617/processed/kanz_bband_fi_20240617_080606.fts.gz
+kso	2024-06-17	wl	7	d937118fe4978bcd369326832403e9f6de4c9ee56d8f2ff8d80ab92984e493ac	https://cesar.kso.ac.at/phokada/2024/20240617/processed/kanz_bband_fi_20240617_080725.fts.gz
+kso	2024-06-17	wl	8	c1608ade26ec469ec93ac1148043b5eb69c2516e46dfb165c11519817fc3f7cf	https://cesar.kso.ac.at/phokada/2024/20240617/processed/kanz_bband_fi_20240617_080805.fts.gz
+kso	2024-06-17	wl	9	c6066f3c7fed6e5d9de545f42fa5cfc5c3c0511197d111429ba15dff93499af9	https://cesar.kso.ac.at/phokada/2024/20240617/processed/kanz_bband_fi_20240617_080926.fts.gz
+kso	2024-06-18	ha	0	4ffbdf55e0da99bc3e273f99e73e38b34cb01b89fbb46c1bdc540f6181a566df	https://cesar.kso.ac.at/halpha3a/2024/20240618/processed/kanz_halph_fi_20240618_080014.fts.gz
+kso	2024-06-18	ha	1	0793b44c3e93ebb63eddb5f41d63e3cea3e0bb483102395e3e163181dcb21197	https://cesar.kso.ac.at/halpha3a/2024/20240618/processed/kanz_halph_fi_20240618_080134.fts.gz
+kso	2024-06-18	ha	2	d104684c5548ecd2f8c3159955fc07292c4dfb4e5d37c7a5c41314e49cbb4877	https://cesar.kso.ac.at/halpha3a/2024/20240618/processed/kanz_halph_fi_20240618_080235.fts.gz
+kso	2024-06-18	ha	3	8a91cabc59c7db564de119d42018a967836deb431d2f2acb37b0622416e538d0	https://cesar.kso.ac.at/halpha3a/2024/20240618/processed/kanz_halph_fi_20240618_080323.fts.gz
+kso	2024-06-18	ha	4	683ad17108d04f2ecb0047b24b28132d53f243cd165bfb24ed3ab3a26f45cdd6	https://cesar.kso.ac.at/halpha3a/2024/20240618/processed/kanz_halph_fi_20240618_080437.fts.gz
+kso	2024-06-18	ha	5	c4234a5d4c227b2c34ec88b1ba8a3eaab19287eef5befad59fe3186cf71887be	https://cesar.kso.ac.at/halpha3a/2024/20240618/processed/kanz_halph_fi_20240618_080526.fts.gz
+kso	2024-06-18	ha	6	eea80d672175d7ed9bfc43b0cca0669ca71ce90a2aeedd18eb0677a3720f7880	https://cesar.kso.ac.at/halpha3a/2024/20240618/processed/kanz_halph_fi_20240618_080614.fts.gz
+kso	2024-06-18	ha	7	bd1ffd67d101699c2657d0fecaac62f94eb435c80d870ac43ab069126659542d	https://cesar.kso.ac.at/halpha3a/2024/20240618/processed/kanz_halph_fi_20240618_080734.fts.gz
+kso	2024-06-18	ha	8	05b670e73d1687bda511ea182a5fdbd7478ef20749b8b243b2d75823833825ae	https://cesar.kso.ac.at/halpha3a/2024/20240618/processed/kanz_halph_fi_20240618_080817.fts.gz
+kso	2024-06-18	ha	9	a6b0213dd3d1a3cc6b4d581690da155fdb92238963b67b7d1742ef9f48222b9a	https://cesar.kso.ac.at/halpha3a/2024/20240618/processed/kanz_halph_fi_20240618_080930.fts.gz
+kso	2024-06-18	wl	0	9905688959d527dedc609263c7470840e04065077ff9c4906ae988545729e736	https://cesar.kso.ac.at/phokada/2024/20240618/processed/kanz_bband_fi_20240618_080017.fts.gz
+kso	2024-06-18	wl	1	b9bfe9e4d14b4cb995fcc9530057499cdd06f40b74ad482a1a92b482d7340e69	https://cesar.kso.ac.at/phokada/2024/20240618/processed/kanz_bband_fi_20240618_080118.fts.gz
+kso	2024-06-18	wl	2	fd65320659bd291221b92899011fdee860698af372320c41afc159b5d21a3e86	https://cesar.kso.ac.at/phokada/2024/20240618/processed/kanz_bband_fi_20240618_080218.fts.gz
+kso	2024-06-18	wl	3	0032ecd582c4a34032b4ad382c4de21a8803749e7d84c9f4994704ae7abcbd71	https://cesar.kso.ac.at/phokada/2024/20240618/processed/kanz_bband_fi_20240618_080338.fts.gz
+kso	2024-06-18	wl	4	580fae7ff50d1a8d196a69eaf1d26df0ab7b1ba7ef96385b9b2187575d032913	https://cesar.kso.ac.at/phokada/2024/20240618/processed/kanz_bband_fi_20240618_080418.fts.gz
+kso	2024-06-18	wl	5	23942e35923743daf6c7dd6026be8486bd6630f8b5cada9b819a67cfb3f702b0	https://cesar.kso.ac.at/phokada/2024/20240618/processed/kanz_bband_fi_20240618_080518.fts.gz
+kso	2024-06-18	wl	6	a236c1cc7951424d5a702600602fd660ac7de2e5c37b8db42b901fe5e8da3be2	https://cesar.kso.ac.at/phokada/2024/20240618/processed/kanz_bband_fi_20240618_080618.fts.gz
+kso	2024-06-18	wl	7	722340589e580e7a3938c830955a7dcae152300686c774dde107b45cf9b4e02e	https://cesar.kso.ac.at/phokada/2024/20240618/processed/kanz_bband_fi_20240618_080718.fts.gz
+kso	2024-06-18	wl	8	1c57202c4f40bb0aac4921b3382d1fbeb2af77f737831e12ce2b8bbdbf0209b3	https://cesar.kso.ac.at/phokada/2024/20240618/processed/kanz_bband_fi_20240618_080819.fts.gz
+kso	2024-06-18	wl	9	fc8b71858fd7dbd71afdadd2eaae6464cf6337ac1d62788c67b562c82a81b9a3	https://cesar.kso.ac.at/phokada/2024/20240618/processed/kanz_bband_fi_20240618_080918.fts.gz
+kso	2024-06-19	ha	0	c20def4f8c6992a4c224e64c7ba97e660481be73ab8681b44ff083b7bc2de821	https://cesar.kso.ac.at/halpha3a/2024/20240619/processed/kanz_halph_fi_20240619_080035.fts.gz
+kso	2024-06-19	ha	1	e3bd7aa2065f3baa5b06da05c817a2aa05050f26c3c766d680c30448860f57f5	https://cesar.kso.ac.at/halpha3a/2024/20240619/processed/kanz_halph_fi_20240619_080130.fts.gz
+kso	2024-06-19	ha	2	ac36983ca42f972e4c3d45da4ce5d2bdc28567c9bf1b07a72a3a24c666ccd0b3	https://cesar.kso.ac.at/halpha3a/2024/20240619/processed/kanz_halph_fi_20240619_080213.fts.gz
+kso	2024-06-19	ha	3	fe60d4a70423e02f487ea60e4b609abb8d7e840e97e4202dae6f5f7ef467d3f9	https://cesar.kso.ac.at/halpha3a/2024/20240619/processed/kanz_halph_fi_20240619_080314.fts.gz
+kso	2024-06-19	ha	4	bf43ce39b882647a9a985f25e6b89e02935b48c0cb0786ac3511c76a2bd8e81c	https://cesar.kso.ac.at/halpha3a/2024/20240619/processed/kanz_halph_fi_20240619_080415.fts.gz
+kso	2024-06-19	ha	5	e6f1ef8343cafacfedf9a2a64e1a88fb20cbc20fbc0813e2db23d771a49b5b36	https://cesar.kso.ac.at/halpha3a/2024/20240619/processed/kanz_halph_fi_20240619_080534.fts.gz
+kso	2024-06-19	ha	6	0c7d0abc27a69da33d435fb32aeb548e0ffb263eb62334c8d21b716571f31654	https://cesar.kso.ac.at/halpha3a/2024/20240619/processed/kanz_halph_fi_20240619_080630.fts.gz
+kso	2024-06-19	ha	7	e288faba3f88f22b931a03090cbee948cc4bf483dbc09e41ae7873aac140e2aa	https://cesar.kso.ac.at/halpha3a/2024/20240619/processed/kanz_halph_fi_20240619_080718.fts.gz
+kso	2024-06-19	ha	8	3eb7954566f97b928a6af949af85b38b10c73e537103e317216b7ad8f11340ff	https://cesar.kso.ac.at/halpha3a/2024/20240619/processed/kanz_halph_fi_20240619_080819.fts.gz
+kso	2024-06-19	ha	9	215c18fc0f03a7d4de7ebb7678f114b580c9a4222f3de0df606a3bca4bc11778	https://cesar.kso.ac.at/halpha3a/2024/20240619/processed/kanz_halph_fi_20240619_080917.fts.gz
+kso	2024-06-19	wl	0	1ecb4d253ea65954ef01e74010fe4eafdeddeeffc3b773a0ddc613f628afd59e	https://cesar.kso.ac.at/phokada/2024/20240619/processed/kanz_bband_fi_20240619_080019.fts.gz
+kso	2024-06-19	wl	1	b1c1d83b767030df0ff2006cbacb155c97917409131090573b5d38e8f65856ee	https://cesar.kso.ac.at/phokada/2024/20240619/processed/kanz_bband_fi_20240619_080119.fts.gz
+kso	2024-06-19	wl	2	6327b98405b0265b55f26366470169a28ae2e3d5c8bd238b75c36ac73ff754ef	https://cesar.kso.ac.at/phokada/2024/20240619/processed/kanz_bband_fi_20240619_080219.fts.gz
+kso	2024-06-19	wl	3	2a0804ffe76ad4c0bac68dfb361236bdf4cd2be7be0518320a29b11da8dabb0d	https://cesar.kso.ac.at/phokada/2024/20240619/processed/kanz_bband_fi_20240619_080319.fts.gz
+kso	2024-06-19	wl	4	825ec7c197bee50eb82b3c1187a5f65b37cbe5eef630a77ad693fc7cd5b5d812	https://cesar.kso.ac.at/phokada/2024/20240619/processed/kanz_bband_fi_20240619_080419.fts.gz
+kso	2024-06-19	wl	5	53203495b35d6812858467045d964df22a3ffffd11f988379b17785a5ba29db9	https://cesar.kso.ac.at/phokada/2024/20240619/processed/kanz_bband_fi_20240619_080520.fts.gz
+kso	2024-06-19	wl	6	6f13e897da5f6b240e5be1ce0a8c97eb5960e621be69d869d281b8d37b9fda87	https://cesar.kso.ac.at/phokada/2024/20240619/processed/kanz_bband_fi_20240619_080619.fts.gz
+kso	2024-06-19	wl	7	06f5d8d41bf12e0be47128f4850c807ba255a37ad5b718f293fdd7c61d9fbaae	https://cesar.kso.ac.at/phokada/2024/20240619/processed/kanz_bband_fi_20240619_080740.fts.gz
+kso	2024-06-19	wl	8	f39b0f87168405da414d88a786c76d299baf39fb588b38677f3c36b7aa7681c4	https://cesar.kso.ac.at/phokada/2024/20240619/processed/kanz_bband_fi_20240619_080819.fts.gz
+kso	2024-06-19	wl	9	a622328e017d202c63a0a4b9cc900f854830a767e5ef8c708fd63c279707b733	https://cesar.kso.ac.at/phokada/2024/20240619/processed/kanz_bband_fi_20240619_080900.fts.gz
+kso	2024-06-20	ha	0	""	""
+kso	2024-06-20	ha	1	a8280e6bacafbbd9a3737512560ed4b89d773fd3d24bf864c85816c7f0cd993b	https://cesar.kso.ac.at/halpha3a/2024/20240620/processed/kanz_halph_fi_20240620_080119.fts.gz
+kso	2024-06-20	ha	2	c958e4cf43a1ef270571edec187a4ffe480df3a07c762c96be440169a40423ee	https://cesar.kso.ac.at/halpha3a/2024/20240620/processed/kanz_halph_fi_20240620_080214.fts.gz
+kso	2024-06-20	ha	3	""	""
+kso	2024-06-20	ha	4	""	""
+kso	2024-06-20	ha	5	""	""
+kso	2024-06-20	ha	6	""	""
+kso	2024-06-20	ha	7	""	""
+kso	2024-06-20	ha	8	""	""
+kso	2024-06-20	ha	9	""	""
+kso	2024-06-20	wl	0	""	""
+kso	2024-06-20	wl	1	fb6d1fb6fc362522ea3eba22cb7c78bbb56889c8c4a5722fd684687e0bb0792f	https://cesar.kso.ac.at/phokada/2024/20240620/processed/kanz_bband_fi_20240620_080145.fts.gz
+kso	2024-06-20	wl	2	""	""
+kso	2024-06-20	wl	3	""	""
+kso	2024-06-20	wl	4	""	""
+kso	2024-06-20	wl	5	""	""
+kso	2024-06-20	wl	6	""	""
+kso	2024-06-20	wl	7	""	""
+kso	2024-06-20	wl	8	""	""
+kso	2024-06-20	wl	9	""	""
+kso-later	2024-06-21	ha	0	08d8065fe137709d02bfbf299afa411fec009a07f7dc21361a031b0f5459c8d5	https://cesar.kso.ac.at/halpha3a/2024/20240621/processed/kanz_halph_fi_20240621_080032.fts.gz
+kso-later	2024-06-21	ha	1	148bec3f0a634dff0d4da714d73a6a3d096673bad2b47d210ea65115e52135c4	https://cesar.kso.ac.at/halpha3a/2024/20240621/processed/kanz_halph_fi_20240621_080134.fts.gz
+kso-later	2024-06-21	ha	2	5e955c7f687dd06b7c79e3cea6af07c19e3fa77f68b1b489e5e54aea7c55c4fd	https://cesar.kso.ac.at/halpha3a/2024/20240621/processed/kanz_halph_fi_20240621_080216.fts.gz
+kso-later	2024-06-21	ha	3	8417bbfe18b6e3a7ef6242702864430afb631c4cf84070507e02c002b72ddcaa	https://cesar.kso.ac.at/halpha3a/2024/20240621/processed/kanz_halph_fi_20240621_080336.fts.gz
+kso-later	2024-06-21	ha	4	04126f3c9b3bc49e6500ee9a33f3cb9b6787e042a708c04749d864fe47ab6a0f	https://cesar.kso.ac.at/halpha3a/2024/20240621/processed/kanz_halph_fi_20240621_080437.fts.gz
+kso-later	2024-06-21	ha	5	7646c7b317d15c2554f7da1609b0f2a9923a319457f1ac0d12136c9a919e57b5	https://cesar.kso.ac.at/halpha3a/2024/20240621/processed/kanz_halph_fi_20240621_080519.fts.gz
+kso-later	2024-06-21	ha	6	f28849f40a5bfff730250a5f1ac99addcc4e0e3cc6421a940ea2ecb8b888e9f7	https://cesar.kso.ac.at/halpha3a/2024/20240621/processed/kanz_halph_fi_20240621_080626.fts.gz
+kso-later	2024-06-21	ha	7	f9d7401e7b386d6d84954c817989697e4f33c50c6386c9a7fecda83e1305bd11	https://cesar.kso.ac.at/halpha3a/2024/20240621/processed/kanz_halph_fi_20240621_080716.fts.gz
+kso-later	2024-06-21	ha	8	0398f0c353b66d2a7db6412bfab864842cd9a3c4ee3d9afbc3c8c20259712402	https://cesar.kso.ac.at/halpha3a/2024/20240621/processed/kanz_halph_fi_20240621_080816.fts.gz
+kso-later	2024-06-21	ha	9	afae9cdd9da31be182be2bc6da9cd9a8c3ee07041820b9bae52b803c013fd041	https://cesar.kso.ac.at/halpha3a/2024/20240621/processed/kanz_halph_fi_20240621_080917.fts.gz
+kso-later	2024-06-21	wl	0	f57028d212813ab5e12ad0a924d2faea48581bd2a7f86eb139ee3ac058f67c64	https://cesar.kso.ac.at/phokada/2024/20240621/processed/kanz_bband_fi_20240621_080016.fts.gz
+kso-later	2024-06-21	wl	1	b5dea7233cdce91898c6609bacee885f84bf0f512a36479b105548ac49fff27f	https://cesar.kso.ac.at/phokada/2024/20240621/processed/kanz_bband_fi_20240621_080117.fts.gz
+kso-later	2024-06-21	wl	2	23f8e16a5d6ab193834b26fe550021abcc65a49da335ee0611935472aac4daad	https://cesar.kso.ac.at/phokada/2024/20240621/processed/kanz_bband_fi_20240621_080217.fts.gz
+kso-later	2024-06-21	wl	3	58f6351859d6b913597f4b385528a3c6ab22fcf561f8c9b275a36f22b9669384	https://cesar.kso.ac.at/phokada/2024/20240621/processed/kanz_bband_fi_20240621_080317.fts.gz
+kso-later	2024-06-21	wl	4	95e04bb4279c3008bddad375bb58300dec6d08363128d1ee3b5ece854bc82168	https://cesar.kso.ac.at/phokada/2024/20240621/processed/kanz_bband_fi_20240621_080416.fts.gz
+kso-later	2024-06-21	wl	5	a5582030c8dd00e04b0c90d604227a927a4ee7f20d745ce39f843de07bb057f6	https://cesar.kso.ac.at/phokada/2024/20240621/processed/kanz_bband_fi_20240621_080517.fts.gz
+kso-later	2024-06-21	wl	6	534343da39e222741b25965d950230b2d5dadc34344eb52f03f5e7586e8bce77	https://cesar.kso.ac.at/phokada/2024/20240621/processed/kanz_bband_fi_20240621_080617.fts.gz
+kso-later	2024-06-21	wl	7	9d9703d0ab560401150666ce6264b3f32bc6d12addd573895fe23dc8d7c282f3	https://cesar.kso.ac.at/phokada/2024/20240621/processed/kanz_bband_fi_20240621_080717.fts.gz
+kso-later	2024-06-21	wl	8	f83029a798d07076023a6ce2c6bc0c70f3f3a05ec88a9a8b80cf0ab4515a33a5	https://cesar.kso.ac.at/phokada/2024/20240621/processed/kanz_bband_fi_20240621_080818.fts.gz
+kso-later	2024-06-21	wl	9	76841c39bf3d4e2cdf5981e8e9697d3e54e90c67b211490ac7bbbeb300acebf5	https://cesar.kso.ac.at/phokada/2024/20240621/processed/kanz_bband_fi_20240621_080917.fts.gz
+kso-later	2024-06-22	ha	0	a1054b95c495b7783ed6870c78ecfda61fa07865f9e904ea11663c7e99e80712	https://cesar.kso.ac.at/halpha3a/2024/20240622/processed/kanz_halph_fi_20240622_080021.fts.gz
+kso-later	2024-06-22	ha	1	""	""
+kso-later	2024-06-22	ha	2	497611177ce3570376ef23a9fcadad9e0c618d6528942fd814dea2fabf5bdda6	https://cesar.kso.ac.at/halpha3a/2024/20240622/processed/kanz_halph_fi_20240622_080217.fts.gz
+kso-later	2024-06-22	ha	3	""	""
+kso-later	2024-06-22	ha	4	""	""
+kso-later	2024-06-22	ha	5	""	""
+kso-later	2024-06-22	ha	6	""	""
+kso-later	2024-06-22	ha	7	""	""
+kso-later	2024-06-22	ha	8	""	""
+kso-later	2024-06-22	ha	9	2932668230473a52beb78e5c5cb41d666ae9f63b22334ffb3a6e564303b68116	https://cesar.kso.ac.at/halpha3a/2024/20240622/processed/kanz_halph_fi_20240622_080913.fts.gz
+kso-later	2024-06-22	wl	0	""	""
+kso-later	2024-06-22	wl	1	""	""
+kso-later	2024-06-22	wl	2	9475200bf44880400cc14066c883d2d1be070a1b70848eaa54e45e51214f9c9d	https://cesar.kso.ac.at/phokada/2024/20240622/processed/kanz_bband_fi_20240622_080219.fts.gz
+kso-later	2024-06-22	wl	3	""	""
+kso-later	2024-06-22	wl	4	""	""
+kso-later	2024-06-22	wl	5	""	""
+kso-later	2024-06-22	wl	6	""	""
+kso-later	2024-06-22	wl	7	""	""
+kso-later	2024-06-22	wl	8	""	""
+kso-later	2024-06-22	wl	9	""	""
+kso-later	2024-06-23	ha	0	""	""
+kso-later	2024-06-23	ha	1	""	""
+kso-later	2024-06-23	ha	2	""	""
+kso-later	2024-06-23	ha	3	""	""
+kso-later	2024-06-23	ha	4	""	""
+kso-later	2024-06-23	ha	5	""	""
+kso-later	2024-06-23	ha	6	""	""
+kso-later	2024-06-23	ha	7	""	""
+kso-later	2024-06-23	ha	8	""	""
+kso-later	2024-06-23	ha	9	""	""
+kso-later	2024-06-23	wl	0	""	""
+kso-later	2024-06-23	wl	1	""	""
+kso-later	2024-06-23	wl	2	""	""
+kso-later	2024-06-23	wl	3	""	""
+kso-later	2024-06-23	wl	4	""	""
+kso-later	2024-06-23	wl	5	""	""
+kso-later	2024-06-23	wl	6	""	""
+kso-later	2024-06-23	wl	7	""	""
+kso-later	2024-06-23	wl	8	""	""
+kso-later	2024-06-23	wl	9	""	""
+kso-later	2024-06-24	ha	0	""	""
+kso-later	2024-06-24	ha	1	""	""
+kso-later	2024-06-24	ha	2	""	""
+kso-later	2024-06-24	ha	3	""	""
+kso-later	2024-06-24	ha	4	""	""
+kso-later	2024-06-24	ha	5	""	""
+kso-later	2024-06-24	ha	6	""	""
+kso-later	2024-06-24	ha	7	""	""
+kso-later	2024-06-24	ha	8	""	""
+kso-later	2024-06-24	ha	9	""	""
+kso-later	2024-06-24	wl	0	""	""
+kso-later	2024-06-24	wl	1	""	""
+kso-later	2024-06-24	wl	2	""	""
+kso-later	2024-06-24	wl	3	""	""
+kso-later	2024-06-24	wl	4	""	""
+kso-later	2024-06-24	wl	5	""	""
+kso-later	2024-06-24	wl	6	""	""
+kso-later	2024-06-24	wl	7	""	""
+kso-later	2024-06-24	wl	8	""	""
+kso-later	2024-06-24	wl	9	""	""
+kso-later	2024-06-25	ha	0	""	""
+kso-later	2024-06-25	ha	1	""	""
+kso-later	2024-06-25	ha	2	""	""
+kso-later	2024-06-25	ha	3	""	""
+kso-later	2024-06-25	ha	4	""	""
+kso-later	2024-06-25	ha	5	""	""
+kso-later	2024-06-25	ha	6	""	""
+kso-later	2024-06-25	ha	7	""	""
+kso-later	2024-06-25	ha	8	""	""
+kso-later	2024-06-25	ha	9	""	""
+kso-later	2024-06-25	wl	0	""	""
+kso-later	2024-06-25	wl	1	""	""
+kso-later	2024-06-25	wl	2	""	""
+kso-later	2024-06-25	wl	3	""	""
+kso-later	2024-06-25	wl	4	""	""
+kso-later	2024-06-25	wl	5	""	""
+kso-later	2024-06-25	wl	6	""	""
+kso-later	2024-06-25	wl	7	""	""
+kso-later	2024-06-25	wl	8	""	""
+kso-later	2024-06-25	wl	9	""	""
+kso-later	2024-06-26	ha	0	""	""
+kso-later	2024-06-26	ha	1	""	""
+kso-later	2024-06-26	ha	2	""	""
+kso-later	2024-06-26	ha	3	""	""
+kso-later	2024-06-26	ha	4	""	""
+kso-later	2024-06-26	ha	5	""	""
+kso-later	2024-06-26	ha	6	""	""
+kso-later	2024-06-26	ha	7	""	""
+kso-later	2024-06-26	ha	8	""	""
+kso-later	2024-06-26	ha	9	""	""
+kso-later	2024-06-26	wl	0	""	""
+kso-later	2024-06-26	wl	1	""	""
+kso-later	2024-06-26	wl	2	""	""
+kso-later	2024-06-26	wl	3	""	""
+kso-later	2024-06-26	wl	4	""	""
+kso-later	2024-06-26	wl	5	""	""
+kso-later	2024-06-26	wl	6	""	""
+kso-later	2024-06-26	wl	7	""	""
+kso-later	2024-06-26	wl	8	""	""
+kso-later	2024-06-26	wl	9	""	""
+kso-later	2024-06-27	ha	0	""	""
+kso-later	2024-06-27	ha	1	""	""
+kso-later	2024-06-27	ha	2	""	""
+kso-later	2024-06-27	ha	3	""	""
+kso-later	2024-06-27	ha	4	""	""
+kso-later	2024-06-27	ha	5	""	""
+kso-later	2024-06-27	ha	6	""	""
+kso-later	2024-06-27	ha	7	151fbf9b92596ae128cadfe04112ae3a0a4eb541abb9cf479ed0c7c06f3aab2e	https://cesar.kso.ac.at/halpha3a/2024/20240627/processed/kanz_halph_fi_20240627_080753.fts.gz
+kso-later	2024-06-27	ha	8	""	""
+kso-later	2024-06-27	ha	9	60cfda5ab442f3f0f00a2a97fec61f5fdc1fa966dcdf6546b15a51fd0df4d9ee	https://cesar.kso.ac.at/halpha3a/2024/20240627/processed/kanz_halph_fi_20240627_080937.fts.gz
+kso-later	2024-06-27	wl	0	""	""
+kso-later	2024-06-27	wl	1	""	""
+kso-later	2024-06-27	wl	2	""	""
+kso-later	2024-06-27	wl	3	""	""
+kso-later	2024-06-27	wl	4	""	""
+kso-later	2024-06-27	wl	5	""	""
+kso-later	2024-06-27	wl	6	""	""
+kso-later	2024-06-27	wl	7	""	""
+kso-later	2024-06-27	wl	8	1e0578798ea315db819d2b4a552e32fec7b8fcfa7cd61571f161e660ba59fbee	https://cesar.kso.ac.at/phokada/2024/20240627/processed/kanz_bband_fi_20240627_080816.fts.gz
+kso-later	2024-06-27	wl	9	e9df47b20e6049f9a43921e07371afddb530ca4caad9236a2b11e9ba0966c1e7	https://cesar.kso.ac.at/phokada/2024/20240627/processed/kanz_bband_fi_20240627_080916.fts.gz
+kso-later	2024-06-28	ha	0	""	""
+kso-later	2024-06-28	ha	1	""	""
+kso-later	2024-06-28	ha	2	""	""
+kso-later	2024-06-28	ha	3	""	""
+kso-later	2024-06-28	ha	4	""	""
+kso-later	2024-06-28	ha	5	""	""
+kso-later	2024-06-28	ha	6	""	""
+kso-later	2024-06-28	ha	7	""	""
+kso-later	2024-06-28	ha	8	""	""
+kso-later	2024-06-28	ha	9	""	""
+kso-later	2024-06-28	wl	0	""	""
+kso-later	2024-06-28	wl	1	""	""
+kso-later	2024-06-28	wl	2	""	""
+kso-later	2024-06-28	wl	3	""	""
+kso-later	2024-06-28	wl	4	""	""
+kso-later	2024-06-28	wl	5	""	""
+kso-later	2024-06-28	wl	6	""	""
+kso-later	2024-06-28	wl	7	""	""
+kso-later	2024-06-28	wl	8	""	""
+kso-later	2024-06-28	wl	9	""	""
