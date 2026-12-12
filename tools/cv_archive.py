@@ -35,6 +35,22 @@ FOLLOWUP = [
 ]
 
 
+HOLDOUT = [
+    f"{year}{month:02}{day:02}"
+    for year in range(2017, 2021)
+    for month in range(1, 13)
+    for day in (5, 12, 19, 26)
+]
+
+
+CONFIRM = [
+    f"{year}{month:02}{day:02}"
+    for year in range(2012, 2017)
+    for month in range(1, 13)
+    for day in (4, 11, 18, 25)
+]
+
+
 def read(url):
     for attempt in range(3):
         try:
@@ -103,17 +119,17 @@ def main():
     group.add_argument("--extension", action="store_true")
     group.add_argument("--transfer", action="store_true")
     group.add_argument("--followup", action="store_true")
+    group.add_argument("--holdout", action="store_true")
+    group.add_argument("--confirm", action="store_true")
     args = p.parse_args()
-    dates = (
-        FOLLOWUP
-        if args.followup
-        else TRANSFER
-        if args.transfer
-        else EXTRA
-        if args.extension
-        else DAYS
-    )
-    stations, hour = ("BC", 18) if args.transfer or args.followup else ("LU", 6)
+    dates, stations, hour = DAYS, "LU", 6
+    if args.extension:
+        dates = EXTRA
+    elif args.holdout:
+        dates = HOLDOUT
+    elif args.transfer or args.followup or args.confirm:
+        stations, hour = "BC", 18
+        dates = CONFIRM if args.confirm else FOLLOWUP if args.followup else TRANSFER
     args.folder.mkdir(exist_ok=True, parents=True)
     pins = json.loads(args.pins.read_text()) if args.pins else None
 

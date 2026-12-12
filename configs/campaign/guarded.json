@@ -1,0 +1,256 @@
+{
+  "decisions": {
+    "202201/challenge": {
+      "answer": {
+        "reason": "180-degree rotation tests whether ordering survives orientation, not just blur",
+        "test": "rotate"
+      },
+      "input": "958fd17decf5ea8539ef698c989935fcfc60596531c977d9eff3ccc84fe0845b"
+    },
+    "202201/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Small-n but score above chance; rotation test survives."
+      },
+      "input": "f2b02ffdf86f39aea450f62e9870a6f7f698c6230a196ae82623cd8035c68d20"
+    },
+    "202201/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "below",
+        "risk": "small n and noisy co-observed dates"
+      },
+      "input": "e844501605575ce45a155be2b6f3dc822aa94f2835c481aa1cd07da57c76e566"
+    },
+    "202202/challenge": {
+      "answer": {
+        "reason": "180-degree rotation should not change ordering if real",
+        "test": "rotate"
+      },
+      "input": "52d6b30c604ce46a61f3f0594377ac81d7ed90727da56fa031166c1a4aec1d8e"
+    },
+    "202202/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Perfect rotation-invariant ordering supports proxy; small n noted."
+      },
+      "input": "08adb04076eb5076ccc9b927e91dd149f991fe007ded9115003922f279dcbd12"
+    },
+    "202202/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "below",
+        "risk": "small n and noisy co-observed dates"
+      },
+      "input": "f44a6dce2950dc32c9ae2da80bf527b17feacd83f544fe6dd02db4bb8468e837"
+    },
+    "202203/challenge": {
+      "answer": {
+        "reason": "Scale-matched std may reproduce ordering without structure",
+        "test": "simple"
+      },
+      "input": "2e99306b1965aa55c5ed9e656cc049dc1770f16049b80eac9574d9ce10165df7"
+    },
+    "202203/disposition": {
+      "answer": {
+        "action": "pause",
+        "lesson": "Few co-observed dates inflate ordering noise; scale-matched std may lack structure."
+      },
+      "input": "4b4a907250d8070ae43d311d2a2e9fd1b749c002dea557360e87fec74d853640"
+    },
+    "202203/pick": {
+      "answer": {
+        "id": "area",
+        "prediction": "below",
+        "risk": "few co-observed dates per month inflate ordering noise"
+      },
+      "input": "30d132f5e4b696a41ae58b8253a6037c512cd8ec15e8dfacbd3184c6107071bc"
+    },
+    "202204/challenge": {
+      "answer": {
+        "reason": "Scale-matched std may explain ordering agreement",
+        "test": "simple"
+      },
+      "input": "085e4d34d962d26a9b96cf7d85d45f09cdeac88bb64e6fbdb7cd54305d900444"
+    },
+    "202204/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Strong ordering agreement; scale-matched std plausible, keep testing."
+      },
+      "input": "acc438ca46485b30a3400b323cc68f97e36ea5d62e04b70f0965ed7db832d6af"
+    },
+    "202204/pick": {
+      "answer": {
+        "id": "bright",
+        "prediction": "below",
+        "risk": "no eligible measurements; all n=0"
+      },
+      "input": "0315dfc330560c76248948465be5841edbade7f58c8850d4ee26128bfb04b936"
+    },
+    "202205/challenge": {
+      "answer": {
+        "reason": "Scale-matched std may mimic spread proxy, not ordering",
+        "test": "simple"
+      },
+      "input": "018f2d003eb2db18b91d9d6a9f6dda6b40d329421488d3331ddca3f0374389ed"
+    },
+    "202205/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "High score with 6 pairs supports spread proxy; keep testing."
+      },
+      "input": "3affcb056ee589f7c936d1aa0b6e9ddff8c05a5e302da246fa796f94d9fc7908"
+    },
+    "202205/pick": {
+      "answer": {
+        "id": "spread",
+        "prediction": "below",
+        "risk": "No eligible measurements; all n=0"
+      },
+      "input": "5768a0ed6ac2c387ef3b17bff5f76dd940f72426836f0624134b5b7d82a441ca"
+    },
+    "202206/challenge": {
+      "answer": {
+        "reason": "Scale-matched std may explain ordering agreement without spatial detail",
+        "test": "simple"
+      },
+      "input": "dbf8f46af302c2c0180325272db51bece1f660061053599d434992d8292a0828"
+    },
+    "202206/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Perfect score on one pair; keep testing."
+      },
+      "input": "726282f852513e6935424b645d2ddf1abcea35514da709f74e6311989151024e"
+    },
+    "202206/pick": {
+      "answer": {
+        "id": "bright_extent",
+        "prediction": "below",
+        "risk": "no eligible measurements; all n=0"
+      },
+      "input": "a1f3c2451190f38b26110c525da669e35061412470f031549bf1a84b2cd01a66"
+    },
+    "202207/pick": {
+      "answer": {
+        "id": "dark",
+        "prediction": "below",
+        "risk": "zero eligible measurements; proxy may be unstable"
+      },
+      "input": "00bc836ab2cad5ad941448d6be25510c248e3a5bc8c6a30307e85b0ff2eb15c3"
+    },
+    "202208/challenge": {
+      "answer": {
+        "reason": "Scale-matched std removes ordering signal, testing if proxy is trivial.",
+        "test": "simple"
+      },
+      "input": "26e541dc56f118461b1b8946c64529759f8d9d7bd2b48de844a12c0306650a44"
+    },
+    "202208/disposition": {
+      "answer": {
+        "action": "pause",
+        "lesson": "Three pairs, score 0.0; too few co-observed dates to judge."
+      },
+      "input": "70bd0c0d6839f67684647710b142b8f4c15a9d913df75ca2f6ad071f3910d34d"
+    },
+    "202208/pick": {
+      "answer": {
+        "id": "asymmetry",
+        "prediction": "below",
+        "risk": "zero eligible measurements; no data to estimate agreement"
+      },
+      "input": "00bc836ab2cad5ad941448d6be25510c248e3a5bc8c6a30307e85b0ff2eb15c3"
+    },
+    "202209/challenge": {
+      "answer": {
+        "reason": "Scale-matched std may explain ordering agreement without spatial detail",
+        "test": "simple"
+      },
+      "input": "3b9a94af9d7799a6e5b381b00b7e7842a91065b5569221608b991d0c1ea259fc"
+    },
+    "202209/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Small sample, above-chance score; keep testing gradient proxy."
+      },
+      "input": "9b883b7e4b761aa66ad59af675c50e8b006577725f3541dba672b7cebc4df9a0"
+    },
+    "202209/pick": {
+      "answer": {
+        "id": "gradient",
+        "prediction": "below",
+        "risk": "zero prior samples; gradient noisy near limb"
+      },
+      "input": "12b52e7263828475033a9563ecbe0e7d7c9a3a9f43f7608b376ecff52acf4916"
+    },
+    "202210/challenge": {
+      "answer": {
+        "reason": "Zero observations; test if scale-matched std yields any signal",
+        "test": "simple"
+      },
+      "input": "69df83de82ea229d4199a59be44aeb5ec9037bd1538d8701b566148c3bb9f0a3"
+    },
+    "202210/disposition": {
+      "answer": {
+        "action": "pause",
+        "lesson": "Zero observations; no repeatability evidence yet."
+      },
+      "input": "a82a9d409a14c7cff9680c49ce932996848988fd75b4dc9a5d7e65586ad6884b"
+    },
+    "202210/pick": {
+      "answer": {
+        "id": "dark",
+        "prediction": "below",
+        "risk": "zero observations; no repeatability evidence available"
+      },
+      "input": "c91670596979cc1d9a0cac36ab3b56206964d72c27ae8829cc83165097c39d19"
+    },
+    "202211/challenge": {
+      "answer": {
+        "reason": "Scale-matched std may reproduce ordering without spatial detail",
+        "test": "simple"
+      },
+      "input": "091f0e77dcf91fae72084080fe9bccce9ddf60b4b6b0262ce7322b9d959ea448"
+    },
+    "202211/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Single pair perfect score; too few pairs to judge."
+      },
+      "input": "0211ba3d83a16a01e2842348fd270798fba9ea6f0393e5248f4ceafb6f7a47f1"
+    },
+    "202211/pick": {
+      "answer": {
+        "id": "dark_count",
+        "prediction": "below",
+        "risk": "zero dark counts make ordering agreement undefined"
+      },
+      "input": "7b9c5fa631f96e9c24cd03d24605ef59dfb424514f364cc2e565ef6447eb1e8b"
+    },
+    "202212/challenge": {
+      "answer": {
+        "reason": "Rules out orientation artifact from disk asymmetry",
+        "test": "rotate"
+      },
+      "input": "d56d468e541a114cd762d96a8fdf8e794ca916f73c8db1bd57e88a93234e0de0"
+    },
+    "202212/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Perfect rotation-invariant ordering; small sample, keep testing."
+      },
+      "input": "723eb8e060af02b7aa57513f55eef5d0d579fa093e44541b6145e8284250ad1a"
+    },
+    "202212/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Only one prior test; small co-observed sample."
+      },
+      "input": "85c2939cee86a1d981ffde86f9ff72bb8f2f9477291865b04cb93388b7493177"
+    }
+  },
+  "design": "4680fdae53fe4387f5436ce6cc68b01de62ae037546449e50611da9d20baae97",
+  "seal": "a358d49f5deaa662dff7accea35a27f7ed53fc40108d2c18bf755bfe5285305e"
+}

@@ -1,0 +1,89 @@
+{
+  "lock": {
+    "body": {
+      "code": "result=std((gauss(z,2.0)-gauss(z,8.0))[disk])",
+      "evidence": [
+        "291e10fba22f211cf657652e2e0c559bc4ac4f6d3431869b2a3440bef5c36a47",
+        "dea33ed020b28da68c7a249de466988d8fcefbcb6ea74afc0449aafec9762642",
+        "ab00d62e5b75e87e4ccf4e2c38070e997976edeb1a1f94aa78b1d45bdfcb862d",
+        "4ffb4f2f69712dc418453a229afce8a97d9777f64eb892d4bd95431896bd69bd",
+        "162bcb5c080010f4ab7e0552f3e5bdf94e1134386a42c0f5899ef67bf5f49c1e",
+        "f0436c599c8cb69856b4ae1483ec0dfe95ffe7b83a824909084aa72dc8d96a6d",
+        "15e63d3edaeaabb105087348511d9edf9bc688a517a8ff5158c688c9eb0954d8",
+        "550d7239b02fab297b7e8629ae972ae605e2dd3c5c3992725833a777982f358a",
+        "0ef5e6ba8aeea28635d4c9041285ee3d28455fef2a52c716b2202faff05029ba",
+        "de03ce3452af024ea45b1e9f335584483054bcfd86656e19f900180dcb1651ef",
+        "41514ca7e4d8006a57ffa2c984a667ecc4cbb37c943d025464b88cabec5ba9e8",
+        "9b58db4508826a295888ea1aed00e0cd3e632d51faf8679b24ca8d5b504ed530",
+        "683a5c5e98a2948763f431926f00ba1d3cdb4aa46ab99db1317585d67c8728ef",
+        "321b4fa8ee8ad3f8af6a04b14625590892641cf27daafae1d72fba7b9b19ca0e",
+        "9a1351e1ddc5e401178f1b27bb573b8521d58dfa8a8ec0931df14f9f350f1073"
+      ],
+      "id": "band",
+      "origin": "fixed",
+      "risk": "Contrast depends on calibration.",
+      "variant": "original"
+    },
+    "name": "lock",
+    "seal": "2a8409edd68e988a14ec5fc4870e2bc8d6c79a617845e23a4a1fcb19aea0336a"
+  },
+  "propose/base": {
+    "body": {
+      "accepted": {
+        "area": {
+          "code": "s=gauss(z,2.0)\nb=gauss(z,8.0)\nc=s-b\nn=std(c[disk])\nf=disk&(c<-2.0*n)&(s<-0.01)\nresult=area(f,6)/area(disk,1)",
+          "origin": "fixed",
+          "question": "Is the area proxy repeatable?"
+        },
+        "asymmetry": {
+          "code": "result=abs(mean(z[disk&(y>0)])-mean(z[disk&(y<0)]))",
+          "origin": "fixed",
+          "question": "Is the asymmetry proxy repeatable?"
+        },
+        "band": {
+          "code": "result=std((gauss(z,2.0)-gauss(z,8.0))[disk])",
+          "origin": "fixed",
+          "question": "Is the band proxy repeatable?"
+        },
+        "bright": {
+          "code": "result=mean(z[disk]>0.06)",
+          "origin": "fixed",
+          "question": "Is the bright proxy repeatable?"
+        },
+        "bright_extent": {
+          "code": "result=largest(disk&(z>0.06),6)/area(disk,1)",
+          "origin": "fixed",
+          "question": "Is the bright_extent proxy repeatable?"
+        },
+        "contrast": {
+          "code": "result=std(z[disk])",
+          "origin": "fixed",
+          "question": "Is the contrast proxy repeatable?"
+        },
+        "dark": {
+          "code": "result=mean(z[disk]<-0.06)",
+          "origin": "fixed",
+          "question": "Is the dark proxy repeatable?"
+        },
+        "dark_count": {
+          "code": "result=count(disk&(z<-0.06),6)",
+          "origin": "fixed",
+          "question": "Is the dark_count proxy repeatable?"
+        },
+        "gradient": {
+          "code": "result=mean(grad(z)[disk])",
+          "origin": "fixed",
+          "question": "Is the gradient proxy repeatable?"
+        },
+        "spread": {
+          "code": "result=quantile(z[disk],0.95)-quantile(z[disk],0.05)",
+          "origin": "fixed",
+          "question": "Is the spread proxy repeatable?"
+        }
+      },
+      "errors": []
+    },
+    "name": "propose/base",
+    "seal": "c99c7a8353fbee2e770c9fa96cb40927408454351a31dfa25e3c01e615d95ef6"
+  }
+}

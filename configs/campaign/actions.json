@@ -1,0 +1,1020 @@
+{
+  "decisions": {
+    "202201/challenge": {
+      "answer": {
+        "reason": "Blur tests whether sharpness drives the ordering agreement.",
+        "test": "blur"
+      },
+      "input": "d5e27844a573d64941e460c14be3da1e63ab9541bcbafb772443cd8a3810c82c"
+    },
+    "202201/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur test agrees above chance; keep testing sharpness effect."
+      },
+      "input": "f22db8e525741a2c959defb671597ec0db528a37a58097103ad2871dd84d31d7"
+    },
+    "202201/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "below",
+        "risk": "No prior month data; station ordering may be unstable"
+      },
+      "input": "e844501605575ce45a155be2b6f3dc822aa94f2835c481aa1cd07da57c76e566"
+    },
+    "202202/challenge": {
+      "answer": {
+        "reason": "Blur tests whether sharpness drives the ordering agreement",
+        "test": "blur"
+      },
+      "input": "b7699862182d2c393317e5df46e4504024b6af1e33c0cdd01f0544582485b931"
+    },
+    "202202/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur test above chance; sharpness effect worth further testing."
+      },
+      "input": "1eb13fa69a5be99b699da03e934fcea0dc1f244e1e57c355621648f198238369"
+    },
+    "202202/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "above",
+        "risk": "Only one prior test; blur effect may not generalize"
+      },
+      "input": "dafca11ba5352da6a48619367984b68d5bcc96c7daaccdd2057ffba87e680a51"
+    },
+    "202203/challenge": {
+      "answer": {
+        "reason": "Blur tests whether sharpness drives the ordering agreement.",
+        "test": "blur"
+      },
+      "input": "b6eb6ab66232b1a18d5ecc13c65a1ad6d858241088dc23bf21bc77c7b0be9e95"
+    },
+    "202203/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur test scored 1.0; sharpness effect holds, continue testing."
+      },
+      "input": "cee03aa53e21bf1ac6fa89697d4f81ef2e3818c0dee2286e701c5941c6d4bf8d"
+    },
+    "202203/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "above",
+        "risk": "Only two prior trials; blur test may not generalize"
+      },
+      "input": "35df255327402029310ea31cae16e7c28b97bb7507d1715229deafb24a374492"
+    },
+    "202204/challenge": {
+      "answer": {
+        "reason": "Tests whether sharpness drives agreement, not shared signal",
+        "test": "blur"
+      },
+      "input": "d04de94b13ea78665ccfee58a243304e75401f250b78ac1a43e28cd8b3b3d4c5"
+    },
+    "202204/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur test scored 1.0 again; sharpness effect holds, continue."
+      },
+      "input": "5f760d70924fff70ac93637ba33262e1447f7f1ee0629513104a17ab9e99f49d"
+    },
+    "202204/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "above",
+        "risk": "Only 3 prior runs; blur test may not generalize"
+      },
+      "input": "7884a56f56bb021374098321b207e265ce5b754ea9c46b823a54c6646d88240b"
+    },
+    "202205/challenge": {
+      "answer": {
+        "reason": "Blur tests whether sharpness drives the agreement",
+        "test": "blur"
+      },
+      "input": "7a71e5e24753512ede7cf6c9242a7d6ab54f3f4d3414c5d69470d6e48d2c1470"
+    },
+    "202205/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur test again scored high; sharpness effect holds, continue."
+      },
+      "input": "01d81038d3af0bb0f568d975139c6709b01859cb73b899460695d3d066590bd6"
+    },
+    "202205/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "above",
+        "risk": "Only 4 prior runs; blur test may not generalize"
+      },
+      "input": "b818af51e45a5d6b9a9377d0e0cb60f0768988c280ddc9cc0c8d3a22f20aeddd"
+    },
+    "202206/challenge": {
+      "answer": {
+        "reason": "Blur tests whether sharpness drives the ordering agreement.",
+        "test": "blur"
+      },
+      "input": "b982b8ff1728d2e83a451cc4e141a53510025de970cfb7ac2c15fc94c305030d"
+    },
+    "202206/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur test scored 1.0; sharpness effect holds, continue."
+      },
+      "input": "843f32ab08c9e194c0b1924e709e7631024940e3562240c368acaee471c80780"
+    },
+    "202206/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "above",
+        "risk": "Only 5 prior runs; blur test may not generalize"
+      },
+      "input": "1e077d11a233096c4d763ade13e5f2f0154a5bac112231e4d6a1f52f200a9ca0"
+    },
+    "202207/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "above",
+        "risk": "Only 6 prior runs; blur test may not generalize"
+      },
+      "input": "7e52fc958a3c9b441c8ed6cc16e67c6e555be01f1f7437c77009150f3446baa4"
+    },
+    "202208/challenge": {
+      "answer": {
+        "reason": "Blur tests whether sharpness drives the low agreement",
+        "test": "blur"
+      },
+      "input": "029ad5ce674652bab2a037852de59b9dac009f1c31cba35447f238c7bc335fb9"
+    },
+    "202208/disposition": {
+      "answer": {
+        "action": "pause",
+        "lesson": "Blur test scored 0.33, below chance; sharpness effect not supported."
+      },
+      "input": "36a455375795b2076a710f7a9cdcecec38749141e81428a96592b12513cfd534"
+    },
+    "202208/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "above",
+        "risk": "Only six prior runs; blur test may not generalize"
+      },
+      "input": "7e52fc958a3c9b441c8ed6cc16e67c6e555be01f1f7437c77009150f3446baa4"
+    },
+    "202209/challenge": {
+      "answer": {
+        "reason": "Blur tests whether sharpness differences drive ordering agreement.",
+        "test": "blur"
+      },
+      "input": "3f14d47547e85122e43b20f315dda417f5e494ba727b19d6921667d4ff322f36"
+    },
+    "202209/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur test agrees above chance; keep despite few dates."
+      },
+      "input": "74c1b330b291ed46bb54cf9a5e5236e5c3ad197314dd0bc79f4f7f60303f221b"
+    },
+    "202209/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "below",
+        "risk": "few co-observed dates make ordering noisy"
+      },
+      "input": "f44a6dce2950dc32c9ae2da80bf527b17feacd83f544fe6dd02db4bb8468e837"
+    },
+    "202210/challenge": {
+      "answer": {
+        "reason": "Blur tests whether fine-scale structure drives the agreement.",
+        "test": "blur"
+      },
+      "input": "00ca075f8cbea3fe7dd903308d84a237ea88e50e67853f72e604ee74ce7682bc"
+    },
+    "202210/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur test above chance; few dates but consistent with prior."
+      },
+      "input": "88a098c50c331fd57edefb8b5a0a0adeee7f9dba61f481122c170bbae3cd634e"
+    },
+    "202210/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Only one prior date; repeatability estimate unstable."
+      },
+      "input": "f580804babed0d1c98b2dcf568533195b567cf74e344bf7baf926693c6d58d63"
+    },
+    "202211/challenge": {
+      "answer": {
+        "reason": "Replace calculation to test if agreement is method artifact.",
+        "test": "simple"
+      },
+      "input": "d637ed16f2852a2ca3bb6791ff63555650182097ba3b95262eaae909d9e504b9"
+    },
+    "202211/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Perfect score on one pair; keep testing with more dates."
+      },
+      "input": "ed6d1f0cc13f1e49660c36d319aadd4e632b7310833a85d440e9e378067a92c1"
+    },
+    "202211/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "above",
+        "risk": "Recent blur test scored below chance, weakening prior."
+      },
+      "input": "3b04612540e4fee70f44e76db0e168a88695192c42ab06e205bec13a28323bb2"
+    },
+    "202212/challenge": {
+      "answer": {
+        "reason": "Scale-matched std may remove ordering signal, testing if contrast drives result",
+        "test": "simple"
+      },
+      "input": "7b586a3ac1ba5ed69bf2c751d286038622e951ccfa587143e5b67b730879a10f"
+    },
+    "202212/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Score 0.67 on 3 pairs; small sample, continue testing."
+      },
+      "input": "64306d1a65938421707aecb7f79ae9b7e9b42b718b2ce1d6f8b97ad104b5524c"
+    },
+    "202212/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "above",
+        "risk": "Only 8 pairs; prior perfect score may be luck"
+      },
+      "input": "793c7d8343f302df713e0914ef1259868fafa348753380adafd0970ce1193d19"
+    },
+    "202301/challenge": {
+      "answer": {
+        "reason": "Tests whether agreement survives resolution loss, not just contrast",
+        "test": "blur"
+      },
+      "input": "b3ee24d28a65597b1b30ed9aecb94e07b9ce57d3cc9542f7c13038204856966e"
+    },
+    "202301/disposition": {
+      "answer": {
+        "action": "pause",
+        "lesson": "Blur test scored at chance; small sample, retest after pause."
+      },
+      "input": "fddf6d69315e2e214f8e6adfb2c77495d1691f81017d1917093bc348cfbe810b"
+    },
+    "202301/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "above",
+        "risk": "Small sample; site-specific seeing may distort contrast"
+      },
+      "input": "a5990bbb269a3e6da426239a23f5054807be02bb356f69370f855582a0457013"
+    },
+    "202302/challenge": {
+      "answer": {
+        "reason": "Scale-matched std may mimic ordering without spatial structure.",
+        "test": "simple"
+      },
+      "input": "0ecdd725f95041f74c4c3c72af142e29cc331dc3584f49067a9bd32f1ef39030"
+    },
+    "202302/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Perfect score with 3 pairs supports repeatability; keep testing."
+      },
+      "input": "3b7a7c43c5ebb5e4e5ee5d2583780318b2e2300ffadff5dccd7a43e8e637be56"
+    },
+    "202302/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Only two prior dates; repeatability estimate unstable."
+      },
+      "input": "7a96aab16761c43928a93e9a302ec27633bde469257c63b2e37e21d0d333ebc7"
+    },
+    "202303/challenge": {
+      "answer": {
+        "reason": "Scale-matched std may mimic ordering without spatial structure",
+        "test": "simple"
+      },
+      "input": "67c31bee4b1c8b2244cea5af324326adcc0e6f3277d094c1ce67ce91f96c78df"
+    },
+    "202303/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Perfect score on 3 pairs; continue testing despite small sample."
+      },
+      "input": "601bc1d0eaea88396606cc60815b42ebf96795a8373659b6a2ce1907eed3d444"
+    },
+    "202303/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Only 3 prior pairs; small-sample luck may inflate agreement"
+      },
+      "input": "be5fb97c5e0f4d39a386862ae2fc77ffd2cb42073ce203a046438f61ef98be38"
+    },
+    "202304/challenge": {
+      "answer": {
+        "reason": "Blur directly tests whether sharpness drives the agreement.",
+        "test": "blur"
+      },
+      "input": "8d0b548e0d159c1c144ff1f567c84a4f3d31eefba3193f3037d146449b527e25"
+    },
+    "202304/disposition": {
+      "answer": {
+        "action": "pause",
+        "lesson": "Blur test at chance; small sample, retest after pause."
+      },
+      "input": "224f09a971a80a7efa9983618b5dfebfd285352c5c2b1cd9e42f2c775b2fcac7"
+    },
+    "202304/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "above",
+        "risk": "Small sample; blur test scored at chance"
+      },
+      "input": "9c19ef2ad6a91ae88be4efbb4b12f68f89f9ebd943842a7124cb4815d4e617ee"
+    },
+    "202305/challenge": {
+      "answer": {
+        "reason": "Scale-matched std may explain agreement without spatial structure.",
+        "test": "simple"
+      },
+      "input": "f4a4930912aca207df2b57851fa5bf59d7d3fbc0cdb01ee098ee2b995b8b10cd"
+    },
+    "202305/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Small sample; score above chance, continue testing."
+      },
+      "input": "b6e5bb29ac7fa8dfa3052d8e219a936e05f8878c980c7213074419909150568b"
+    },
+    "202305/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Only 4 observations; small sample may overstate repeatability."
+      },
+      "input": "61b3b9696e7c935c429ec0adfc2506a21f63492dda09c0aae665379876f692fc"
+    },
+    "202306/challenge": {
+      "answer": {
+        "reason": "Blur tests whether sharpness drives the ordering agreement.",
+        "test": "blur"
+      },
+      "input": "5161865fb2dfa231a00398ee6541c448e75356ef9df63d67d91ffc9e1bf3bcc8"
+    },
+    "202306/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Perfect score on 6 pairs supports blur hypothesis; continue testing."
+      },
+      "input": "dde0b554f200a98d3ebfbe8ddebf5a830ebd1494a1f8024748331cc71c037175"
+    },
+    "202306/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Only 5 prior samples; estimate unstable"
+      },
+      "input": "bb352cc6d48180d3b8f4b78c780c5ffb8969a5a6eb1e804c8019006dc7779e7a"
+    },
+    "202307/challenge": {
+      "answer": {
+        "reason": "Blur directly tests whether fine-scale structure drives the agreement.",
+        "test": "blur"
+      },
+      "input": "169ad10a62ad5c6dce7092100fe7c5cfe6b3f3f772d933a7533d831bc21182a5"
+    },
+    "202307/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur test scores 0.83 on 6 pairs; continue testing."
+      },
+      "input": "6ebcfb5e26b50bbd61aa6c8cb84ae81efa99330b9a7b3c99ba81d807851c11ef"
+    },
+    "202307/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Small n=6; blur hypothesis may not generalize"
+      },
+      "input": "76a75d7ae2a243f6a2da40f859e87b2719fa82ec0ad3923363b0fc68fc0f0190"
+    },
+    "202308/challenge": {
+      "answer": {
+        "reason": "Tests whether ordering survives replacing calculation with scale-matched std",
+        "test": "simple"
+      },
+      "input": "9e1f8fe230747aff751197c32a925928387b4077fd046cd9abf1888203c33f40"
+    },
+    "202308/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Above chance on 6 pairs; small sample, continue testing."
+      },
+      "input": "53a6cb878b163b875a769a86b7e0b7c0b42de7883e950a738a98ff8c22e3f7b9"
+    },
+    "202308/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "above",
+        "risk": "small sample, recent chance-level result"
+      },
+      "input": "1ffa146d731ce03ca4e496e59402d5038ce382e694149accdfdbedf46fd1a10e"
+    },
+    "202309/challenge": {
+      "answer": {
+        "reason": "Scale-matched std may explain low agreement without spatial detail",
+        "test": "simple"
+      },
+      "input": "883d38cce7abc46f2f8c8b12a3d1bd7ee481e8ec958a74f73a28faf01002b7ed"
+    },
+    "202309/disposition": {
+      "answer": {
+        "action": "pause",
+        "lesson": "One pair, zero score; sample too small to judge."
+      },
+      "input": "b308f7be29f4070fa857db29a9dd033a57d16042631c9588c2ce4a01efdc384d"
+    },
+    "202309/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "above",
+        "risk": "Small sample of 12 pairs may not generalize"
+      },
+      "input": "21575ec677835855eb8cc175b98e5ae24583d56364d486917bfd25c6fe7755ad"
+    },
+    "202310/challenge": {
+      "answer": {
+        "reason": "Scale-matched std may mimic band-pass ordering by chance",
+        "test": "simple"
+      },
+      "input": "d934319e8eba8807b3a610abede95a8062ed5ca8c730719d6cbe3e096346b459"
+    },
+    "202310/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Score 0.83 on 6 pairs; continue testing."
+      },
+      "input": "14285a93aa5d9007f497625ce1e86c3010268cc943c9155677e3b44890a99d1d"
+    },
+    "202310/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Only 7 prior pairs; repeatability may not generalize"
+      },
+      "input": "d0f2022ccf5c8a787358a2907b4f459d50570f7f17ea12d590c0a0aa712e7dc7"
+    },
+    "202311/challenge": {
+      "answer": {
+        "reason": "Scale-matched std may explain ordering agreement without spatial detail",
+        "test": "simple"
+      },
+      "input": "96d4769cb9f54cb7f96fd258c6b15c9a57a179a54670b4c7c3eea205e74f32bc"
+    },
+    "202311/disposition": {
+      "answer": {
+        "action": "pause",
+        "lesson": "Score fell to chance; scale-matched std may not capture ordering."
+      },
+      "input": "87e171a209f1e7abe51ec1af21b79ef2ab5c2ca98f598d1e7b19899d7a497fab"
+    },
+    "202311/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Only 8 pairs; score near chance could regress"
+      },
+      "input": "66a367c657b1d05770de87ee80c9cbb188baa84bdf48dd8bd355e4ada1701f5f"
+    },
+    "202312/challenge": {
+      "answer": {
+        "reason": "Blur tests whether sharpness drives the weak agreement.",
+        "test": "blur"
+      },
+      "input": "d25caff591f41319b4a22406e0a36e30d77fe2b0a3599ca2fb2b438f90455f0f"
+    },
+    "202312/disposition": {
+      "answer": {
+        "action": "pause",
+        "lesson": "Score 0.33 below prior 0.69; blur test weak, sample small."
+      },
+      "input": "09c53790e2998767a626d1d2070ac838ff19c281d5badcbec4bc274f1e7ceca8"
+    },
+    "202312/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "below",
+        "risk": "Only 13 prior pairs; one zero-score pair suggests weak repeatability."
+      },
+      "input": "00f7119338586cee316f44d9233517a010d61ad0110931a761e8f18415475a26"
+    },
+    "202401/challenge": {
+      "answer": {
+        "reason": "Blur tests whether fine-scale structure drives the low agreement.",
+        "test": "blur"
+      },
+      "input": "035ecafdd95b0c5925a2b360375ce880444793fabc538baedba89d2398b1d3a5"
+    },
+    "202401/disposition": {
+      "answer": {
+        "action": "pause",
+        "lesson": "Blur test scored below chance; area metric likely too noisy across sites."
+      },
+      "input": "65b29f8a3b0f8bc13b08c85cc041ddd5540cfecbff87709ec8565ed085b3ffb9"
+    },
+    "202401/pick": {
+      "answer": {
+        "id": "area",
+        "prediction": "below",
+        "risk": "area metric may be noisy across sites"
+      },
+      "input": "30d132f5e4b696a41ae58b8253a6037c512cd8ec15e8dfacbd3184c6107071bc"
+    },
+    "202402/challenge": {
+      "answer": {
+        "reason": "Blur tests whether sharpness drives the perfect score",
+        "test": "blur"
+      },
+      "input": "494426d3c3a7aa3924cbbb2cede95c137482f9b056a6d3b2d4f6729796343555"
+    },
+    "202402/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Perfect score on blur test supports sharpness proxy; continue."
+      },
+      "input": "c34e6f24c212385ee3785abf1120e936cfe2720c64f79e07e940b6c4a11b4371"
+    },
+    "202402/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "below",
+        "risk": "Only 9 prior runs; last score at chance"
+      },
+      "input": "2d41cbc91a4db1cf35acec03969c1c13a4b353630dce8d4d36a295c92a6e62f8"
+    },
+    "202403/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "below",
+        "risk": "small n and recent score drop"
+      },
+      "input": "595a047165977a0220111c62d3530a7795e2c172e9c1f030aceb3d646f498e8d"
+    },
+    "202404/challenge": {
+      "answer": {
+        "reason": "Blur tests whether fine-scale structure drives the ordering.",
+        "test": "blur"
+      },
+      "input": "4fec66f0b775442089b177609401f705f00bdd60873cbae5628d2dc88ae273b8"
+    },
+    "202404/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur test score 0.67 beats chance; small n, keep testing."
+      },
+      "input": "c2cbb8e4dc6552bb8a87b9e8255d66fa38073f8c509ed32caecc6d3f92a501c9"
+    },
+    "202404/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Small n=10; blur test may not generalize to new month."
+      },
+      "input": "5c9e2f72fb9452ecf6a3c713ead9fb9acae607f56a11af8f4cf06287c01f13c2"
+    },
+    "202405/challenge": {
+      "answer": {
+        "reason": "Scale-matched std may erase ordering signal, strongest alternative",
+        "test": "simple"
+      },
+      "input": "0acae45a9e20ee9947f434d8064077c17dc53e88570ee93ec9fe95f4868b2bcd"
+    },
+    "202405/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur test beats chance; small n, continue testing."
+      },
+      "input": "e813358ba71cc9b61c38693094a0a3950a6463c6f1115d5fbb2cea3b04997036"
+    },
+    "202405/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "small n and blur test only 0.67"
+      },
+      "input": "4ddbea50e6ef8bad5bd1b0405bce170e906e26db9ad80e92a255ecb02bcc1253"
+    },
+    "202406/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Small n and prior blur failure suggest instability"
+      },
+      "input": "ce966c04d91348c25cc002878aaa6ecc4894bec95ba0cb8782d27a442d072957"
+    },
+    "202407/challenge": {
+      "answer": {
+        "reason": "Prior blur failure; retest robustness to smoothing",
+        "test": "blur"
+      },
+      "input": "f65889ddb987a4ae2307d2c95a1fe97120f63b0006bffc5596fdbc2ac9dc950b"
+    },
+    "202407/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur test beats chance again; small n, keep testing."
+      },
+      "input": "164f983da37f1c2a907ef0e3ea6d91daa8c88902ea95cfb0dc6fe35e31ba39b4"
+    },
+    "202407/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Small n and prior blur failure suggest instability"
+      },
+      "input": "ce966c04d91348c25cc002878aaa6ecc4894bec95ba0cb8782d27a442d072957"
+    },
+    "202408/challenge": {
+      "answer": {
+        "reason": "Blur directly tests whether sharpness drives the ordering agreement.",
+        "test": "blur"
+      },
+      "input": "53dd8a5f65c9e01a947aa22a3b11fd37da2d85fd8077f1b5a163db17305f99a5"
+    },
+    "202408/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur test beats chance; small n, continue testing."
+      },
+      "input": "da36166d44a43a35f4dae3c84d35df990ce5f99f952b81c861f18db9c3cd1bfa"
+    },
+    "202408/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Small n and blur test may not generalize"
+      },
+      "input": "1ffce2eb89ec8a57a7120fdcc3ee0ea81a13ebc501f994687f3195608b3a20cf"
+    },
+    "202409/challenge": {
+      "answer": {
+        "reason": "Blur tests whether sharpness drives the ordering agreement.",
+        "test": "blur"
+      },
+      "input": "0a7dd572ed5169a5cdf30a8dabd81b8f7c6467fb1b826097e87324420bb7381a"
+    },
+    "202409/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur test scored 1.0; small n, continue testing."
+      },
+      "input": "3db975cf5212692fabd68c1e0174b1d8189805039f9e0fa730d8c6feca38bc0f"
+    },
+    "202409/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "small n and blur test variance"
+      },
+      "input": "5cd1eabd137055d34bfd8d18c55c46d35009608bb36aa4872e094204358b1a30"
+    },
+    "202410/challenge": {
+      "answer": {
+        "reason": "Blur directly tests whether sharpness drives the ordering.",
+        "test": "blur"
+      },
+      "input": "c75071a2b1a61645ed3aa1811fcc96d2714f8762327a9eebb300709f85bf8291"
+    },
+    "202410/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur test scored 1.0; small n, continue testing."
+      },
+      "input": "ecb86bb840a6914dd60b9fff2d13e29532c82922a830af6cca4534b5c6d132e5"
+    },
+    "202410/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Small n=15; blur test may not generalize"
+      },
+      "input": "9d688cabcc23158154a91593702d5b45c58b375ec353706dc46390a1d99e394d"
+    },
+    "202411/challenge": {
+      "answer": {
+        "reason": "Blur could inflate agreement via smoothing, not site fidelity",
+        "test": "blur"
+      },
+      "input": "ef379e8e589425cb883770c1d6461bf4f8ad05c91e144ca98c749434a0d6d3ce"
+    },
+    "202411/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur may inflate agreement; small n, continue testing."
+      },
+      "input": "bb073ff3d0a166f323f659d2ca9029862d876c1b69ec9779eb64b1e35f95a8ed"
+    },
+    "202411/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Small n=16; blur test may inflate score"
+      },
+      "input": "3a9a103ccf37eaa097505b5c214698f5fd8ebfb6e43d09307b206e07352c7738"
+    },
+    "202412/challenge": {
+      "answer": {
+        "reason": "Blur could inflate agreement; directly tests robustness",
+        "test": "blur"
+      },
+      "input": "dfddc70c3a66ff15844efb20b3acdeabd323829e081aee27ffd6a36a7eb7065a"
+    },
+    "202412/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur may inflate agreement; small sample, continue testing."
+      },
+      "input": "e00c524f7ac2d7b6e73dddb9ba592c0333dc7bfb748722a14a54341edfb3ceab"
+    },
+    "202412/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Blur may inflate agreement; small sample, untested alternatives"
+      },
+      "input": "803693fec4a96eef6ee1b419a119d0fff78e9d3dec7b7ddb2b08319b6dd02e71"
+    },
+    "202501/challenge": {
+      "answer": {
+        "reason": "Blur could inflate agreement; test robustness to smoothing.",
+        "test": "blur"
+      },
+      "input": "08a2b59c2b73fc4f5a427cb64b33b658392aad418fb838c4784bb72ef5cc5710"
+    },
+    "202501/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Perfect score but blur risk; continue testing robustness."
+      },
+      "input": "5c0831df98696611eacc73b4a22c2b1dcd2b8d9aa2de8b888ece138f2ea3ca05"
+    },
+    "202501/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Blur test may inflate agreement; small sample."
+      },
+      "input": "58302a359313f422ea912dcc22497d5a6781ef1efbd7a83da0df637aa24e0ef9"
+    },
+    "202502/challenge": {
+      "answer": {
+        "reason": "Blur test already passed; rotate tests orientation dependence instead",
+        "test": "blur"
+      },
+      "input": "4e2e303bccf9d79233c928e11e4f0931434232e70812ecaa313cc87b9de22d80"
+    },
+    "202502/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur passed; rotate to orientation test next."
+      },
+      "input": "7b46ab8ba1b87ffca93b485b63628eacd5c4648fab4616a53b292c1b113816bc"
+    },
+    "202502/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Blur test perfect score may reflect overfitting"
+      },
+      "input": "2de477fa88da47825c3bef8c2678abc12acd71386e94ed138cc6b85f5819b2f4"
+    },
+    "202503/challenge": {
+      "answer": {
+        "reason": "Small sample; blur sensitivity untested across sites.",
+        "test": "blur"
+      },
+      "input": "e4926e4fe739e49290d09b289a82f1ce063a33e812b1164450dd78ae335b562d"
+    },
+    "202503/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur test passed; small sample, continue testing."
+      },
+      "input": "119afa25429f95ae2e670bc3c8946d7b676de65ff6b72d63631717c5756a5aff"
+    },
+    "202503/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Small sample; blur test may not generalize across sites."
+      },
+      "input": "4395324fcf96a4b862dc24fe9c53d936754739c4e926f020c8d0dcc29710fa76"
+    },
+    "202504/challenge": {
+      "answer": {
+        "reason": "Small sample; site-specific blur could drive ordering.",
+        "test": "blur"
+      },
+      "input": "095ec0d2bb0ab3f4405dbb01340433ce9b50ee88a4053356daedc186d88c0024"
+    },
+    "202504/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Perfect agreement on 3 pairs; small sample, continue testing."
+      },
+      "input": "416161b5505cc6b69d2f64324728ad933cf1eb760c62eb137ae7041dffc847cf"
+    },
+    "202504/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Small sample of 21; site-specific blur may vary."
+      },
+      "input": "a83b65506d5267e31df9c8f42b0a5cab1870fa08b9e7292fa84133b02490a784"
+    },
+    "202505/challenge": {
+      "answer": {
+        "reason": "Blur tests whether fine-scale structure drives the agreement.",
+        "test": "blur"
+      },
+      "input": "63f40456e1ff75c56c8fca852eb175d53f49e8267eb91b572214534c3b57638b"
+    },
+    "202505/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur test holds at 0.83; small sample, continue testing."
+      },
+      "input": "148da7bf74057117567506e67a24a88bc952f8fc31deb27dc68e19b69f4ed280"
+    },
+    "202505/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Small sample; blur test may not generalize"
+      },
+      "input": "86560099e60a99509e1d7c7d0dc06c163c17ff6c4c6e8bdb7ee687ead64cd465"
+    },
+    "202506/challenge": {
+      "answer": {
+        "reason": "Blur tests robustness to resolution mismatch between sites.",
+        "test": "blur"
+      },
+      "input": "cf809f65ac255d270088d7eeaba00062192287b3f518226f07d20345912e8bcf"
+    },
+    "202506/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Blur test holds at 0.83; small sample, continue testing."
+      },
+      "input": "26d8ff2bd2f9fc361476212293c97b77a60024636dab56c751424ebbcaedfd6a"
+    },
+    "202506/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Small sample; blur test may not generalize."
+      },
+      "input": "6041a46cfbd4c10265ed1be6782bac2ae41353946805690a32ff5061ea9d9c93"
+    },
+    "202507/challenge": {
+      "answer": {
+        "reason": "Scale-matched std may inflate agreement, masking true proxy differences",
+        "test": "simple"
+      },
+      "input": "10e6ed55a932d2ef63a3a4095d7227f0f2750f061ad713867e262a2baf90c593"
+    },
+    "202507/disposition": {
+      "answer": {
+        "action": "pause",
+        "lesson": "Score 0.67 below prior 0.85; small sample, recalibrate before retesting."
+      },
+      "input": "9b7b5566dacb59bf8a6ef9fb5c2c9e7df70212f7764868e4dbfa1065a9771c1d"
+    },
+    "202507/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Small sample; site calibration drift may weaken agreement"
+      },
+      "input": "3e3f0e360ae9d2af2fcff9354a8c6a144e35cdeedbc14228cf224aff695ba87c"
+    },
+    "202508/challenge": {
+      "answer": {
+        "reason": "Scale-matched std removes spatial structure, testing if ordering is trivial",
+        "test": "simple"
+      },
+      "input": "4b477f6811e6484731e16744ce6d64d18504f1867acb5e7db000bc7bf53d1878"
+    },
+    "202508/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Perfect score on one pair; small n, keep testing."
+      },
+      "input": "18d6c09f4cf127bd78b945673ebf566918cae0d86c2ee868234aa13d7ecf832b"
+    },
+    "202508/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "above",
+        "risk": "Small n and prior blur failure may not generalize"
+      },
+      "input": "3f6b855c84ecca3d20d2d72ac4b62075fefcf76bc569b2140c242687443a4a9d"
+    },
+    "202509/challenge": {
+      "answer": {
+        "reason": "Perfect score may reflect shared variance, not site agreement",
+        "test": "simple"
+      },
+      "input": "27f680bce746b26ab319968557321a2d5bdd7432af5fa6f509114fe5f2ee4f09"
+    },
+    "202509/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Perfect score on small n; keep testing for shared variance."
+      },
+      "input": "2d38361fe1496963c1e605ac727db7c435bcae9711328d04b96056beccc9762b"
+    },
+    "202509/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "above",
+        "risk": "Small n and one perfect pair may inflate score"
+      },
+      "input": "e7277a70d880716d74eece5a5da6d0d06a71b2d095d32b0739b47bb875f514ef"
+    },
+    "202510/challenge": {
+      "answer": {
+        "reason": "Chance score suggests band proxy may be arbitrary; test scale-matched std.",
+        "test": "simple"
+      },
+      "input": "d44300d3c4c72a7652ed20993b1dcaad972a6a3a1c129995156de83d38632a7e"
+    },
+    "202510/disposition": {
+      "answer": {
+        "action": "pause",
+        "lesson": "Chance score; recalibrate band proxy before retesting."
+      },
+      "input": "575c1908b0d4381bec4690395aaaebbd9f49e4d324b6192c89cc29835dedd4ef"
+    },
+    "202510/pick": {
+      "answer": {
+        "id": "band",
+        "prediction": "above",
+        "risk": "Small recent sample; score may regress toward chance."
+      },
+      "input": "30020df3ac7bb30d95fc42fa2a0b4235d19fbb0c2b11286aa167fdc14dea2db6"
+    },
+    "202511/challenge": {
+      "answer": {
+        "reason": "Scale-matched std may explain prior perfect score",
+        "test": "simple"
+      },
+      "input": "46bf6d3faf231a52ddeae43feb18473b21466d9981d09a635e9de4bc62a1d75e"
+    },
+    "202511/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Chance-level score; small n, keep testing."
+      },
+      "input": "bea97e8ad3b54033d6c3aedc57ca93fcde109ec1203dbef20b3833c447ae7cfb"
+    },
+    "202511/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "above",
+        "risk": "Small n and prior perfect score may overstate stability"
+      },
+      "input": "1fc1720a8cc6b0449e58281448e89c51f4986f05c4415e44a50205dafe822699"
+    },
+    "202512/challenge": {
+      "answer": {
+        "reason": "Tests whether ordering survives replacing calculation with scale-matched std.",
+        "test": "simple"
+      },
+      "input": "94dafabcbfe2d7c7ad1ee37520ba06f7f4a96c77041913a1f86e46942f2bd06f"
+    },
+    "202512/disposition": {
+      "answer": {
+        "action": "keep",
+        "lesson": "Score above chance; small n, continue testing."
+      },
+      "input": "55c29d53c857d584b47b1bf279feb5bc4ad884aff137360e6e0dc8be07c7719c"
+    },
+    "202512/pick": {
+      "answer": {
+        "id": "contrast",
+        "prediction": "above",
+        "risk": "Small n and prior chance-level score; site differences may dominate."
+      },
+      "input": "a991b9b97548d4819e4865f9de5d555a2241dfaa7c8379edb172ad405369cfc6"
+    }
+  },
+  "design": "253fa34a78b0a52cae48692254daee68d5d6d03df21647af1c4a31527b6e400c",
+  "seal": "a1b5ccdc56f33d175145f89a27b690da7ac5d18d431117dc97db3a1b2037e363"
+}

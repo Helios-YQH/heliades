@@ -43,9 +43,20 @@ def main(argv=None):
     research.add_argument("--max-turns", type=int, default=6,
                           help=f"maximum paid requests, capped at {MAX_TURNS}")
 
+    site = commands.add_parser("site-replay", help="ingest closed two-band UTC minutes")
+    site.add_argument("minutes", type=Path)
+    site.add_argument("--journal", type=Path, required=True)
+    site.add_argument("--station", required=True)
+    site.add_argument("--window", type=float, default=5)
+
     args = parser.parse_args(argv)
     try:
-        if args.command == "generate-smoke":
+        if args.command == "site-replay":
+            from .site import ingest as ingest_minutes
+
+            result = ingest_minutes(args.journal, args.station, json.loads(args.minutes.read_text()),
+                                    args.window)
+        elif args.command == "generate-smoke":
             generate(args.out, args.seed)
             result = {"dataset_root": str(args.out)}
         elif args.command == "ingest":
