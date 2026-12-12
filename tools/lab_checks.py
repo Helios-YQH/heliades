@@ -12,7 +12,6 @@ from heliades.lab_stats import challenge, compact, experiment
 from heliades.survey import digest
 
 from .lab_evaluate import CFG, packet, seal
-from .lab_frames import ROOTS
 
 
 def fingerprint(data):
@@ -55,7 +54,7 @@ def evidence(packets, replay, followup):
     fingerprints = {}
     dates = set()
     results = {}
-    for split in ROOTS:
+    for split in ("dev", "select", "external", "followup"):
         cohort = packet(packets / (split + ".npz"), split)
         if dates.intersection(cohort["dates"]):
             raise ValueError("overlapping dates")
