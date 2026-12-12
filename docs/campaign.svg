@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="394" viewBox="0 0 960 394" role="img">
+<title>GONG Hα 跨台站排序一致率，两次独立日期检验</title>
+<rect width="960" height="394" rx="12" fill="#f5f8fa"/>
+<g font-family="system-ui,sans-serif" fill="#10283e">
+<text x="26" y="38" font-size="23" font-weight="700" fill="#10283e">GONG Hα   /   月等权排序一致率</text>
+<text x="26" y="64" font-size="15" font-weight="400" fill="#10283e">同月任意两天，两个台站是否给出相同的先后排名？并列各计半分。</text>
+<text x="26" y="100" font-size="17" font-weight="700" fill="#10283e">01   2017–2020   Learmonth × Udaipur</text>
+<text x="529" y="100" font-size="14" font-weight="400" fill="#3d5467">18 胜、8 负、10 平，单侧 p = 0.03776</text>
+<text x="26" y="132" font-size="15" font-weight="400" fill="#10283e">双尺度反差标准差</text>
+<rect x="240" y="115" width="605" height="22" rx="3" fill="#e1e8ee"/>
+<rect x="240" y="115" width="422.94" height="22" rx="3" fill="#087e83"/>
+<text x="862" y="132" font-size="16" font-weight="700" fill="#10283e">69.91%</text>
+<text x="26" y="168" font-size="15" font-weight="400" fill="#10283e">暗区面积占比</text>
+<rect x="240" y="151" width="605" height="22" rx="3" fill="#e1e8ee"/>
+<rect x="240" y="151" width="350.12" height="22" rx="3" fill="#667d99"/>
+<text x="862" y="168" font-size="16" font-weight="700" fill="#10283e">57.87%</text>
+<path d="M542.5 111v66" stroke="#10283e" stroke-dasharray="4 3" stroke-width="1.5"/>
+<text x="26" y="234" font-size="17" font-weight="700" fill="#10283e">02   2012–2016   Big Bear × Cerro Tololo</text>
+<text x="529" y="234" font-size="14" font-weight="400" fill="#3d5467">10 胜、11 负、38 平，单侧 p = 0.66819</text>
+<text x="26" y="266" font-size="15" font-weight="400" fill="#10283e">标准差 / 平均绝对反差¹</text>
+<rect x="240" y="249" width="605" height="22" rx="3" fill="#e1e8ee"/>
+<rect x="240" y="249" width="541.77" height="22" rx="3" fill="#087e83"/>
+<text x="862" y="266" font-size="16" font-weight="700" fill="#10283e">89.55%</text>
+<text x="26" y="302" font-size="15" font-weight="400" fill="#10283e">双尺度反差标准差</text>
+<rect x="240" y="285" width="605" height="22" rx="3" fill="#e1e8ee"/>
+<rect x="240" y="285" width="545.18" height="22" rx="3" fill="#667d99"/>
+<text x="862" y="302" font-size="16" font-weight="700" fill="#10283e">90.11%</text>
+<path d="M542.5 245v66" stroke="#10283e" stroke-dasharray="4 3" stroke-width="1.5"/>
+<text x="26" y="365" font-size="15" font-weight="400" fill="#10283e">虚线为随机期望 50%。条形表示月平均，胜负与 p 值取决于逐月方向。两次检验各自报告。</text>
+</g></svg>
