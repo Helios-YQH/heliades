@@ -10,8 +10,14 @@ logs/
 node_modules/
 __pycache__/
 *.pyc
+*.egg-info/
+.venv/
+build/
+dist/
+runs/
 
 # 临时
 .tmp*
 .DS_Store
 Thumbs.db
+

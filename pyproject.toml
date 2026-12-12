@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heliades"
+version = "0.1.0"
+description = "Reproducible research pilots for solar survey data"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+fits = ["astropy>=6,<9"]
+
+[project.scripts]
+heliades = "heliades.cli:main"
