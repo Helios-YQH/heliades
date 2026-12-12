@@ -1,0 +1,21 @@
+{
+  "alpha": 0.016666666666666666,
+  "arm": "fixed",
+  "direction": "positive",
+  "evidence": [],
+  "exploration_sha256": "5c3b403683b1efb897b0cbbeba7cffd56909ee51033e6e85b97cd962f4b162ec",
+  "limitation": "Solar evolution and viewing conditions vary between dates.",
+  "method": "paired-month-sign-v1",
+  "min_pairs": 6,
+  "question": "Do sharper frames show greater dark area?",
+  "training_counts": {
+    "days": 21,
+    "negative": 3,
+    "positive": 6,
+    "tied": 0,
+    "x": "sharpness",
+    "y": "dark_fraction"
+  },
+  "x": "sharpness",
+  "y": "dark_fraction"
+}

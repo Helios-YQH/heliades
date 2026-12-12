@@ -1,0 +1,41 @@
+{
+  "scripts": {
+    "open-contrast": {
+      "hypothesis": "Radial-angular ring profile: average intensity in concentric annuli and angular sectors, which is rotation-invariant in angle magnitude and robust to blur, capturing limb-darkening and active-region distribution.",
+      "id": "T1",
+      "limitation": "\u8be5\u5f84\u5411-\u89d2\u5411\u73af\u5e26\u63cf\u8ff0\u5b50\u5bf9180\u5ea6\u65cb\u8f6c\u548c\u6a21\u7cca\u7684\u9c81\u68d2\u6027\u4e0d\u8db3\uff0c\u538b\u529b\u6d4b\u8bd5\u51c6\u786e\u7387\u4ece0.470\u964d\u81f30.366\uff0c\u8bf4\u660e\u89d2\u5411\u5206\u7bb1\u5728\u65cb\u8f6c\u540e\u65e0\u6cd5\u5bf9\u9f50\uff0c\u5bfc\u81f4\u540c\u4e00\u5929\u8de8\u7ad9\u70b9\u68c0\u7d22\u65f6\u65cb\u8f6c\u56fe\u50cf\u5339\u914d\u5931\u8d25\u3002",
+      "script": "let n=96,c=47.5,R=45;let a=new Array(256).fill(0);let cnt=new Array(256).fill(0);for(let y=0;y<n;y++)for(let x=0;x<n;x++){let dx=x-c,dy=y-c,r=Math.sqrt(dx*dx+dy*dy);if(r>R)continue;let ri=Math.min(15,Math.floor(r/R*16));let th=Math.atan2(dy,dx);let ti=Math.floor((th+Math.PI)/(2*Math.PI)*16)%16;let k=ri*16+ti;a[k]+=p[y*n+x];cnt[k]++;}for(let k=0;k<256;k++)if(cnt[k]>0)a[k]/=cnt[k];return a;"
+    },
+    "open-direct": {
+      "hypothesis": "Rotation-invariant angular power per radial ring plus radial profile survives 180deg rotation and blur; normalizing each ring's angular power by its mean and adding a radial contrast residual should improve repeatability over raw power.",
+      "id": "R2",
+      "limitation": "\u5f84\u5411\u73af\u89d2\u529f\u7387\u5f52\u4e00\u5316\u5bf9\u73af\u8fb9\u754c\u548c\u63d2\u503c\u654f\u611f\uff0c\u73af\u6570\u6216\u4e2d\u5fc3\u504f\u79fb\u53d8\u5316\u65f6\u7279\u5f81\u4e0d\u7a33\u5b9a\uff0c\u5bfc\u81f4\u8de8\u7ad9\u70b9\u540c\u5929\u68c0\u7d22\u6027\u80fd\u4e0b\u964d\u3002",
+      "script": "let n=96,c=47.5,R=45,nr=8,na=16;let rad=new Array(nr).fill(0),cnt=new Array(nr).fill(0);let ang=new Array(nr*na).fill(0);for(let y=0;y<n;y++)for(let x=0;x<n;x++){let dx=x-c,dy=y-c,d=Math.sqrt(dx*dx+dy*dy);if(d>R)continue;let r=Math.min(nr-1,Math.floor(d/R*nr));let th=Math.atan2(dy,dx);let a=Math.floor((th+Math.PI)/(2*Math.PI)*na)%na;let v=p[y*n+x];rad[r]+=v;cnt[r]++;ang[r*na+a]+=v;}let out=[];for(let r=0;r<nr;r++){out.push(cnt[r]?rad[r]/cnt[r]:0);}for(let r=0;r<nr;r++){let m=cnt[r]?rad[r]/cnt[r]:0;let pw=[];for(let k=1;k<=4;k++){let re=0,im=0;for(let a=0;a<na;a++){let v=ang[r*na+a]-m;let t=k*a/na*2*Math.PI;re+=v*Math.cos(t);im+=v*Math.sin(t);}pw.push((re*re+im*im)/(na*na));}let s=0;for(let k=0;k<4;k++)s+=pw[k];s=s||1;for(let k=0;k<4;k++)out.push(pw[k]/s);}return out;"
+    },
+    "spatial-contrast": {
+      "hypothesis": "Radially-binned mean intensity (rotation-invariant) plus a coarse angular harmonic (cos/sin of low m) captures large-scale H-alpha structure that survives 180-degree rotation and blur; radial bins dominate.",
+      "id": "T1",
+      "limitation": "\u5f84\u5411\u5206\u7bb1\u5747\u503c\u4e3b\u5bfc\u7279\u5f81\uff0c\u89d2\u5411\u4f4e\u9636\u8c10\u6ce2\u4fe1\u606f\u88ab\u7a00\u91ca\uff0c\u5bfc\u81f4\u5bf9180\u5ea6\u65cb\u8f6c\u540e\u5c40\u90e8\u4eae\u6697\u7ed3\u6784\u7684\u65b9\u5411\u6027\u5dee\u5f02\u4e0d\u654f\u611f\uff0c\u538b\u529b\u6d4b\u8bd5\u51c6\u786e\u7387\u4ec5\u4e0e\u6b63\u5e38\u63a5\u8fd1\u800c\u672a\u63d0\u5347\u3002",
+      "script": "let n=96,cx=47.5,cy=47.5,R=45;let nb=16,na=8;let rad=new Array(nb).fill(0),cnt=new Array(nb).fill(0);let ca=new Array(na).fill(0),sa=new Array(na).fill(0),ac=new Array(na).fill(0);for(let y=0;y<n;y++)for(let x=0;x<n;x++){let dx=x-cx,dy=y-cy,r=Math.sqrt(dx*dx+dy*dy);if(r>R)continue;let v=p[y*n+x];let b=Math.min(nb-1,Math.floor(r/R*nb));rad[b]+=v;cnt[b]++;let th=Math.atan2(dy,dx);for(let m=1;m<=na;m++){ca[m-1]+=v*Math.cos(m*th);sa[m-1]+=v*Math.sin(m*th);ac[m-1]+=1;}}let out=[];for(let b=0;b<nb;b++)out.push(cnt[b]?rad[b]/cnt[b]:0);for(let m=0;m<na;m++){out.push(ac[m]?ca[m]/ac[m]:0);out.push(ac[m]?sa[m]/ac[m]:0);}return out;"
+    },
+    "spatial-direct": {
+      "hypothesis": "Radially-binned azimuthal Fourier magnitudes capture ring structure invariant to 180deg rotation and mild blur; use coarse radial bins and low azimuthal harmonics.",
+      "id": "T3",
+      "limitation": "\u5728\u65cb\u8f6c+\u6a21\u7cca\u538b\u529b\u6d4b\u8bd5\u4e0b\u51c6\u786e\u7387\u4ec50.38194\uff0c\u8fdc\u4f4e\u4e8e\u6b63\u5e38\u6761\u4ef60.50694\uff0c\u8bf4\u660e\u65b9\u4f4d\u89d2\u5085\u91cc\u53f6\u5e45\u5ea6\u5bf9\u6a21\u7cca\u4ecd\u654f\u611f\uff0c\u4e14\u5f84\u5411\u5206\u7bb1\u8fc7\u7c97\u5bfc\u81f4\u73af\u7ed3\u6784\u7ec6\u8282\u4e22\u5931\u3002",
+      "script": "let n=96,c=47.5,R=45;let nb=8,na=6;let out=new Array(nb*na).fill(0);let cnt=new Array(nb).fill(0);for(let y=0;y<n;y++)for(let x=0;x<n;x++){let dx=x-c,dy=y-c,r=Math.sqrt(dx*dx+dy*dy);if(r>R||r<1)continue;let b=Math.floor(r/R*nb);if(b>=nb)b=nb-1;cnt[b]++;let th=Math.atan2(dy,dx);let v=p[y*n+x];for(let k=1;k<=na;k++){out[b*na+(k-1)]+=v*Math.cos(k*th);}}for(let b=0;b<nb;b++){let d=cnt[b]||1;for(let k=0;k<na;k++)out[b*na+k]/=d;}return out;"
+    },
+    "texture-contrast": {
+      "hypothesis": "Rotation-invariant gradient orientation histograms per radial ring lose stress robustness because 180-degree rotation flips orientation by pi; using doubled-angle (orientation mod pi) bins makes the descriptor invariant to 180-degree rotation, and per-ring normalization removes limb-darkening dominance, so balanced accuracy should exceed 0.46.",
+      "id": "R2",
+      "limitation": "\u5728180\u5ea6\u65cb\u8f6c\u4e0b\uff0c\u68af\u5ea6\u65b9\u5411\u7ffb\u8f6c\u03c0\uff0c\u82e5\u672a\u91c7\u7528\u500d\u89d2\u5206\u7bb1\uff0c\u65b9\u5411\u76f4\u65b9\u56fe\u4f1a\u9519\u4f4d\uff0c\u5bfc\u81f4\u65cb\u8f6c+\u6a21\u7cca\u538b\u529b\u6d4b\u8bd5\u7cbe\u5ea6\u4e0b\u964d\u3002",
+      "script": "let n=96,cx=47.5,cy=47.5,R=45,B=8,A=8;let h=new Array(B*A).fill(0);for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){let dx=x-cx,dy=y-cy;if(dx*dx+dy*dy>R*R)continue;let gx=p[y*n+x+1]-p[y*n+x-1],gy=p[(y+1)*n+x]-p[(y-1)*n+x];let m=Math.sqrt(gx*gx+gy*gy);if(m<1e-6)continue;let ang=Math.atan2(gy,gx)*2;let r=Math.sqrt(dx*dx+dy*dy);let rb=Math.min(B-1,Math.floor(r/R*B));let ab=Math.floor((ang+Math.PI)/(2*Math.PI)*A)%A;if(ab<0)ab+=A;h[rb*A+ab]+=m;}for(let b=0;b<B;b++){let s=0;for(let a=0;a<A;a++)s+=h[b*A+a];if(s>0)for(let a=0;a<A;a++)h[b*A+a]/=s;}return h;"
+    },
+    "texture-direct": {
+      "hypothesis": "Radial-vs-tangential gradient energy ratio per ring is rotation-invariant and survives 180deg stress; adding ring-wise normalized gradient magnitude mean/std and a coarse angular energy histogram (rotation-invariant via magnitude only) should improve repeatability over raw intensity while staying blur-robust.",
+      "id": "R1",
+      "limitation": "\u5728\u65cb\u8f6c+\u6a21\u7cca\u538b\u529b\u6d4b\u8bd5\u4e0b\uff0c\u89d2\u5ea6\u80fd\u91cf\u76f4\u65b9\u56fe\u5bf9\u6a21\u7cca\u654f\u611f\uff0c\u5bfc\u81f4\u538b\u529b\u51c6\u786e\u7387\u660e\u663e\u4f4e\u4e8e\u6b63\u5e38\u51c6\u786e\u7387\uff0c\u8de8\u7ad9\u70b9\u6cdb\u5316\u4e0d\u7a33\u5b9a\u3002",
+      "script": "let a=[],n=96,c=47.5,R=45;let gx=new Float32Array(n*n),gy=new Float32Array(n*n);for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){let i=y*n+x;gx[i]=p[i+1]-p[i-1];gy[i]=p[i+n]-p[i-n];}let NB=8,rad=new Float32Array(NB),tan=new Float32Array(NB),mag=new Float32Array(NB),mag2=new Float32Array(NB),cnt=new Float32Array(NB);for(let y=0;y<n;y++)for(let x=0;x<n;x++){let dx=x-c,dy=y-c,r=Math.sqrt(dx*dx+dy*dy);if(r>R||r<1)continue;let i=y*n+x;let ux=dx/r,uy=dy/r;let gr=gx[i]*ux+gy[i]*uy;let gt=-gx[i]*uy+gy[i]*ux;let m=Math.sqrt(gx[i]*gx[i]+gy[i]*gy[i]);let b=Math.min(NB-1,Math.floor(r/R*NB));rad[b]+=gr*gr;tan[b]+=gt*gt;mag[b]+=m;mag2[b]+=m*m;cnt[b]++;}for(let k=0;k<NB;k++){let t=rad[k]+tan[k];a.push(t>0?rad[k]/t:0);}for(let k=0;k<NB;k++){let m=cnt[k]>0?mag[k]/cnt[k]:0;let v=cnt[k]>0?mag2[k]/cnt[k]-m*m:0;a.push(m);a.push(v>0?Math.sqrt(v):0);}return a;"
+    }
+  },
+  "source": "65310f5301d410bc581792b16dee10b1e7d9d78c593fb1e76e90a8f9f76a713d"
+}
