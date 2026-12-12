@@ -11,7 +11,8 @@ from unittest.mock import Mock, patch
 
 from heliades.data import sha256, write_json
 from heliades.discovery import run
-from heliades.solar_discovery import SolarStudies
+from heliades.solar_discovery import SolarStudies, _concordance
+from heliades.survey import digest
 
 
 def slots(first, days, offset=4):
@@ -91,7 +92,7 @@ class DiscoveryTest(unittest.TestCase):
     def test_freeze_precedes_confirmation_and_resume(self):
         missing = self.held.with_suffix(".missing")
         self.held.rename(missing)
-        with self.assertRaises(FileNotFoundError):
+        with self.assertRaisesRegex(ValueError, "No such file"):
             run(self.config, self.out, actions=ACTIONS)
         self.assertEqual(self.names()[-1], "freeze")
         missing.rename(self.held)
@@ -149,9 +150,9 @@ class DiscoveryTest(unittest.TestCase):
                 run(self.config, self.out, actions=actions)["status"],
                 "criterion_not_met",
             )
-            self.assertEqual(evaluate.call_count, 3)
+            self.assertEqual(evaluate.call_count, 2)
             run(self.config, self.out, actions=actions)
-            self.assertEqual(evaluate.call_count, 3)
+            self.assertEqual(evaluate.call_count, 2)
 
     def test_invalid_proposal_is_previous_feedback_after_revision(self):
         script = iter(
@@ -203,4 +204,63 @@ class DiscoveryTest(unittest.TestCase):
         no_more_calls = Mock(side_effect=AssertionError("must reuse receipts"))
         self.assertEqual(
             result, run(self.config, self.out, budget=6000, provider=no_more_calls)
+        )
+
+    def test_freeze_only_and_shared_registry(self):
+        ledger = self.root / "registry.sqlite"
+        frozen = run(
+            self.config, self.out, actions=ACTIONS, freeze_only=True, registry=ledger
+        )
+        self.assertEqual(frozen["status"], "frozen")
+        self.assertFalse(ledger.exists())
+        self.assertEqual(self.names()[-1], "freeze")
+        result = run(self.config, self.out, actions=ACTIONS, registry=ledger)
+        self.assertEqual(result["status"], "criterion_met")
+        self.assertEqual(self.names().count("freeze"), 1)
+        revised = {**PROPOSAL, "parameters": {"seconds": 3, "fraction": 0.75}}
+        actions = {**ACTIONS, "propose/1": {"proposals": [revised]}}
+        with self.assertRaisesRegex(ValueError, "another protocol"):
+            run(self.config, self.root / "revised", actions=actions, registry=ledger)
+        self.assertEqual(
+            result,
+            run(self.config, self.root / "retry", actions=ACTIONS, registry=ledger),
+        )
+
+    def test_literature_rejects_unretrieved_citations(self):
+        sources = self.root / "sources.json"
+        write_json(sources, {"0000.00000v1": {"pages": 1, "sha256": "a" * 64}})
+        actions = {
+            "search": {"query": "solar timing", "reason": "Investigate offsets."},
+            "propose/1": {"proposals": [{**PROPOSAL, "reference": "unknown"}]},
+            "decide/1": {"action": "revise", "reason": "No retrieved reference."},
+            "propose/2": {"proposals": [{**PROPOSAL, "reference": "0000.00000v1#p1"}]},
+            "decide/2": {**CONFIRM, "candidate": "2/1"},
+        }
+        with patch(
+            "heliades.discovery.pages",
+            return_value=[("0000.00000v1", 1, "solar timing")],
+        ):
+            result = run(self.config, self.out, actions=actions, sources=sources)
+        self.assertEqual(result["status"], "criterion_met")
+        self.assertNotIn("explore/1/1", self.names())
+        events = {e["name"]: e["body"] for e in self.report()["events"]}
+        self.assertEqual(
+            events["literature"]["hits"][0]["page_digest"], digest("solar timing")
+        )
+        self.assertEqual(events["freeze"]["plan"]["reference"], "0000.00000v1#p1")
+
+    def test_equivalent_numeric_baseline_and_distinct_comparisons(self):
+        adapter = Mock(dates=["20240101", "20240102"])
+        adapter.read.return_value = {"ids": adapter.dates}
+        control = {"score": 1.0, "blur": 0.5, "values": [[1, 2, 3], [2, 3, 4]]}
+        adapter.evaluate.return_value = control
+        with self.assertRaisesRegex(ValueError, "same numeric"):
+            _concordance(adapter, "rewritten", "repeatability")
+        proposal = {"score": 0.75, "blur": 0.25, "values": [[4, 5, 6], [3, 2, 5]]}
+        adapter.evaluate.side_effect = [proposal, control, proposal, control]
+        self.assertEqual(
+            _concordance(adapter, "custom", "repeatability")["202401"]["effect"], 0.25
+        )
+        self.assertEqual(
+            _concordance(adapter, "custom", "cross_site")["202401"]["effect"], -0.25
         )

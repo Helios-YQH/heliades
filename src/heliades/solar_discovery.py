@@ -3,7 +3,7 @@
 import json
 from collections import Counter
 from datetime import datetime
-from math import comb
+from math import comb, isclose
 from statistics import mean
 
 from .campaign import CONTROL
@@ -11,6 +11,13 @@ from .data import resolve_asset, sha256
 from .site import check, timestamp
 
 STUDIES = {
+    "repeatability": (
+        "gong",
+        (
+            "Is within-month date ordering repeatable across sites above chance? "
+            "Also report differences from the fixed baseline and blur sensitivity."
+        ),
+    ),
     "cross_site": ("gong", "GONG H-alpha within-month date ordering across two sites."),
     "blur_robustness": (
         "gong",
@@ -24,8 +31,10 @@ STUDIES = {
 IMAGE_SCHEMA = {
     "formula": (
         "Python assignments with a final scalar result, for example result=std(z[disk]). "
-        "z is radial-normalized contrast; I, x, y, r, disk are arrays. Functions include "
-        "std, mean, abs, quantile, gauss, grad, area and count. No imports."
+        "z is radial-normalized contrast. I, x, y, r are maps, disk a boolean mask. "
+        "Functions std(vector), mean(vector), abs(map), quantile(vector,q), "
+        "gauss(map,sigma), grad(map) returns magnitude only, area(mask,min_pixels), "
+        "count(mask,min_pixels). No other arguments, imports, slices or attributes."
     )
 }
 TIMING_SCHEMA = {
@@ -80,6 +89,11 @@ class SolarStudies:
         if study == "timing":
             comparison = "daily close-pair fraction minus the proposed target, over paired minutes"
             unit = "UTC day"
+        elif study == "repeatability":
+            comparison = (
+                "monthly cross-site ordering concordance minus 0.5 (ties earn half)"
+            )
+            unit = "month"
         else:
             score = "blurred" if study == "blur_robustness" else "aligned"
             comparison = (
@@ -178,6 +192,14 @@ class SolarStudies:
             "coverage": coverage,
             "measurements": rows,
         }
+        if study != "timing" and rows:
+            result["sensitivity"] = {
+                field: {
+                    "candidate": mean(row[field][0] for row in rows.values()),
+                    "baseline": mean(row[field][1] for row in rows.values()),
+                }
+                for field in ("aligned", "blurred")
+            }
         if confirm:
             p = sum(comb(n, k) for k in range(wins, n + 1)) / 2**n if n else None
             result["p_one_sided"] = p
@@ -186,6 +208,19 @@ class SolarStudies:
             else:
                 result["status"] = "criterion_met" if p <= 0.05 else "criterion_not_met"
         return result
+
+
+def _image_hashes(images):
+    import hashlib
+
+    hashes = {
+        hashlib.sha256(frame.astype("<f8").tobytes()).hexdigest()
+        for pair in images
+        for frame in pair
+    }
+    if len(hashes) != 2 * len(images):
+        raise ValueError("duplicate GONG image")
+    return hashes
 
 
 def _read_gong(path, source):
@@ -202,12 +237,14 @@ def _read_gong(path, source):
         raise ValueError("invalid GONG dates")
     if not dates.size or images.shape != (dates.size, 2, 300, 300):
         raise ValueError("expected one pair of 300 x 300 images for each GONG date")
+    if images.dtype.kind not in "fiu" or not np.isfinite(images).all():
+        raise ValueError("invalid GONG image values")
     if max(Counter(d[:6] for d in dates).values()) > 4:
         raise ValueError("the GONG tester supports up to four dates per month")
     adapter = MonthlyImages({"images": images, "dates": dates}, source)
     return {
         "days": {datetime.strptime(d, "%Y%m%d").date() for d in dates},
-        "exposures": set(),
+        "exposures": _image_hashes(images),
         "images": adapter,
         "archive_manifest_digest": archive,
     }
@@ -264,17 +301,37 @@ def _timing(minutes, parameters):
 
 def _concordance(adapter, formula, study):
     field = "blur" if study == "blur_robustness" else "score"
+
     rows = {}
+    distinct = False
+    levels = [set(), set()]
     for month in sorted({date[:6] for date in adapter.dates}):
         batch = adapter.read(month)
         if len(batch["ids"]) < 2:
             continue
         candidate = adapter.evaluate(batch, formula)
         baseline = adapter.evaluate(batch, CONTROL)
+        for values, reference in zip(
+            candidate["values"], baseline["values"], strict=True
+        ):
+            for site in (0, 1):
+                levels[site].add(values[site])
+            if any(
+                not isclose(a, b, rel_tol=1e-10, abs_tol=1e-12)
+                for a, b in zip(values, reference, strict=True)
+            ):
+                distinct = True
         rows[month] = {
-            "effect": candidate[field] - baseline[field],
+            "effect": candidate[field]
+            - (0.5 if study == "repeatability" else baseline[field]),
             "dates": batch["ids"],
             "aligned": [candidate["score"], baseline["score"]],
             "blurred": [candidate["blur"], baseline["blur"]],
         }
+    if rows and any(len(site) == 1 for site in levels):
+        raise ValueError("constant measurement across images")
+    if rows and not distinct:
+        raise ValueError(
+            "same numeric measurements as baseline, choose another observable"
+        )
     return rows

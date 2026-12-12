@@ -27,7 +27,7 @@ def pages(folder, sources, download=False):
         if sha256(path) != info["sha256"]:
             raise ValueError("paper hash changed")
         result = subprocess.run(
-            ["pdftotext", str(path.resolve()), "-"], capture_output=True, timeout=45, check=True
+            ["pdftotext", str(path.resolve()), "-"], capture_output=True, timeout=45, check=True, env={}
         )
         texts = result.stdout.decode().rstrip().split("\f")
         if len(texts) != info["pages"]:

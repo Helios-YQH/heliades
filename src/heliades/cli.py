@@ -54,6 +54,9 @@ def main(argv=None):
     )
     discovery.add_argument("--config", required=True, type=Path)
     discovery.add_argument("--out", required=True, type=Path)
+    discovery.add_argument("--sources", type=Path, help="pinned manifest beside local PDFs")
+    discovery.add_argument("--registry", type=Path, help="shared confirmation consumption database")
+    discovery.add_argument("--freeze-only", action="store_true", help="stop before confirmation")
     mode = discovery.add_mutually_exclusive_group(required=True)
     mode.add_argument("--actions", type=Path, help="offline scripted decisions")
     mode.add_argument("--budget-micro-usd", type=int, help="cap for live or journaled model calls")
@@ -69,6 +72,9 @@ def main(argv=None):
                 args.out,
                 provider=partial(complete, key) if key and args.actions is None else None,
                 budget=args.budget_micro_usd or 0,
+                sources=args.sources,
+                freeze_only=args.freeze_only,
+                registry=args.registry,
                 actions=json.loads(args.actions.read_text()) if args.actions else None,
             )
         elif args.command == "site-replay":
