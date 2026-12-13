@@ -131,3 +131,14 @@ class AgendaTests(unittest.TestCase):
         row = summarize(s.report())
         self.assertIsNone(row["nominee"])
         self.assertEqual((row["measured"], row["unique"], row["distinct_score_profiles"]), (3, 2, 1))
+
+    def test_example_option_is_part_of_journal(self):
+        s = self.start(example=False)
+        self.step(s, PLAN)
+        prompt = s.prompt(s.log.events())[0]["content"]
+        self.assertNotIn("result=mean(z[disk])", prompt)
+        self.assertIn("result=<your scalar expression>", prompt)
+        with self.assertRaises(ValueError):
+            self.start(example=True)
+        with self.assertRaises(ValueError):
+            self.start("invalid", example="off")

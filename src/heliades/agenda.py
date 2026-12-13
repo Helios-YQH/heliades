@@ -64,14 +64,17 @@ class GraphState(TypedDict):
 
 
 class Agenda(Studio):
-    def __init__(self, *args, dynamic=True, guard=True, role="research", **opts):
-        if role not in ("research", "coding") or any(type(x) is not bool for x in (dynamic, guard)):
+    def __init__(self, *args, dynamic=True, guard=True, role="research", example=True, **opts):
+        if role not in ("research", "coding") or any(type(x) is not bool for x in (dynamic, guard, example)):
             raise ValueError("invalid agenda options")
         if opts.get("domain") != "gong" or opts.get("turns", 16) < 3:
             raise ValueError("agenda needs GONG development data and at least three turns")
         self.dynamic, self.guard, self.role = dynamic, guard, role
-        super().__init__(*args, **opts, loop_guard=guard, policy={
-            "version": "agenda-2", "dynamic": dynamic, "guard": guard, "role": role})
+        self.example = example
+        policy = dict(version="agenda-2", dynamic=dynamic, guard=guard, role=role)
+        if not example:
+            policy["example"] = False
+        super().__init__(*args, **opts, loop_guard=guard, policy=policy)
 
     def phase(self, events):
         return route(events, self.design["turns"], self.dynamic)
@@ -101,7 +104,7 @@ class Agenda(Studio):
             task = ('Return {"question":"falsifiable hypothesis","alternative":"competing explanation"}.'
                     if self.role == "research" else 'Return {"plan":"a new coding approach"}.')
         elif phase == "measure":
-            task = DSL
+            task = DSL if self.example else DSL.replace("result=mean(z[disk])", "result=<your scalar expression>")
             if self.guard:
                 state["avoid_repeating"] = [f[:95] for _, f, _ in rows[-7:]]
                 recent = [e["body"]["output"] for e in events[1:][-3:]]
