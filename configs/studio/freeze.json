@@ -1,0 +1,26 @@
+{
+  "protocol": {
+    "plan": {
+      "study": "repeatability",
+      "question": "Does smoothed bright excess above a fixed floor preserve within-month date ranking across stations above chance?",
+      "alternative": "Apparent agreement reflects correlated illumination or a few outliers, not coherent features.",
+      "parameters": {
+        "formula": "c=gauss(z,2.0)-gauss(z,8.0)\nresult=mean((c[disk]>0.04)*abs(c[disk]))"
+      }
+    },
+    "rule": {
+      "comparison": "monthly cross-site ordering concordance minus 0.5 (ties earn half)",
+      "group": "month",
+      "baseline": "result=std((gauss(z,2.0)-gauss(z,8.0))[disk])",
+      "minimum_non_tied_groups": 12,
+      "one_sided_alpha": 0.05,
+      "tie_tolerance": 1e-12,
+      "assumption": "The sign test assumes independent non-tied group signs under the null.",
+      "scope": "Numeric survey proxy or FITS timestamps within the registered partition."
+    },
+    "development_evidence": "fa0b439a41d3b4cfb5690aa5d1cc08ddeac5eaed1fe621a84237a7d9171684d6",
+    "decision": "5f707fa77971adbba8553d654f1563fcb63384b23a1982fbd689062a19f4ae2e",
+    "confirmation_sha256": "bfd97e452c121382d14923a34a3ec863a16ef539d7ec40011779d35170b60465"
+  },
+  "seal": "aa489e9253b2d229b9ba2f334250c0af024d2a5f41318827787ec3f7668b2e63"
+}

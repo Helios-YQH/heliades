@@ -1,0 +1,73 @@
+[
+  {
+    "alternative": "Contrast gain and seeing change threshold crossings more than structure does.",
+    "id": "tails",
+    "op": "open",
+    "question": "Does the area of coherent dark excursions rank dates more consistently across sites than bandpass RMS after blur?",
+    "reason": "Previous global gradients and single quantiles failed. Isolate spatially coherent negative excursions instead."
+  },
+  {
+    "id": "tails",
+    "op": "search",
+    "query": "filament dark features threshold segmentation solar disk contrast",
+    "reason": "Check dark feature definitions and projection caveats.",
+    "source": "local"
+  },
+  {
+    "formula": "c=gauss(z,2.0)-gauss(z,8.0)\nresult=mean((c[disk]<-0.04)*abs(c[disk]))",
+    "id": "tails",
+    "op": "measure",
+    "reason": "Measure integrated dark residual beyond a fixed floor to reduce near-threshold noise.",
+    "study": "blur_robustness"
+  },
+  {
+    "files": {
+      "main.py": "v=np.array([[probe(im) for im in pair] for pair in data['images']])\nresult={'median':np.median(v,axis=0).tolist(),'corr':[round(float(np.corrcoef(t.T)[0,1]),3) for t in v.transpose(2,0,1)]}",
+      "profile.py": "y,x=np.indices((300,300))\nr=np.hypot(x-149.5,y-149.5)/150\ndef probe(im):\n a=im.astype(float)\n z=(ndi.gaussian_filter(a,2)-ndi.gaussian_filter(a,8))/np.median(a[r<.85])\n return [int((z[r<.7]<-.04).sum()),int((z[r<.7]>.04).sum()),int((z[(r>.7)&(r<.85)]<-.04).sum())]"
+    },
+    "id": "tails",
+    "op": "run",
+    "reason": "Diagnose threshold changes with contrast polarity and inner versus outer disk. Check whether one site nearly loses the dark tail."
+  },
+  {
+    "alternative": "Apparent agreement reflects correlated illumination or a few outliers, not coherent features.",
+    "id": "bright",
+    "op": "open",
+    "parent": "tails",
+    "question": "Does smoothed bright excess above a fixed floor preserve within-month date ranking across stations above chance?",
+    "reason": "Five negative dark-tail months warrant a polarity control and a weaker absolute reproducibility target."
+  },
+  {
+    "formula": "c=gauss(z,2.0)-gauss(z,8.0)\nresult=mean((c[disk]>0.04)*abs(c[disk]))",
+    "id": "bright",
+    "op": "measure",
+    "reason": "Flip only the sign, keep scales and threshold identical. Report the strong baseline separately.",
+    "study": "repeatability"
+  },
+  {
+    "files": {
+      "main.py": "v=np.array([[probe(im) for im in pair] for pair in data['images']])\nresult={'median':np.median(v,axis=0).tolist(),'corr':[round(float(((t-t.mean(0)).prod(1)).mean()/t.std(0).prod()),3) for t in v.transpose(2,0,1)]}",
+      "profile.py": "y,x=np.indices((300,300))\nr=np.hypot(x-149.5,y-149.5)/150\ndef probe(im):\n a=im.astype(float)\n z=(ndi.gaussian_filter(a,2)-ndi.gaussian_filter(a,8))/np.median(a[r<.85])\n return [int((z[r<.7]<-.04).sum()),int((z[r<.7]>.04).sum()),int((z[(r>.7)&(r<.85)]<-.04).sum())]"
+    },
+    "id": "tails",
+    "op": "run",
+    "reason": "Worker stopped. Avoid lazy imports and compute Pearson correlation explicitly on the exploratory counts."
+  },
+  {
+    "id": "tails",
+    "lesson": "A separate inner-disk raw proxy gave very different dark counts at the sites (medians 4,33), outer dark counts had weak correlation. Revisit with gain controls before interpreting as morphology.",
+    "op": "close",
+    "reason": "Dark statistic lost all five blurred comparisons."
+  },
+  {
+    "id": "bright",
+    "lesson": "Aligned bright ordering 83.33% vs dark 55%, below bandpass 96.67%. Avoid interpreting polarity as a feature label.",
+    "op": "close",
+    "reason": "The matched positive statistic gives a candidate, not a stronger baseline."
+  },
+  {
+    "nominate": "turn/6",
+    "op": "finish",
+    "reason": "Confirm only the above-chance bright excess ranking. Five positive development months, possible gain confound. Do not claim superiority."
+  }
+]

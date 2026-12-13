@@ -6,7 +6,12 @@ import sqlite3
 from contextlib import closing, contextmanager
 from pathlib import Path
 
+from . import funding
 from .survey import digest
+
+
+class BudgetExhausted(ValueError):
+    """No new provider call fits in the remaining budget."""
 
 
 class Journal:
@@ -24,6 +29,8 @@ class Journal:
         if type(cap) is not int or cap < 0:
             raise ValueError("invalid budget")
         self.cap = cap
+        self.pool = self.design.get("funding")
+        self.project = digest([str(self.path.resolve()), self.design])
         with self.transaction() as db:
             db.execute("""CREATE TABLE IF NOT EXISTS events
                 (seq INTEGER PRIMARY KEY, name TEXT UNIQUE, body TEXT, seal TEXT)""")
@@ -39,7 +46,10 @@ class Journal:
     @contextmanager
     def transaction(self):
         with closing(sqlite3.connect(self.path, timeout=20)) as db, db:
-            db.execute("BEGIN IMMEDIATE")
+            if self.pool:
+                funding.attach(db, self.pool)
+            else:
+                db.execute("BEGIN IMMEDIATE")
             yield db
 
     def _read(self, db):
@@ -121,7 +131,9 @@ class Journal:
                 v["reserved"] if v["cost"] is None else v["cost"] for v in receipts.values()
             )
             if spent + reserve > self.cap:
-                raise ValueError("project budget exhausted")
+                raise BudgetExhausted("project budget exhausted")
+            if self.pool:
+                funding.reserve(db, self.project, name, req, reserve)
             db.execute(
                 "INSERT INTO calls VALUES (?,?,?,NULL,NULL,?)",
                 (name, req, reserve, digest([name, req, reserve, None, None])),
@@ -136,6 +148,8 @@ class Journal:
             raise ValueError("invalid cost or exceeded reserve; audit provider")
         raw = json.dumps({"text": response, "usage": usage}, allow_nan=False)
         with self.transaction() as db:
+            if self.pool:
+                funding.settle(db, self.project, name, req, cost)
             updated = db.execute(
                 """UPDATE calls SET cost=?,response=?,seal=?
                WHERE name=? AND request=? AND response IS NULL""",
