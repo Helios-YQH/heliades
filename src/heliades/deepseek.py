@@ -1,10 +1,11 @@
 """Small DeepSeek JSON client for an explicitly invoked, capped pilot."""
 
 import json
+import os
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-MODEL = "deepseek-flash"
+MODEL = os.environ.get("HELIADES_MODEL", "deepseek-flash")
 MAX_TURNS = 8
 MAX_OUTPUT_TOKENS = 512
 MAX_REQUEST_BYTES = 12_000

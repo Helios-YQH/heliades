@@ -23,6 +23,8 @@ def execute(packet, files, timeout=18):
         except subprocess.TimeoutExpired:
             return {"error": "timeout"}
         if task.returncode:
+            if task.returncode == -31:
+                return {"error": "worker blocked a system call; use only data arrays and simple numpy (no file or network access)"}
             return {"error": f"worker stopped ({task.returncode})"}
         out.seek(0)
         try:
