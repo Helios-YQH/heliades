@@ -13,6 +13,7 @@ from urllib.request import urlopen
 from . import deepseek, funding, lab_papers
 from .data import sha256
 from .journal import Journal, BudgetExhausted
+from .loops import bind_single, previous_success
 from .solar_discovery import SolarStudies
 from .validation import explore_image
 from .survey import digest
@@ -83,7 +84,7 @@ def snapshot(events):
 
 class Studio:
     def __init__(self, folder, packet, goal, *, turns=16, budget=0, memory=None,
-                 papers=None, online=False, live=False, domain="numeric", allowance=None):
+                 papers=None, online=False, live=False, domain="numeric", allowance=None, loop_guard=False, policy=None):
         import numpy as np
         self.folder, self.packet, self.papers = folder, packet, papers
         if type(online) is not bool or type(live) is not bool or domain not in ("numeric", "gong"):
@@ -101,6 +102,10 @@ class Studio:
                            online=online, papers=papers[1] if papers else None,
                            provider=deepseek.MODEL if live else "external",
                            budget_micro_usd=budget)
+        if loop_guard:
+            self.design["loop_guard"] = True
+        if policy is not None:
+            self.design["policy"] = policy
         if allowance is not None:
             pool = funding.status(allowance)
             self.design["funding"] = {"path": str(Path(allowance).resolve()), "id": pool["id"]}
@@ -172,6 +177,9 @@ class Studio:
                     e["body"]["output"].get("status") == "measured" for e in events[1:]):
                 raise ValueError("nominate a successful measured event")
             return {"status": "exploratory_only"}
+        resolved = bind_single(a, topics)
+        if resolved is not a:
+            a["id"] = resolved["id"]
         key = field(a, "id", 36)
         if not re.fullmatch("[a-z][a-z0-9_-]*", key) or a["id"] != key or op != a["op"]:
             raise ValueError("use a canonical action and topic id")
@@ -201,6 +209,11 @@ class Studio:
             raise ValueError("source disabled")
         if sha256(self.packet) != self.design["sha256"]:
             raise ValueError("development data changed")
+        if self.design.get("loop_guard"):
+            prior = previous_success(a, events)
+            if prior:
+                return {"error": f"Already completed {prior}. Recall it or change the method.",
+                        "duplicate_of": prior}
         if op == "run":
             return execute(self.packet, a.get("files"))
         if op == "measure" and self.design["domain"] == "gong":
@@ -237,6 +250,7 @@ class Studio:
             action = None
         if not isinstance(action, dict) or len(json.dumps(action)) > 60000:
             action = {"op": "invalid"}
+        action = dict(action)
         try:
             output = self.perform(action, state["topics"], events)
         except (ValueError, TypeError, OSError, ArithmeticError, ET.ParseError) as exc:
@@ -312,7 +326,15 @@ def main(argv=None):
     if "papers" in params:
         path = root / params["papers"]
         params["papers"] = (path.parent, json.loads(path.read_text()))
-    studio = Studio(args.folder, packet, **params)
+    engine = params.pop("engine", "native")
+    agenda = params.pop("agenda", None)
+    if agenda is not None:
+        from .agenda import Agenda
+        studio = Agenda(args.folder, packet, **params, **agenda)
+    else:
+        studio = Studio(args.folder, packet, **params)
+    if engine not in ("native", "langgraph") or (engine == "langgraph" and agenda is None):
+        p.error("use engine=native or enable agenda for langgraph")
     if args.step:
         if studio.live:
             p.error("external actions require live=false")
@@ -322,7 +344,9 @@ def main(argv=None):
         if not studio.live:
             p.error("set live=true with an explicit budget")
         provider = partial(deepseek.complete, os.environ["DEEPSEEK_API_KEY"])
-        while (state := studio.report())["status"] == "active":
+        if agenda is not None:
+            studio.drive(provider, engine=engine)
+        while agenda is None and (state := studio.report())["status"] == "active":
             try:
                 studio.step(seal=state["seal"], provider=provider)
             except BudgetExhausted:

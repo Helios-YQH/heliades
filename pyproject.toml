@@ -4,12 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "heliades"
-version = "1.2.0"
+version = "1.3.0rc1"
 description = "Reproducible research pilots for solar survey data"
 requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
+graph = ["langgraph>=1,<2"]
 fits = ["astropy>=6,<9"]
 survey = ["astropy>=6,<9", "numpy>=2,<3", "quickjs==1.19.4"]
 lab = ["astropy>=6,<9", "numpy>=2,<3", "scipy>=1.12,<2", "opencv-python-headless>=4.10,<5"]
