@@ -1,0 +1,156 @@
+[
+  {
+    "id": "GSM-Q-0",
+    "difficulty": 1,
+    "band": "low",
+    "expected": [
+      "A"
+    ],
+    "choice": "A",
+    "correct": true,
+    "status": "ok",
+    "domain": "GSM-Q"
+  },
+  {
+    "id": "GSM-Q-1",
+    "difficulty": 1,
+    "band": "low",
+    "expected": [
+      "D2"
+    ],
+    "choice": "D2",
+    "correct": true,
+    "status": "ok",
+    "domain": "GSM-Q"
+  },
+  {
+    "id": "GSM-Q-2",
+    "difficulty": 3,
+    "band": "high",
+    "expected": [
+      "D2"
+    ],
+    "choice": "D2",
+    "correct": true,
+    "status": "ok",
+    "domain": "GSM-Q"
+  },
+  {
+    "id": "GSM-Q-3",
+    "difficulty": 5,
+    "band": "high",
+    "expected": [
+      "B3"
+    ],
+    "choice": "B3",
+    "correct": true,
+    "status": "ok",
+    "domain": "GSM-Q"
+  },
+  {
+    "id": "Logic-Q-0",
+    "difficulty": 2,
+    "band": "low",
+    "expected": [
+      "naughty"
+    ],
+    "choice": "naughty",
+    "correct": true,
+    "status": "ok",
+    "domain": "Logic-Q"
+  },
+  {
+    "id": "Logic-Q-1",
+    "difficulty": 3,
+    "band": "low",
+    "expected": [
+      "different",
+      "fragile",
+      "outrageous",
+      "uptight"
+    ],
+    "choice": "careless",
+    "correct": false,
+    "status": "ok",
+    "domain": "Logic-Q"
+  },
+  {
+    "id": "Logic-Q-2",
+    "difficulty": 11,
+    "band": "high",
+    "expected": [
+      "alert"
+    ],
+    "choice": "alert",
+    "correct": true,
+    "status": "ok",
+    "domain": "Logic-Q"
+  },
+  {
+    "id": "Logic-Q-3",
+    "difficulty": 18,
+    "band": "high",
+    "expected": [
+      "victorious"
+    ],
+    "choice": "wrong",
+    "correct": false,
+    "status": "ok",
+    "domain": "Logic-Q"
+  },
+  {
+    "id": "Planning-Q-0",
+    "difficulty": 4,
+    "band": "low",
+    "expected": [
+      "No questions needed."
+    ],
+    "choice": "(ontable c)",
+    "correct": false,
+    "status": "ok",
+    "domain": "Planning-Q"
+  },
+  {
+    "id": "Planning-Q-1",
+    "difficulty": 6,
+    "band": "low",
+    "expected": [
+      "(clear c)",
+      "(on a c)",
+      "(on a f)",
+      "(ontable a)"
+    ],
+    "choice": "(ontable d)",
+    "correct": false,
+    "status": "ok",
+    "domain": "Planning-Q"
+  },
+  {
+    "id": "Planning-Q-2",
+    "difficulty": 13,
+    "band": "high",
+    "expected": [
+      "(clear d)",
+      "(on c d)",
+      "(ontable c)"
+    ],
+    "choice": "(ontable d)",
+    "correct": false,
+    "status": "ok",
+    "domain": "Planning-Q"
+  },
+  {
+    "id": "Planning-Q-3",
+    "difficulty": 14,
+    "band": "high",
+    "expected": [
+      "(clear d)",
+      "(on c d)",
+      "(ontable c)"
+    ],
+    "choice": "(ontable c)",
+    "correct": true,
+    "status": "ok",
+    "domain": "Planning-Q"
+  }
+]
