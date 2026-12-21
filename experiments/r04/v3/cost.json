@@ -1,0 +1,15 @@
+{
+  "start": 1797827379,
+  "end": 1797827608,
+  "exit": 0,
+  "wall_s": 229,
+  "tokens_and_cost": {
+    "prompt_cache_hit_tokens": 445824,
+    "prompt_cache_miss_tokens": 33477,
+    "completion_tokens": 7533,
+    "prompt_tokens": 479301,
+    "calls": 31,
+    "metered": 31,
+    "estimate_cny": 0.07252547999999999
+  }
+}

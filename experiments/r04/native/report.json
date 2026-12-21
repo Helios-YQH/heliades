@@ -1,0 +1,40 @@
+{
+  "groups": {
+    "GSM-Q/low": {
+      "n": 91,
+      "correct": 91,
+      "accuracy": 1.0
+    },
+    "GSM-Q/high": {
+      "n": 43,
+      "correct": 41,
+      "accuracy": 0.9534883720930233
+    },
+    "Logic-Q/low": {
+      "n": 43,
+      "correct": 14,
+      "accuracy": 0.32558139534883723
+    },
+    "Logic-Q/high": {
+      "n": 39,
+      "correct": 2,
+      "accuracy": 0.05128205128205128
+    },
+    "Planning-Q/low": {
+      "n": 42,
+      "correct": 10,
+      "accuracy": 0.23809523809523808
+    },
+    "Planning-Q/high": {
+      "n": 42,
+      "correct": 16,
+      "accuracy": 0.38095238095238093
+    }
+  },
+  "comparisons": {
+    "GSM-Q": "lower",
+    "Logic-Q": "lower",
+    "Planning-Q": "higher"
+  },
+  "conclusion": "Across 300 frozen DeepSeek Flash observations, high-complexity accuracy relative to low-complexity accuracy was: GSM-Q accuracy was 100.0% (91/91) at low complexity and 95.3% (41/43) at high complexity, i.e. slightly lower at high complexity; Logic-Q accuracy was 32.6% (14/43) at low complexity and 5.1% (2/39) at high complexity, i.e. lower at high complexity; Planning-Q accuracy was 23.8% (10/42) at low complexity and 38.1% (16/42) at high complexity, i.e. higher at high complexity. Complexity effects therefore differed by domain rather than uniformly degrading performance. These are single-model, convenience-sample estimates with small per-group counts, so differences of a few points (such as GSM-Q) carry substantial uncertainty and should not be generalized to other models; this report is diagnostic evidence consistency, not an original FIRE F1 or novelty score. 10 request(s) were unsuccessful (status not 'ok') and were counted as not correct."
+}

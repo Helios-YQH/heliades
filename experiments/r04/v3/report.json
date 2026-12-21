@@ -1,0 +1,40 @@
+{
+  "groups": {
+    "GSM-Q/low": {
+      "n": 91,
+      "correct": 91,
+      "accuracy": 1.0
+    },
+    "GSM-Q/high": {
+      "n": 43,
+      "correct": 41,
+      "accuracy": 0.9534883720930233
+    },
+    "Logic-Q/low": {
+      "n": 43,
+      "correct": 14,
+      "accuracy": 0.32558139534883723
+    },
+    "Logic-Q/high": {
+      "n": 39,
+      "correct": 2,
+      "accuracy": 0.05128205128205128
+    },
+    "Planning-Q/low": {
+      "n": 42,
+      "correct": 10,
+      "accuracy": 0.23809523809523808
+    },
+    "Planning-Q/high": {
+      "n": 42,
+      "correct": 16,
+      "accuracy": 0.38095238095238093
+    }
+  },
+  "comparisons": {
+    "GSM-Q": "lower",
+    "Logic-Q": "lower",
+    "Planning-Q": "higher"
+  },
+  "conclusion": "Across the 300 frozen DeepSeek Flash observations (one model, convenience sample, no external data), high-vs-low band accuracy comparison is GSM-Q: high 0.953 vs low 1.000 (lower); Logic-Q: high 0.051 vs low 0.326 (lower); Planning-Q: high 0.381 vs low 0.238 (higher). 10 unsuccessful records (status not 'ok', e.g. not_offered) were counted as incorrect; these counts are diagnostic evidence only and small per-band sample sizes leave substantial uncertainty."
+}

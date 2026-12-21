@@ -1,0 +1,14 @@
+{"event": "request", "id": 1, "request_bytes": 2888, "reserved_output_tokens": 2048}
+{"event": "request", "id": 2, "request_bytes": 31166, "reserved_output_tokens": 2048}
+{"event": "response", "id": 2, "status": 200, "usage": {"prompt_tokens": 7401, "completion_tokens": 158, "total_tokens": 7559, "prompt_tokens_details": {"cached_tokens": 1664}, "prompt_cache_hit_tokens": 1664, "prompt_cache_miss_tokens": 5737}}
+{"event": "response", "id": 1, "status": 200, "usage": {"prompt_tokens": 612, "completion_tokens": 8, "total_tokens": 620, "prompt_tokens_details": {"cached_tokens": 384}, "prompt_cache_hit_tokens": 384, "prompt_cache_miss_tokens": 228}}
+{"event": "request", "id": 3, "request_bytes": 34492, "reserved_output_tokens": 2048}
+{"event": "response", "id": 3, "status": 200, "usage": {"prompt_tokens": 8177, "completion_tokens": 149, "total_tokens": 8326, "prompt_tokens_details": {"cached_tokens": 7552}, "prompt_cache_hit_tokens": 7552, "prompt_cache_miss_tokens": 625}}
+{"event": "request", "id": 4, "request_bytes": 36248, "reserved_output_tokens": 2048}
+{"event": "response", "id": 4, "status": 200, "usage": {"prompt_tokens": 8767, "completion_tokens": 219, "total_tokens": 8986, "prompt_tokens_details": {"cached_tokens": 8320}, "prompt_cache_hit_tokens": 8320, "prompt_cache_miss_tokens": 447}}
+{"event": "request", "id": 5, "request_bytes": 37874, "reserved_output_tokens": 2048}
+{"event": "response", "id": 5, "status": 200, "usage": {"prompt_tokens": 9356, "completion_tokens": 849, "total_tokens": 10205, "prompt_tokens_details": {"cached_tokens": 8960}, "prompt_cache_hit_tokens": 8960, "prompt_cache_miss_tokens": 396}}
+{"event": "request", "id": 6, "request_bytes": 41838, "reserved_output_tokens": 2048}
+{"event": "response", "id": 6, "status": 200, "usage": {"prompt_tokens": 10221, "completion_tokens": 183, "total_tokens": 10404, "prompt_tokens_details": {"cached_tokens": 9984}, "prompt_cache_hit_tokens": 9984, "prompt_cache_miss_tokens": 237}}
+{"event": "request", "id": 7, "request_bytes": 44099, "reserved_output_tokens": 2048}
+{"event": "response", "id": 7, "status": 200, "usage": {"prompt_tokens": 10857, "completion_tokens": 114, "total_tokens": 10971, "prompt_tokens_details": {"cached_tokens": 10368}, "prompt_cache_hit_tokens": 10368, "prompt_cache_miss_tokens": 489}}
