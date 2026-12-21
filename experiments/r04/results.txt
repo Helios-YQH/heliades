@@ -1,0 +1,11 @@
+GSM-Q low 91 91
+GSM-Q high 41 43
+GSM-Q all 132 134
+Logic-Q low 14 43
+Logic-Q high 2 39
+Logic-Q all 16 82
+Planning-Q low 10 42
+Planning-Q high 16 42
+Planning-Q all 26 84
+micro 174 macro 0.4965734625363311 Counter({'ok': 290, 'not_offered': 10})
+elapsed_s 158.44712114334106 {'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 103890, 'completion_tokens': 1947, 'prompt_tokens': 103890, 'calls': 300, 'metered': 300, 'estimate_cny': 0.111678}

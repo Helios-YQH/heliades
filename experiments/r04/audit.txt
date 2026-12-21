@@ -1,0 +1,16 @@
+Logic-Q-5 not_offered not naughty in_reference False
+Logic-Q-6 not_offered busy in_reference False
+Logic-Q-10 not_offered proud in_reference False
+Logic-Q-17 not_offered proud in_reference True
+Logic-Q-30 not_offered thoughtful in_reference False
+Logic-Q-33 not_offered homely in_reference False
+Logic-Q-37 not_offered worried in_reference False
+Logic-Q-73 not_offered hypocritical in_reference True
+Logic-Q-76 not_offered confused in_reference False
+Planning-Q-72 not_offered (ontable c) in_reference False
+GSM-Q low random_expected_accuracy 0.4408 partial_labels 0 fully_offered_correct/n 91 91
+GSM-Q high random_expected_accuracy 0.4492 partial_labels 0 fully_offered_correct/n 41 43
+Logic-Q low random_expected_accuracy 0.1746 partial_labels 16 fully_offered_correct/n 8 27
+Logic-Q high random_expected_accuracy 0.1011 partial_labels 10 fully_offered_correct/n 1 29
+Planning-Q low random_expected_accuracy 0.4093 partial_labels 0 fully_offered_correct/n 10 42
+Planning-Q high random_expected_accuracy 0.5217 partial_labels 0 fully_offered_correct/n 16 42
