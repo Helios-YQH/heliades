@@ -12,6 +12,7 @@ with tempfile.TemporaryDirectory() as tmp:
         actual = subprocess.check_output([sys.executable,root/script],cwd=wd,text=True)
         assert actual == (root/expected).read_text(), script
         print(actual)
+    assert subprocess.check_output([sys.executable,root/"probe_status.py"],cwd=wd,text=True) == (root/"status.txt").read_text()
     if '--physics' in sys.argv:
         subprocess.run([sys.executable,root/'physics.py','--check'],cwd=wd,check=True)
     template = root.parents[1]/'tools/r02_fire/task'
@@ -32,4 +33,22 @@ with tempfile.TemporaryDirectory() as tmp:
                         '--results_dir',wd/arm],cwd=wd,check=True)
         for name in ('metrics.json','report.json'):
             assert json.loads((wd/arm/name).read_text())==json.loads((folder/name).read_text())
-    print('Estimated API cost, CNY', round(budget,8))
+    cached = root/'cached'
+    for path in (cached/'first',cached):
+        ledger = cost(path/'usage.jsonl')
+        assert ledger == json.loads((path/'cost.json').read_text())['tokens_and_cost']
+        budget += ledger['estimate_cny']
+    trace = json.loads(gzip.decompress((cached/'trace.json.gz').read_bytes()))
+    queries = [json.loads(x) for x in trace['queries.jsonl'].splitlines()]
+    rows = json.loads((wd/'observations.json').read_text())
+    index = {x['id']:x for x in rows}
+    for q in queries:
+        assert q['response'] == [index[key] for key in q['ids']]
+    (wd/'catalog.json').write_text(json.dumps([{k:x[k] for k in ('id','domain','difficulty')} for x in rows]))
+    shutil.copy(cached/'study.py',wd)
+    (wd/'probe.py').write_text("import json\nrows={x['id']:x for x in json.load(open('observations.json'))}\ndef probe(ids):return [rows[k] for k in ids]\n")
+    subprocess.run([sys.executable,'study.py'],cwd=wd,stdout=subprocess.DEVNULL,check=True)
+    summary = json.loads((wd/'results.json').read_text())
+    assert summary == json.loads((cached/'results.json').read_text())
+    assert summary['correct']==174 and len(queries)>0
+    print('Cached study OK. Metered API cost estimate, CNY',round(budget,8))

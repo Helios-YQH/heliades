@@ -16,3 +16,15 @@ for arm in ('native','v3'):
             print(row['content'],file=f)
         report = json.loads((path/'report.json').read_text())
         print(json.dumps({'result':report['conclusion']}),file=f)
+cached = base/'cached'
+stamp = str(json.loads((cached/'cost.json').read_text())['start'])
+dest = Path(sys.argv[1])/'cached'/'deepseek-flash'/'questbench'/stamp
+dest.mkdir(parents=True,exist_ok=True)
+with (dest/'log.log').open('x') as f:
+    print('agent_id: cached\ntask_id: questbench\nllm_model: deepseek-flash\n'+'='*40,file=f)
+    print('Adapted study. Subject responses were collected in advance.',file=f)
+    for attempt in (cached/'first',cached):
+        print((attempt/'prompt.md').read_text(),file=f)
+        events = json.loads(gzip.decompress((attempt/'trace.json.gz').read_bytes()))
+        print(events['trace.log'],file=f)
+    print(json.dumps({'result':(cached/'report.md').read_text()}),file=f)
