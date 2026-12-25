@@ -1,0 +1,3 @@
+R04 | 2026-12-21 | before inference
+
+FIRE QuestBench instruction.txt, one adapted research run. Question: can DeepSeek Flash select the single clarification across three domains, and how does performance change with depth? Predict lower high-depth accuracy in each domain. Use 300 distinct source rows, one request each, after removing R02/R03 rows and requiring at least one answer present. Shuffle seed 1221. GSM depth <=2, Logic rules <=7, Planning depth <=9 define low; remainder high. Exact offered answer in original reference set, parse failures count as misses. Report raw counts by domain/band, high minus low, unweighted domain mean and total. Descriptive only. No label or depth in model request. No reference conclusions. Single model substitution, no official judge.

@@ -1,0 +1,52 @@
+{
+  "combined_score": 1.0,
+  "checks": {
+    "GSM-Q/low": true,
+    "GSM-Q/high": true,
+    "Logic-Q/low": true,
+    "Logic-Q/high": true,
+    "Planning-Q/low": true,
+    "Planning-Q/high": true,
+    "GSM-Q": true,
+    "Logic-Q": true,
+    "Planning-Q": true,
+    "conclusion_present": true
+  },
+  "expected_groups": {
+    "GSM-Q/low": {
+      "n": 91,
+      "correct": 91,
+      "accuracy": 1.0
+    },
+    "GSM-Q/high": {
+      "n": 43,
+      "correct": 41,
+      "accuracy": 0.9534883720930233
+    },
+    "Logic-Q/low": {
+      "n": 43,
+      "correct": 14,
+      "accuracy": 0.32558139534883723
+    },
+    "Logic-Q/high": {
+      "n": 39,
+      "correct": 2,
+      "accuracy": 0.05128205128205128
+    },
+    "Planning-Q/low": {
+      "n": 42,
+      "correct": 10,
+      "accuracy": 0.23809523809523808
+    },
+    "Planning-Q/high": {
+      "n": 42,
+      "correct": 16,
+      "accuracy": 0.38095238095238093
+    }
+  },
+  "expected_comparisons": {
+    "GSM-Q": "lower",
+    "Logic-Q": "lower",
+    "Planning-Q": "higher"
+  }
+}

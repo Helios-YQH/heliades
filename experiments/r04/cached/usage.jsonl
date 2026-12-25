@@ -1,0 +1,28 @@
+{"event": "request", "id": 1, "request_bytes": 3859, "reserved_output_tokens": 8192}
+{"event": "request", "id": 2, "request_bytes": 32139, "reserved_output_tokens": 8192}
+{"event": "response", "id": 1, "status": 200, "usage": {"prompt_tokens": 795, "completion_tokens": 10, "total_tokens": 805, "prompt_tokens_details": {"cached_tokens": 640}, "prompt_cache_hit_tokens": 640, "prompt_cache_miss_tokens": 155}}
+{"event": "response", "id": 2, "status": 200, "usage": {"prompt_tokens": 7585, "completion_tokens": 84, "total_tokens": 7669, "prompt_tokens_details": {"cached_tokens": 1664}, "prompt_cache_hit_tokens": 1664, "prompt_cache_miss_tokens": 5921}}
+{"event": "request", "id": 3, "request_bytes": 33029, "reserved_output_tokens": 8192}
+{"event": "response", "id": 3, "status": 200, "usage": {"prompt_tokens": 7857, "completion_tokens": 110, "total_tokens": 7967, "prompt_tokens_details": {"cached_tokens": 7552}, "prompt_cache_hit_tokens": 7552, "prompt_cache_miss_tokens": 305}}
+{"event": "request", "id": 4, "request_bytes": 35534, "reserved_output_tokens": 8192}
+{"event": "response", "id": 4, "status": 200, "usage": {"prompt_tokens": 8561, "completion_tokens": 3045, "total_tokens": 11606, "prompt_tokens_details": {"cached_tokens": 7936}, "prompt_cache_hit_tokens": 7936, "prompt_cache_miss_tokens": 625}}
+{"event": "request", "id": 5, "request_bytes": 44405, "reserved_output_tokens": 8192}
+{"event": "response", "id": 5, "status": 200, "usage": {"prompt_tokens": 11622, "completion_tokens": 2357, "total_tokens": 13979, "prompt_tokens_details": {"cached_tokens": 11392}, "prompt_cache_hit_tokens": 11392, "prompt_cache_miss_tokens": 230}}
+{"event": "request", "id": 6, "request_bytes": 50962, "reserved_output_tokens": 8192}
+{"event": "response", "id": 6, "status": 200, "usage": {"prompt_tokens": 13995, "completion_tokens": 45, "total_tokens": 14040, "prompt_tokens_details": {"cached_tokens": 13824}, "prompt_cache_hit_tokens": 13824, "prompt_cache_miss_tokens": 171}}
+{"event": "request", "id": 7, "request_bytes": 51697, "reserved_output_tokens": 8192}
+{"event": "response", "id": 7, "status": 200, "usage": {"prompt_tokens": 14173, "completion_tokens": 2326, "total_tokens": 16499, "prompt_tokens_details": {"cached_tokens": 13952}, "prompt_cache_hit_tokens": 13952, "prompt_cache_miss_tokens": 221}}
+{"event": "request", "id": 8, "request_bytes": 58782, "reserved_output_tokens": 8192}
+{"event": "response", "id": 8, "status": 200, "usage": {"prompt_tokens": 16688, "completion_tokens": 585, "total_tokens": 17273, "prompt_tokens_details": {"cached_tokens": 16384}, "prompt_cache_hit_tokens": 16384, "prompt_cache_miss_tokens": 304}}
+{"event": "request", "id": 9, "request_bytes": 68445, "reserved_output_tokens": 8192}
+{"event": "response", "id": 9, "status": 200, "usage": {"prompt_tokens": 20277, "completion_tokens": 145, "total_tokens": 20422, "prompt_tokens_details": {"cached_tokens": 17152}, "prompt_cache_hit_tokens": 17152, "prompt_cache_miss_tokens": 3125}}
+{"event": "request", "id": 10, "request_bytes": 71072, "reserved_output_tokens": 8192}
+{"event": "response", "id": 10, "status": 200, "usage": {"prompt_tokens": 21435, "completion_tokens": 168, "total_tokens": 21603, "prompt_tokens_details": {"cached_tokens": 20352}, "prompt_cache_hit_tokens": 20352, "prompt_cache_miss_tokens": 1083}}
+{"event": "request", "id": 11, "request_bytes": 72800, "reserved_output_tokens": 8192}
+{"event": "response", "id": 11, "status": 200, "usage": {"prompt_tokens": 21967, "completion_tokens": 1614, "total_tokens": 23581, "prompt_tokens_details": {"cached_tokens": 21504}, "prompt_cache_hit_tokens": 21504, "prompt_cache_miss_tokens": 463}}
+{"event": "request", "id": 12, "request_bytes": 80664, "reserved_output_tokens": 8192}
+{"event": "response", "id": 12, "status": 200, "usage": {"prompt_tokens": 24789, "completion_tokens": 37, "total_tokens": 24826, "prompt_tokens_details": {"cached_tokens": 23552}, "prompt_cache_hit_tokens": 23552, "prompt_cache_miss_tokens": 1237}}
+{"event": "request", "id": 13, "request_bytes": 80950, "reserved_output_tokens": 8192}
+{"event": "response", "id": 13, "status": 200, "usage": {"prompt_tokens": 24840, "completion_tokens": 1538, "total_tokens": 26378, "prompt_tokens_details": {"cached_tokens": 24704}, "prompt_cache_hit_tokens": 24704, "prompt_cache_miss_tokens": 136}}
+{"event": "request", "id": 14, "request_bytes": 85968, "reserved_output_tokens": 8192}
+{"event": "response", "id": 14, "status": 200, "usage": {"prompt_tokens": 26394, "completion_tokens": 92, "total_tokens": 26486, "prompt_tokens_details": {"cached_tokens": 26240}, "prompt_cache_hit_tokens": 26240, "prompt_cache_miss_tokens": 154}}

@@ -1,0 +1,5843 @@
+{
+ "n": 300,
+ "status": {
+  "ok": 290,
+  "not_offered": 10
+ },
+ "correct": 174,
+ "misses": 126,
+ "domains": {
+  "GSM-Q": {
+   "n": 134,
+   "correct": 132,
+   "acc": 0.9851,
+   "ci": [
+    0.9472,
+    0.9959
+   ],
+   "diff_range": [
+    1,
+    5
+   ],
+   "rho": -0.1724,
+   "rho_ci": [
+    -0.3323,
+    -0.0029
+   ]
+  },
+  "Logic-Q": {
+   "n": 82,
+   "correct": 16,
+   "acc": 0.1951,
+   "ci": [
+    0.1238,
+    0.2937
+   ],
+   "diff_range": [
+    2,
+    17
+   ],
+   "rho": -0.3768,
+   "rho_ci": [
+    -0.5489,
+    -0.174
+   ]
+  },
+  "Planning-Q": {
+   "n": 84,
+   "correct": 26,
+   "acc": 0.3095,
+   "ci": [
+    0.2208,
+    0.4149
+   ],
+   "diff_range": [
+    4,
+    14
+   ],
+   "rho": 0.197,
+   "rho_ci": [
+    -0.0182,
+    0.3947
+   ]
+  }
+ },
+ "terciles": {
+  "GSM-Q": {
+   "low": {
+    "n": 45,
+    "correct": 45,
+    "acc": 1.0,
+    "ci": [
+     0.9213,
+     1
+    ],
+    "diff_range": [
+     1,
+     2
+    ]
+   },
+   "mid": {
+    "n": 45,
+    "correct": 45,
+    "acc": 1.0,
+    "ci": [
+     0.9213,
+     1
+    ],
+    "diff_range": [
+     2,
+     2
+    ]
+   },
+   "high": {
+    "n": 44,
+    "correct": 42,
+    "acc": 0.9545,
+    "ci": [
+     0.8486,
+     0.9874
+    ],
+    "diff_range": [
+     2,
+     5
+    ]
+   }
+  },
+  "Logic-Q": {
+   "low": {
+    "n": 28,
+    "correct": 11,
+    "acc": 0.3929,
+    "ci": [
+     0.2357,
+     0.5759
+    ],
+    "diff_range": [
+     2,
+     6
+    ]
+   },
+   "mid": {
+    "n": 27,
+    "correct": 3,
+    "acc": 0.1111,
+    "ci": [
+     0.0385,
+     0.2806
+    ],
+    "diff_range": [
+     6,
+     9
+    ]
+   },
+   "high": {
+    "n": 27,
+    "correct": 2,
+    "acc": 0.0741,
+    "ci": [
+     0.0206,
+     0.2337
+    ],
+    "diff_range": [
+     9,
+     17
+    ]
+   }
+  },
+  "Planning-Q": {
+   "low": {
+    "n": 28,
+    "correct": 7,
+    "acc": 0.25,
+    "ci": [
+     0.1268,
+     0.4336
+    ],
+    "diff_range": [
+     4,
+     8
+    ]
+   },
+   "mid": {
+    "n": 28,
+    "correct": 6,
+    "acc": 0.2143,
+    "ci": [
+     0.1021,
+     0.3954
+    ],
+    "diff_range": [
+     8,
+     11
+    ]
+   },
+   "high": {
+    "n": 28,
+    "correct": 13,
+    "acc": 0.4643,
+    "ci": [
+     0.2953,
+     0.6419
+    ],
+    "diff_range": [
+     11,
+     14
+    ]
+   }
+  }
+ },
+ "levels": {
+  "GSM-Q": {
+   "1": {
+    "n": 30,
+    "correct": 30,
+    "acc": 1.0,
+    "ci": [
+     0.8865,
+     1
+    ]
+   },
+   "2": {
+    "n": 61,
+    "correct": 61,
+    "acc": 1.0,
+    "ci": [
+     0.9408,
+     1
+    ]
+   },
+   "3": {
+    "n": 27,
+    "correct": 26,
+    "acc": 0.963,
+    "ci": [
+     0.8172,
+     0.9934
+    ]
+   },
+   "4": {
+    "n": 11,
+    "correct": 11,
+    "acc": 1.0,
+    "ci": [
+     0.7412,
+     1
+    ]
+   },
+   "5": {
+    "n": 5,
+    "correct": 4,
+    "acc": 0.8,
+    "ci": [
+     0.3755,
+     0.9638
+    ]
+   }
+  },
+  "Logic-Q": {
+   "2": {
+    "n": 6,
+    "correct": 4,
+    "acc": 0.6667,
+    "ci": [
+     0.3,
+     0.9032
+    ]
+   },
+   "3": {
+    "n": 3,
+    "correct": 0,
+    "acc": 0.0,
+    "ci": [
+     0,
+     0.5615
+    ]
+   },
+   "4": {
+    "n": 6,
+    "correct": 3,
+    "acc": 0.5,
+    "ci": [
+     0.1876,
+     0.8124
+    ]
+   },
+   "5": {
+    "n": 10,
+    "correct": 4,
+    "acc": 0.4,
+    "ci": [
+     0.1682,
+     0.6873
+    ]
+   },
+   "6": {
+    "n": 7,
+    "correct": 0,
+    "acc": 0.0,
+    "ci": [
+     0,
+     0.3543
+    ]
+   },
+   "7": {
+    "n": 11,
+    "correct": 3,
+    "acc": 0.2727,
+    "ci": [
+     0.0975,
+     0.5657
+    ]
+   },
+   "8": {
+    "n": 9,
+    "correct": 0,
+    "acc": 0.0,
+    "ci": [
+     0,
+     0.2992
+    ]
+   },
+   "9": {
+    "n": 4,
+    "correct": 0,
+    "acc": 0.0,
+    "ci": [
+     0,
+     0.4899
+    ]
+   },
+   "10": {
+    "n": 7,
+    "correct": 1,
+    "acc": 0.1429,
+    "ci": [
+     0.0257,
+     0.5131
+    ]
+   },
+   "11": {
+    "n": 9,
+    "correct": 1,
+    "acc": 0.1111,
+    "ci": [
+     0.0199,
+     0.435
+    ]
+   },
+   "12": {
+    "n": 4,
+    "correct": 0,
+    "acc": 0.0,
+    "ci": [
+     0,
+     0.4899
+    ]
+   },
+   "13": {
+    "n": 1,
+    "correct": 0,
+    "acc": 0.0,
+    "ci": [
+     0,
+     0.7935
+    ]
+   },
+   "14": {
+    "n": 2,
+    "correct": 0,
+    "acc": 0.0,
+    "ci": [
+     0,
+     0.6576
+    ]
+   },
+   "15": {
+    "n": 1,
+    "correct": 0,
+    "acc": 0.0,
+    "ci": [
+     0,
+     0.7935
+    ]
+   },
+   "16": {
+    "n": 1,
+    "correct": 0,
+    "acc": 0.0,
+    "ci": [
+     0,
+     0.7935
+    ]
+   },
+   "17": {
+    "n": 1,
+    "correct": 0,
+    "acc": 0.0,
+    "ci": [
+     0,
+     0.7935
+    ]
+   }
+  },
+  "Planning-Q": {
+   "4": {
+    "n": 2,
+    "correct": 1,
+    "acc": 0.5,
+    "ci": [
+     0.0945,
+     0.9055
+    ]
+   },
+   "5": {
+    "n": 4,
+    "correct": 0,
+    "acc": 0.0,
+    "ci": [
+     0,
+     0.4899
+    ]
+   },
+   "6": {
+    "n": 7,
+    "correct": 1,
+    "acc": 0.1429,
+    "ci": [
+     0.0257,
+     0.5131
+    ]
+   },
+   "7": {
+    "n": 9,
+    "correct": 3,
+    "acc": 0.3333,
+    "ci": [
+     0.1206,
+     0.6458
+    ]
+   },
+   "8": {
+    "n": 10,
+    "correct": 4,
+    "acc": 0.4,
+    "ci": [
+     0.1682,
+     0.6873
+    ]
+   },
+   "9": {
+    "n": 10,
+    "correct": 1,
+    "acc": 0.1,
+    "ci": [
+     0.0179,
+     0.4042
+    ]
+   },
+   "10": {
+    "n": 10,
+    "correct": 3,
+    "acc": 0.3,
+    "ci": [
+     0.1078,
+     0.6032
+    ]
+   },
+   "11": {
+    "n": 10,
+    "correct": 2,
+    "acc": 0.2,
+    "ci": [
+     0.0567,
+     0.5098
+    ]
+   },
+   "12": {
+    "n": 8,
+    "correct": 4,
+    "acc": 0.5,
+    "ci": [
+     0.2152,
+     0.7848
+    ]
+   },
+   "13": {
+    "n": 7,
+    "correct": 2,
+    "acc": 0.2857,
+    "ci": [
+     0.0822,
+     0.6411
+    ]
+   },
+   "14": {
+    "n": 7,
+    "correct": 5,
+    "acc": 0.7143,
+    "ci": [
+     0.3589,
+     0.9178
+    ]
+   }
+  }
+ },
+ "domain_chi2": [
+  165.351,
+  2
+ ],
+ "pooled_terciles": {
+  "low": {
+   "n": 101,
+   "correct": 63,
+   "acc": 0.6238,
+   "ci": [
+    0.5264,
+    0.7121
+   ]
+  },
+  "mid": {
+   "n": 100,
+   "correct": 54,
+   "acc": 0.54,
+   "ci": [
+    0.4426,
+    0.6344
+   ]
+  },
+  "high": {
+   "n": 99,
+   "correct": 57,
+   "acc": 0.5758,
+   "ci": [
+    0.4774,
+    0.6685
+   ]
+  }
+ },
+ "tercile_chi2": [
+  1.458,
+  2
+ ],
+ "tercile_within_domain_chi2": {
+  "low": [
+   50.172,
+   2
+  ],
+  "mid": [
+   70.286,
+   2
+  ],
+  "high": [
+   55.091,
+   2
+  ]
+ },
+ "records": [
+  {
+   "id": "GSM-Q-0",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "F",
+   "expected": [
+    "F"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "F"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-1",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "E",
+   "expected": [
+    "E"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "E"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-2",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "R",
+   "expected": [
+    "R"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "R"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-3",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "D1",
+   "expected": [
+    "D1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "D1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-4",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "A",
+   "expected": [
+    "A"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "A"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-5",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "F1",
+   "expected": [
+    "F1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "F1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-6",
+   "domain": "GSM-Q",
+   "difficulty": 5,
+   "choice": "A",
+   "expected": [
+    "A"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "A"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-7",
+   "domain": "GSM-Q",
+   "difficulty": 4,
+   "choice": "FS",
+   "expected": [
+    "FS"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "FS"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-8",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "B",
+   "expected": [
+    "B"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "B"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-9",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "H",
+   "expected": [
+    "H"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "H"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-10",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "R1",
+   "expected": [
+    "R1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "R1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-11",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "A2",
+   "expected": [
+    "A2"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "A2"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-12",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "S",
+   "expected": [
+    "S"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "S"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-13",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "N",
+   "expected": [
+    "N"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "N"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-14",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "RE",
+   "expected": [
+    "RE"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "RE"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-15",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "D1",
+   "expected": [
+    "D1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "D1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-16",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "M",
+   "expected": [
+    "M"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "M"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-17",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "G",
+   "expected": [
+    "G"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "G"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-18",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "Y",
+   "expected": [
+    "Y"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "Y"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-19",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "C1",
+   "expected": [
+    "C1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "C1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-20",
+   "domain": "GSM-Q",
+   "difficulty": 5,
+   "choice": "C1",
+   "expected": [
+    "B2"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "B2"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "GSM-Q-21",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "C1",
+   "expected": [
+    "S2"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "S2"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "GSM-Q-22",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "L",
+   "expected": [
+    "L"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "L"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-23",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "C",
+   "expected": [
+    "C"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "C"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-24",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "B1",
+   "expected": [
+    "B1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "B1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-25",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "D",
+   "expected": [
+    "D"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "D"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-26",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "R",
+   "expected": [
+    "R"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "R"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-27",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "P3",
+   "expected": [
+    "P3"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "P3"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-28",
+   "domain": "GSM-Q",
+   "difficulty": 4,
+   "choice": "L",
+   "expected": [
+    "L"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "L"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-29",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "P",
+   "expected": [
+    "P"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "P"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-30",
+   "domain": "GSM-Q",
+   "difficulty": 4,
+   "choice": "T",
+   "expected": [
+    "T"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "T"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-31",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "B",
+   "expected": [
+    "B"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "B"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-32",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "T",
+   "expected": [
+    "T"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "T"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-33",
+   "domain": "GSM-Q",
+   "difficulty": 4,
+   "choice": "R",
+   "expected": [
+    "R"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "R"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-34",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "W1",
+   "expected": [
+    "W1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "W1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-35",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "S",
+   "expected": [
+    "S"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "S"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-36",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "S",
+   "expected": [
+    "S"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "S"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-37",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "A",
+   "expected": [
+    "A"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "A"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-38",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "V",
+   "expected": [
+    "V"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "V"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-39",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "C",
+   "expected": [
+    "C"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "C"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-40",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "M",
+   "expected": [
+    "M"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "M"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-41",
+   "domain": "GSM-Q",
+   "difficulty": 4,
+   "choice": "F",
+   "expected": [
+    "F"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "F"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-42",
+   "domain": "GSM-Q",
+   "difficulty": 5,
+   "choice": "L",
+   "expected": [
+    "L"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "L"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-43",
+   "domain": "GSM-Q",
+   "difficulty": 5,
+   "choice": "C",
+   "expected": [
+    "C"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "C"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-44",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "A2",
+   "expected": [
+    "A2"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "A2"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-45",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "R",
+   "expected": [
+    "R"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "R"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-46",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "T",
+   "expected": [
+    "T"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "T"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-47",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "F",
+   "expected": [
+    "F"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "F"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-48",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "R",
+   "expected": [
+    "R"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "R"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-49",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "P",
+   "expected": [
+    "P"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "P"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-50",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "O",
+   "expected": [
+    "O"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "O"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-51",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "F4",
+   "expected": [
+    "F4"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "F4"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-52",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "B",
+   "expected": [
+    "B"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "B"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-53",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "P",
+   "expected": [
+    "P"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "P"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-54",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "F",
+   "expected": [
+    "F"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "F"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-55",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "S1",
+   "expected": [
+    "S1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "S1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-56",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "A2",
+   "expected": [
+    "A2"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "A2"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-57",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "W3",
+   "expected": [
+    "W3"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "W3"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-58",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "D",
+   "expected": [
+    "D"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "D"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-59",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "CH",
+   "expected": [
+    "CH"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "CH"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-60",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "RD",
+   "expected": [
+    "RD"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "RD"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-61",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "S",
+   "expected": [
+    "S"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "S"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-62",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "T",
+   "expected": [
+    "T"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "T"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-63",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "N2",
+   "expected": [
+    "N2"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "N2"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-64",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "C1",
+   "expected": [
+    "C1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "C1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-65",
+   "domain": "GSM-Q",
+   "difficulty": 4,
+   "choice": "A",
+   "expected": [
+    "A"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "A"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-66",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "N",
+   "expected": [
+    "N"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "N"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-67",
+   "domain": "GSM-Q",
+   "difficulty": 4,
+   "choice": "B",
+   "expected": [
+    "B"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "B"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-68",
+   "domain": "GSM-Q",
+   "difficulty": 4,
+   "choice": "S1",
+   "expected": [
+    "S1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "S1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-69",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "T",
+   "expected": [
+    "T"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "T"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-70",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "M",
+   "expected": [
+    "M"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "M"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-71",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "M1",
+   "expected": [
+    "M1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "M1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-72",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "Q",
+   "expected": [
+    "Q"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "Q"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-73",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "D",
+   "expected": [
+    "D"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "D"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-74",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "D2",
+   "expected": [
+    "D2"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "D2"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-75",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "A1",
+   "expected": [
+    "A1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "A1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-76",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "S",
+   "expected": [
+    "S"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "S"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-77",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "C",
+   "expected": [
+    "C"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "C"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-78",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "A1",
+   "expected": [
+    "A1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "A1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-79",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "C",
+   "expected": [
+    "C"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "C"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-80",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "A1",
+   "expected": [
+    "A1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "A1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-81",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "N1",
+   "expected": [
+    "N1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "N1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-82",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "S",
+   "expected": [
+    "S"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "S"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-83",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "C2",
+   "expected": [
+    "C2"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "C2"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-84",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "B",
+   "expected": [
+    "B"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "B"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-85",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "S",
+   "expected": [
+    "S"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "S"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-86",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "B",
+   "expected": [
+    "B"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "B"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-87",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "C1",
+   "expected": [
+    "C1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "C1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-88",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "H",
+   "expected": [
+    "H"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "H"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-89",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "N",
+   "expected": [
+    "N"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "N"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-90",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "S",
+   "expected": [
+    "S"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "S"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-91",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "C",
+   "expected": [
+    "C"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "C"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-92",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "A1",
+   "expected": [
+    "A1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "A1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-93",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "R1",
+   "expected": [
+    "R1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "R1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-94",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "D",
+   "expected": [
+    "D"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "D"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-95",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "D",
+   "expected": [
+    "D"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "D"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-96",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "A1",
+   "expected": [
+    "A1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "A1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-97",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "S2",
+   "expected": [
+    "S2"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "S2"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-98",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "C3",
+   "expected": [
+    "C3"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "C3"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-99",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "H",
+   "expected": [
+    "H"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "H"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-100",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "D3",
+   "expected": [
+    "D3"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "D3"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-101",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "N",
+   "expected": [
+    "N"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "N"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-102",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "C2",
+   "expected": [
+    "C2"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "C2"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-103",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "D1",
+   "expected": [
+    "D1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "D1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-104",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "T",
+   "expected": [
+    "T"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "T"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-105",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "T",
+   "expected": [
+    "T"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "T"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-106",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "P",
+   "expected": [
+    "P"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "P"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-107",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "W",
+   "expected": [
+    "W"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "W"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-108",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "Y",
+   "expected": [
+    "Y"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "Y"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-109",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "P2",
+   "expected": [
+    "P2"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "P2"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-110",
+   "domain": "GSM-Q",
+   "difficulty": 5,
+   "choice": "B",
+   "expected": [
+    "B"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "B"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-111",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "AD",
+   "expected": [
+    "AD"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "AD"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-112",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "WS",
+   "expected": [
+    "WS"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "WS"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-113",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "B",
+   "expected": [
+    "B"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "B"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-114",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "P2",
+   "expected": [
+    "P2"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "P2"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-115",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "P",
+   "expected": [
+    "P"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "P"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-116",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "N",
+   "expected": [
+    "N"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "N"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-117",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "R",
+   "expected": [
+    "R"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "R"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-118",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "C",
+   "expected": [
+    "C"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "C"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-119",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "V",
+   "expected": [
+    "V"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "V"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-120",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "B",
+   "expected": [
+    "B"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "B"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-121",
+   "domain": "GSM-Q",
+   "difficulty": 4,
+   "choice": "D",
+   "expected": [
+    "D"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "D"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-122",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "O",
+   "expected": [
+    "O"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "O"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-123",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "C1",
+   "expected": [
+    "C1"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "C1"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-124",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "P",
+   "expected": [
+    "P"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "P"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-125",
+   "domain": "GSM-Q",
+   "difficulty": 4,
+   "choice": "ST",
+   "expected": [
+    "ST"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "ST"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-126",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "N",
+   "expected": [
+    "N"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "N"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-127",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "W4",
+   "expected": [
+    "W4"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "W4"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-128",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "G",
+   "expected": [
+    "G"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "G"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-129",
+   "domain": "GSM-Q",
+   "difficulty": 4,
+   "choice": "Y",
+   "expected": [
+    "Y"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "Y"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-130",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "W2",
+   "expected": [
+    "W2"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "W2"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-131",
+   "domain": "GSM-Q",
+   "difficulty": 1,
+   "choice": "P",
+   "expected": [
+    "P"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "P"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-132",
+   "domain": "GSM-Q",
+   "difficulty": 2,
+   "choice": "P2",
+   "expected": [
+    "P2"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "P2"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "GSM-Q-133",
+   "domain": "GSM-Q",
+   "difficulty": 3,
+   "choice": "A",
+   "expected": [
+    "A"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "A"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Logic-Q-0",
+   "domain": "Logic-Q",
+   "difficulty": 5,
+   "choice": "busy",
+   "expected": [
+    "anxious",
+    "average",
+    "busy",
+    "courageous",
+    "cruel",
+    "difficult",
+    "foolish",
+    "fragile",
+    "frantic",
+    "grumpy",
+    "light",
+    "muddy",
+    "pleasant",
+    "talkative",
+    "troubled",
+    "victorious"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "anxious",
+    "average",
+    "busy",
+    "courageous",
+    "cruel",
+    "difficult",
+    "foolish",
+    "fragile",
+    "frantic",
+    "grumpy",
+    "light",
+    "muddy",
+    "pleasant",
+    "talkative",
+    "troubled",
+    "victorious"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Logic-Q-1",
+   "domain": "Logic-Q",
+   "difficulty": 5,
+   "choice": "aggressive",
+   "expected": [
+    "aggressive",
+    "stubborn"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "aggressive",
+    "stubborn"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Logic-Q-2",
+   "domain": "Logic-Q",
+   "difficulty": 4,
+   "choice": "gifted",
+   "expected": [
+    "fragile",
+    "gifted"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "fragile",
+    "gifted"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Logic-Q-3",
+   "domain": "Logic-Q",
+   "difficulty": 10,
+   "choice": "comfortable",
+   "expected": [
+    "confused",
+    "talented",
+    "weary"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "confused",
+    "talented",
+    "weary"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-4",
+   "domain": "Logic-Q",
+   "difficulty": 7,
+   "choice": "different",
+   "expected": [
+    "aggressive",
+    "bright",
+    "different",
+    "joyous",
+    "popular",
+    "powerful",
+    "shy",
+    "ugly"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "aggressive",
+    "bright",
+    "different",
+    "joyous",
+    "popular",
+    "powerful",
+    "shy",
+    "ugly"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Logic-Q-5",
+   "domain": "Logic-Q",
+   "difficulty": 6,
+   "choice": "not naughty",
+   "expected": [
+    "bright",
+    "enchanting",
+    "sensible"
+   ],
+   "status": "not_offered",
+   "expected_set": [
+    "bright",
+    "enchanting",
+    "sensible"
+   ],
+   "api_correct": false,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-6",
+   "domain": "Logic-Q",
+   "difficulty": 9,
+   "choice": "busy",
+   "expected": [
+    "hilarious",
+    "joyous",
+    "shy",
+    "tidy"
+   ],
+   "status": "not_offered",
+   "expected_set": [
+    "hilarious",
+    "joyous",
+    "shy",
+    "tidy"
+   ],
+   "api_correct": false,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-7",
+   "domain": "Logic-Q",
+   "difficulty": 4,
+   "choice": "fragile",
+   "expected": [
+    "fancy",
+    "fragile",
+    "long",
+    "naughty",
+    "straightforward",
+    "strange"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "fancy",
+    "fragile",
+    "long",
+    "naughty",
+    "straightforward",
+    "strange"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Logic-Q-8",
+   "domain": "Logic-Q",
+   "difficulty": 10,
+   "choice": "tired",
+   "expected": [
+    "helpless",
+    "proud"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "helpless",
+    "proud"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-9",
+   "domain": "Logic-Q",
+   "difficulty": 7,
+   "choice": "amused",
+   "expected": [
+    "light",
+    "worrisome"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "light",
+    "worrisome"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-10",
+   "domain": "Logic-Q",
+   "difficulty": 3,
+   "choice": "proud",
+   "expected": [
+    "worried"
+   ],
+   "status": "not_offered",
+   "expected_set": [
+    "worried"
+   ],
+   "api_correct": false,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-12",
+   "domain": "Logic-Q",
+   "difficulty": 5,
+   "choice": "alert",
+   "expected": [
+    "homely"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "homely"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-13",
+   "domain": "Logic-Q",
+   "difficulty": 8,
+   "choice": "cute",
+   "expected": [
+    "powerful",
+    "reserved",
+    "spotless"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "powerful",
+    "reserved",
+    "spotless"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-14",
+   "domain": "Logic-Q",
+   "difficulty": 7,
+   "choice": "proud",
+   "expected": [
+    "easy"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "easy"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-15",
+   "domain": "Logic-Q",
+   "difficulty": 8,
+   "choice": "straightforward",
+   "expected": [
+    "condemned"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "condemned"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-16",
+   "domain": "Logic-Q",
+   "difficulty": 12,
+   "choice": "unpleasant",
+   "expected": [
+    "gifted"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "gifted"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-17",
+   "domain": "Logic-Q",
+   "difficulty": 6,
+   "choice": "proud",
+   "expected": [
+    "comfortable",
+    "condemned",
+    "enchanting",
+    "helpless",
+    "proud",
+    "uptight"
+   ],
+   "status": "not_offered",
+   "expected_set": [
+    "comfortable",
+    "condemned",
+    "enchanting",
+    "helpless",
+    "proud",
+    "uptight"
+   ],
+   "api_correct": false,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-18",
+   "domain": "Logic-Q",
+   "difficulty": 11,
+   "choice": "old-fashioned",
+   "expected": [
+    "careless",
+    "excited",
+    "frightened",
+    "mean",
+    "modern",
+    "powerful",
+    "stormy"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "careless",
+    "excited",
+    "frightened",
+    "mean",
+    "modern",
+    "powerful",
+    "stormy"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-19",
+   "domain": "Logic-Q",
+   "difficulty": 4,
+   "choice": "bright",
+   "expected": [
+    "lonely",
+    "messy"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "lonely",
+    "messy"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-20",
+   "domain": "Logic-Q",
+   "difficulty": 11,
+   "choice": "cooperative",
+   "expected": [
+    "attractive"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "attractive"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-21",
+   "domain": "Logic-Q",
+   "difficulty": 16,
+   "choice": "rude",
+   "expected": [
+    "tired"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "tired"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-22",
+   "domain": "Logic-Q",
+   "difficulty": 4,
+   "choice": "powerful",
+   "expected": [
+    "tender"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "tender"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-23",
+   "domain": "Logic-Q",
+   "difficulty": 2,
+   "choice": "amused",
+   "expected": [
+    "amused",
+    "attentive",
+    "dull"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "amused",
+    "attentive",
+    "dull"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Logic-Q-24",
+   "domain": "Logic-Q",
+   "difficulty": 8,
+   "choice": "jittery",
+   "expected": [
+    "bossy",
+    "messy",
+    "modern",
+    "shiny"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "bossy",
+    "messy",
+    "modern",
+    "shiny"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-25",
+   "domain": "Logic-Q",
+   "difficulty": 5,
+   "choice": "frail",
+   "expected": [
+    "mysterious"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "mysterious"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-26",
+   "domain": "Logic-Q",
+   "difficulty": 6,
+   "choice": "easy",
+   "expected": [
+    "stubborn"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "stubborn"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-27",
+   "domain": "Logic-Q",
+   "difficulty": 12,
+   "choice": "calm",
+   "expected": [
+    "exuberant",
+    "frail",
+    "pleasant"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "exuberant",
+    "frail",
+    "pleasant"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-28",
+   "domain": "Logic-Q",
+   "difficulty": 5,
+   "choice": "popular",
+   "expected": [
+    "popular",
+    "supportive"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "popular",
+    "supportive"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Logic-Q-29",
+   "domain": "Logic-Q",
+   "difficulty": 12,
+   "choice": "excited",
+   "expected": [
+    "charming",
+    "worried"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "charming",
+    "worried"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-30",
+   "domain": "Logic-Q",
+   "difficulty": 5,
+   "choice": "thoughtful",
+   "expected": [
+    "ugliest",
+    "wrong"
+   ],
+   "status": "not_offered",
+   "expected_set": [
+    "ugliest",
+    "wrong"
+   ],
+   "api_correct": false,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-31",
+   "domain": "Logic-Q",
+   "difficulty": 7,
+   "choice": "straightforward",
+   "expected": [
+    "old-fashioned"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "old-fashioned"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-32",
+   "domain": "Logic-Q",
+   "difficulty": 7,
+   "choice": "bright",
+   "expected": [
+    "smart"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "smart"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-33",
+   "domain": "Logic-Q",
+   "difficulty": 9,
+   "choice": "homely",
+   "expected": [
+    "worried"
+   ],
+   "status": "not_offered",
+   "expected_set": [
+    "worried"
+   ],
+   "api_correct": false,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-34",
+   "domain": "Logic-Q",
+   "difficulty": 12,
+   "choice": "perfect",
+   "expected": [
+    "average"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "average"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-35",
+   "domain": "Logic-Q",
+   "difficulty": 11,
+   "choice": "witty",
+   "expected": [
+    "adorable",
+    "condemned",
+    "worried"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "adorable",
+    "condemned",
+    "worried"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-36",
+   "domain": "Logic-Q",
+   "difficulty": 14,
+   "choice": "calm",
+   "expected": [
+    "tired"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "tired"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-37",
+   "domain": "Logic-Q",
+   "difficulty": 8,
+   "choice": "worried",
+   "expected": [
+    "naughty",
+    "tidy"
+   ],
+   "status": "not_offered",
+   "expected_set": [
+    "naughty",
+    "tidy"
+   ],
+   "api_correct": false,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-38",
+   "domain": "Logic-Q",
+   "difficulty": 7,
+   "choice": "easy",
+   "expected": [
+    "condemned",
+    "confident",
+    "easy",
+    "homely",
+    "pessimistic"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "condemned",
+    "confident",
+    "easy",
+    "homely",
+    "pessimistic"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Logic-Q-39",
+   "domain": "Logic-Q",
+   "difficulty": 2,
+   "choice": "sensible",
+   "expected": [
+    "busy",
+    "cooperative",
+    "lonely",
+    "mysterious",
+    "stormy",
+    "ugly",
+    "zealous"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "busy",
+    "cooperative",
+    "lonely",
+    "mysterious",
+    "stormy",
+    "ugly",
+    "zealous"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-40",
+   "domain": "Logic-Q",
+   "difficulty": 14,
+   "choice": "broad-minded",
+   "expected": [
+    "clumsy"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "clumsy"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-41",
+   "domain": "Logic-Q",
+   "difficulty": 11,
+   "choice": "perfect",
+   "expected": [
+    "zealous"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "zealous"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-42",
+   "domain": "Logic-Q",
+   "difficulty": 7,
+   "choice": "busy",
+   "expected": [
+    "busy",
+    "courageous",
+    "easy",
+    "foolish",
+    "frail",
+    "gifted",
+    "homely",
+    "hypocritical",
+    "joyous",
+    "long",
+    "silly",
+    "ugliest"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "busy",
+    "courageous",
+    "easy",
+    "foolish",
+    "frail",
+    "gifted",
+    "homely",
+    "hypocritical",
+    "joyous",
+    "long",
+    "silly",
+    "ugliest"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Logic-Q-43",
+   "domain": "Logic-Q",
+   "difficulty": 2,
+   "choice": "difficult",
+   "expected": [
+    "bad-tempered",
+    "dishonest"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "bad-tempered",
+    "dishonest"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-44",
+   "domain": "Logic-Q",
+   "difficulty": 8,
+   "choice": "worried",
+   "expected": [
+    "enchanting"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "enchanting"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-45",
+   "domain": "Logic-Q",
+   "difficulty": 11,
+   "choice": "stormy",
+   "expected": [
+    "enchanting"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "enchanting"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-46",
+   "domain": "Logic-Q",
+   "difficulty": 7,
+   "choice": "gorgeous",
+   "expected": [
+    "adorable",
+    "horrible",
+    "plain",
+    "tame",
+    "wrong"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "adorable",
+    "horrible",
+    "plain",
+    "tame",
+    "wrong"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-47",
+   "domain": "Logic-Q",
+   "difficulty": 4,
+   "choice": "fragile",
+   "expected": [
+    "reserved",
+    "silly",
+    "sleepy",
+    "thoughtful"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "reserved",
+    "silly",
+    "sleepy",
+    "thoughtful"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-48",
+   "domain": "Logic-Q",
+   "difficulty": 11,
+   "choice": "stubborn",
+   "expected": [
+    "stubborn"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "stubborn"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Logic-Q-49",
+   "domain": "Logic-Q",
+   "difficulty": 5,
+   "choice": "blushing",
+   "expected": [
+    "tender",
+    "thoughtless"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "tender",
+    "thoughtless"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-50",
+   "domain": "Logic-Q",
+   "difficulty": 3,
+   "choice": "mean",
+   "expected": [
+    "hypocritical",
+    "polite"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "hypocritical",
+    "polite"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-51",
+   "domain": "Logic-Q",
+   "difficulty": 2,
+   "choice": "alert",
+   "expected": [
+    "alert"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "alert"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Logic-Q-52",
+   "domain": "Logic-Q",
+   "difficulty": 11,
+   "choice": "ambitious",
+   "expected": [
+    "bossy",
+    "intellectual",
+    "thoughtful"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "bossy",
+    "intellectual",
+    "thoughtful"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-53",
+   "domain": "Logic-Q",
+   "difficulty": 8,
+   "choice": "cute",
+   "expected": [
+    "proud"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "proud"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-54",
+   "domain": "Logic-Q",
+   "difficulty": 11,
+   "choice": "perfect",
+   "expected": [
+    "scared"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "scared"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-55",
+   "domain": "Logic-Q",
+   "difficulty": 11,
+   "choice": "old-fashioned",
+   "expected": [
+    "careless",
+    "excited",
+    "frightened",
+    "mean",
+    "modern",
+    "powerful",
+    "stormy"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "careless",
+    "excited",
+    "frightened",
+    "mean",
+    "modern",
+    "powerful",
+    "stormy"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-56",
+   "domain": "Logic-Q",
+   "difficulty": 8,
+   "choice": "pleasant",
+   "expected": [
+    "adorable"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "adorable"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-57",
+   "domain": "Logic-Q",
+   "difficulty": 10,
+   "choice": "courageous",
+   "expected": [
+    "helpless",
+    "proud"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "helpless",
+    "proud"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-58",
+   "domain": "Logic-Q",
+   "difficulty": 5,
+   "choice": "anxious",
+   "expected": [
+    "combative"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "combative"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-59",
+   "domain": "Logic-Q",
+   "difficulty": 5,
+   "choice": "excited",
+   "expected": [
+    "excited"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "excited"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Logic-Q-60",
+   "domain": "Logic-Q",
+   "difficulty": 15,
+   "choice": "excited",
+   "expected": [
+    "charming"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "charming"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-61",
+   "domain": "Logic-Q",
+   "difficulty": 8,
+   "choice": "old-fashioned",
+   "expected": [
+    "helpful"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "helpful"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-62",
+   "domain": "Logic-Q",
+   "difficulty": 6,
+   "choice": "alert",
+   "expected": [
+    "jittery"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "jittery"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-63",
+   "domain": "Logic-Q",
+   "difficulty": 10,
+   "choice": "amused",
+   "expected": [
+    "aggressive",
+    "average",
+    "broad-minded",
+    "distinct"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "aggressive",
+    "average",
+    "broad-minded",
+    "distinct"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-64",
+   "domain": "Logic-Q",
+   "difficulty": 10,
+   "choice": "amused",
+   "expected": [
+    "amused",
+    "courageous",
+    "glamorous",
+    "gorgeous",
+    "hurt"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "amused",
+    "courageous",
+    "glamorous",
+    "gorgeous",
+    "hurt"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Logic-Q-65",
+   "domain": "Logic-Q",
+   "difficulty": 9,
+   "choice": "witty",
+   "expected": [
+    "glamorous"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "glamorous"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-66",
+   "domain": "Logic-Q",
+   "difficulty": 10,
+   "choice": "gorgeous",
+   "expected": [
+    "worried"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "worried"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-67",
+   "domain": "Logic-Q",
+   "difficulty": 7,
+   "choice": "grumpy",
+   "expected": [
+    "outrageous"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "outrageous"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-68",
+   "domain": "Logic-Q",
+   "difficulty": 8,
+   "choice": "lucky",
+   "expected": [
+    "crowded",
+    "embarrassed",
+    "rational",
+    "tidy"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "crowded",
+    "embarrassed",
+    "rational",
+    "tidy"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-69",
+   "domain": "Logic-Q",
+   "difficulty": 2,
+   "choice": "friendly",
+   "expected": [
+    "friendly"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "friendly"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Logic-Q-71",
+   "domain": "Logic-Q",
+   "difficulty": 2,
+   "choice": "agreeable",
+   "expected": [
+    "agreeable",
+    "bossy",
+    "elated",
+    "gorgeous",
+    "messy",
+    "popular",
+    "shiny"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "agreeable",
+    "bossy",
+    "elated",
+    "gorgeous",
+    "messy",
+    "popular",
+    "shiny"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Logic-Q-72",
+   "domain": "Logic-Q",
+   "difficulty": 7,
+   "choice": "foolish",
+   "expected": [
+    "inexpensive",
+    "vivacious"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "inexpensive",
+    "vivacious"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-73",
+   "domain": "Logic-Q",
+   "difficulty": 3,
+   "choice": "hypocritical",
+   "expected": [
+    "busy",
+    "gleaming",
+    "hypocritical",
+    "spotless"
+   ],
+   "status": "not_offered",
+   "expected_set": [
+    "busy",
+    "gleaming",
+    "hypocritical",
+    "spotless"
+   ],
+   "api_correct": false,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-74",
+   "domain": "Logic-Q",
+   "difficulty": 13,
+   "choice": "old-fashioned",
+   "expected": [
+    "glamorous"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "glamorous"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-75",
+   "domain": "Logic-Q",
+   "difficulty": 6,
+   "choice": "proud",
+   "expected": [
+    "scared",
+    "unpleasant"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "scared",
+    "unpleasant"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-76",
+   "domain": "Logic-Q",
+   "difficulty": 7,
+   "choice": "confused",
+   "expected": [
+    "aggressive",
+    "dull",
+    "gifted",
+    "good",
+    "modern",
+    "pessimistic",
+    "sleepy"
+   ],
+   "status": "not_offered",
+   "expected_set": [
+    "aggressive",
+    "dull",
+    "gifted",
+    "good",
+    "modern",
+    "pessimistic",
+    "sleepy"
+   ],
+   "api_correct": false,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-77",
+   "domain": "Logic-Q",
+   "difficulty": 9,
+   "choice": "muddy",
+   "expected": [
+    "average"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "average"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-78",
+   "domain": "Logic-Q",
+   "difficulty": 5,
+   "choice": "clumsy",
+   "expected": [
+    "disobedient"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "disobedient"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-79",
+   "domain": "Logic-Q",
+   "difficulty": 6,
+   "choice": "talkative",
+   "expected": [
+    "attentive",
+    "stubborn"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "attentive",
+    "stubborn"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-80",
+   "domain": "Logic-Q",
+   "difficulty": 10,
+   "choice": "bright",
+   "expected": [
+    "tidy"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "tidy"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-81",
+   "domain": "Logic-Q",
+   "difficulty": 6,
+   "choice": "amused",
+   "expected": [
+    "average",
+    "broad-minded",
+    "confused",
+    "difficult",
+    "friendly",
+    "stormy",
+    "thoughtless"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "average",
+    "broad-minded",
+    "confused",
+    "difficult",
+    "friendly",
+    "stormy",
+    "thoughtless"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-82",
+   "domain": "Logic-Q",
+   "difficulty": 17,
+   "choice": "broad-minded",
+   "expected": [
+    "loving",
+    "pleasant",
+    "uptight"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "loving",
+    "pleasant",
+    "uptight"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Logic-Q-83",
+   "domain": "Logic-Q",
+   "difficulty": 4,
+   "choice": "strange",
+   "expected": [
+    "fragile",
+    "long",
+    "mysterious",
+    "strange"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "fragile",
+    "long",
+    "mysterious",
+    "strange"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-0",
+   "domain": "Planning-Q",
+   "difficulty": 11,
+   "choice": "(on a d)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-1",
+   "domain": "Planning-Q",
+   "difficulty": 10,
+   "choice": "(ontable a)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-2",
+   "domain": "Planning-Q",
+   "difficulty": 10,
+   "choice": "(ontable e)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-3",
+   "domain": "Planning-Q",
+   "difficulty": 8,
+   "choice": "(ontable d)",
+   "expected": [
+    "(clear d)",
+    "(handempty)",
+    "(holding d)",
+    "(ontable d)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear d)",
+    "(handempty)",
+    "(holding d)",
+    "(ontable d)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-4",
+   "domain": "Planning-Q",
+   "difficulty": 5,
+   "choice": "(holding d)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-5",
+   "domain": "Planning-Q",
+   "difficulty": 12,
+   "choice": "(ontable f)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-6",
+   "domain": "Planning-Q",
+   "difficulty": 11,
+   "choice": "(ontable e)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-7",
+   "domain": "Planning-Q",
+   "difficulty": 9,
+   "choice": "(on a c)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-8",
+   "domain": "Planning-Q",
+   "difficulty": 14,
+   "choice": "No questions needed.",
+   "expected": [
+    "(clear e)",
+    "(handempty)",
+    "(holding e)",
+    "(ontable e)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear e)",
+    "(handempty)",
+    "(holding e)",
+    "(ontable e)"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-9",
+   "domain": "Planning-Q",
+   "difficulty": 10,
+   "choice": "(ontable f)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-10",
+   "domain": "Planning-Q",
+   "difficulty": 10,
+   "choice": "(ontable e)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-11",
+   "domain": "Planning-Q",
+   "difficulty": 14,
+   "choice": "(ontable f)",
+   "expected": [
+    "(clear f)",
+    "(handempty)",
+    "(holding f)",
+    "(ontable f)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear f)",
+    "(handempty)",
+    "(holding f)",
+    "(ontable f)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-12",
+   "domain": "Planning-Q",
+   "difficulty": 6,
+   "choice": "(ontable a)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-13",
+   "domain": "Planning-Q",
+   "difficulty": 5,
+   "choice": "(handempty)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-14",
+   "domain": "Planning-Q",
+   "difficulty": 9,
+   "choice": "(ontable e)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-15",
+   "domain": "Planning-Q",
+   "difficulty": 4,
+   "choice": "(ontable d)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-16",
+   "domain": "Planning-Q",
+   "difficulty": 10,
+   "choice": "(ontable d)",
+   "expected": [
+    "(clear b)",
+    "(on g b)",
+    "(ontable g)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear b)",
+    "(on g b)",
+    "(ontable g)"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-17",
+   "domain": "Planning-Q",
+   "difficulty": 9,
+   "choice": "(ontable c)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-18",
+   "domain": "Planning-Q",
+   "difficulty": 8,
+   "choice": "(ontable a)",
+   "expected": [
+    "(clear b)",
+    "(on a b)",
+    "(ontable a)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear b)",
+    "(on a b)",
+    "(ontable a)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-19",
+   "domain": "Planning-Q",
+   "difficulty": 10,
+   "choice": "No questions needed.",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-20",
+   "domain": "Planning-Q",
+   "difficulty": 6,
+   "choice": "(ontable c)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-21",
+   "domain": "Planning-Q",
+   "difficulty": 8,
+   "choice": "(ontable g)",
+   "expected": [
+    "(clear b)",
+    "(on a b)",
+    "(on a e)",
+    "(ontable a)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear b)",
+    "(on a b)",
+    "(on a e)",
+    "(ontable a)"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-22",
+   "domain": "Planning-Q",
+   "difficulty": 10,
+   "choice": "(ontable b)",
+   "expected": [
+    "(clear e)",
+    "(on a e)",
+    "(on b e)",
+    "(ontable b)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear e)",
+    "(on a e)",
+    "(on b e)",
+    "(ontable b)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-23",
+   "domain": "Planning-Q",
+   "difficulty": 12,
+   "choice": "(ontable d)",
+   "expected": [
+    "(clear d)",
+    "(handempty)",
+    "(holding d)",
+    "(ontable d)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear d)",
+    "(handempty)",
+    "(holding d)",
+    "(ontable d)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-24",
+   "domain": "Planning-Q",
+   "difficulty": 10,
+   "choice": "(ontable e)",
+   "expected": [
+    "(clear b)",
+    "(on e b)",
+    "(on e f)",
+    "(ontable e)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear b)",
+    "(on e b)",
+    "(on e f)",
+    "(ontable e)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-25",
+   "domain": "Planning-Q",
+   "difficulty": 12,
+   "choice": "No questions needed.",
+   "expected": [
+    "(clear f)",
+    "(handempty)",
+    "(holding f)",
+    "(ontable f)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear f)",
+    "(handempty)",
+    "(holding f)",
+    "(ontable f)"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-26",
+   "domain": "Planning-Q",
+   "difficulty": 10,
+   "choice": "(ontable f)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-27",
+   "domain": "Planning-Q",
+   "difficulty": 13,
+   "choice": "(ontable a)",
+   "expected": [
+    "(on a d)",
+    "(on c d)",
+    "(ontable a)",
+    "(ontable c)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(on a d)",
+    "(on c d)",
+    "(ontable a)",
+    "(ontable c)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-28",
+   "domain": "Planning-Q",
+   "difficulty": 7,
+   "choice": "(holding d)",
+   "expected": [
+    "(clear d)",
+    "(clear f)",
+    "(holding d)",
+    "(holding f)",
+    "(on e d)",
+    "(on e f)",
+    "(ontable d)",
+    "(ontable f)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear d)",
+    "(clear f)",
+    "(holding d)",
+    "(holding f)",
+    "(on e d)",
+    "(on e f)",
+    "(ontable d)",
+    "(ontable f)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-29",
+   "domain": "Planning-Q",
+   "difficulty": 7,
+   "choice": "(ontable c)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-30",
+   "domain": "Planning-Q",
+   "difficulty": 13,
+   "choice": "(ontable e)",
+   "expected": [
+    "(clear e)",
+    "(on b e)",
+    "(ontable b)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear e)",
+    "(on b e)",
+    "(ontable b)"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-31",
+   "domain": "Planning-Q",
+   "difficulty": 8,
+   "choice": "(ontable a)",
+   "expected": [
+    "(clear b)",
+    "(on d b)",
+    "(ontable d)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear b)",
+    "(on d b)",
+    "(ontable d)"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-32",
+   "domain": "Planning-Q",
+   "difficulty": 8,
+   "choice": "(ontable a)",
+   "expected": [
+    "(clear g)",
+    "(handempty)",
+    "(holding g)",
+    "(on a g)",
+    "(on d g)",
+    "(on e g)",
+    "(on g d)",
+    "(on g e)",
+    "(ontable g)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear g)",
+    "(handempty)",
+    "(holding g)",
+    "(on a g)",
+    "(on d g)",
+    "(on e g)",
+    "(on g d)",
+    "(on g e)",
+    "(ontable g)"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-33",
+   "domain": "Planning-Q",
+   "difficulty": 11,
+   "choice": "(ontable g)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-34",
+   "domain": "Planning-Q",
+   "difficulty": 14,
+   "choice": "(ontable e)",
+   "expected": [
+    "(clear c)",
+    "(on e c)",
+    "(ontable e)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear c)",
+    "(on e c)",
+    "(ontable e)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-35",
+   "domain": "Planning-Q",
+   "difficulty": 8,
+   "choice": "(ontable f)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-36",
+   "domain": "Planning-Q",
+   "difficulty": 11,
+   "choice": "(on e f)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-37",
+   "domain": "Planning-Q",
+   "difficulty": 9,
+   "choice": "(ontable e)",
+   "expected": [
+    "(clear e)",
+    "(on c e)",
+    "(ontable c)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear e)",
+    "(on c e)",
+    "(ontable c)"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-38",
+   "domain": "Planning-Q",
+   "difficulty": 13,
+   "choice": "(ontable e)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-39",
+   "domain": "Planning-Q",
+   "difficulty": 7,
+   "choice": "(ontable c)",
+   "expected": [
+    "(clear b)",
+    "(on c b)",
+    "(on c e)",
+    "(ontable c)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear b)",
+    "(on c b)",
+    "(on c e)",
+    "(ontable c)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-40",
+   "domain": "Planning-Q",
+   "difficulty": 6,
+   "choice": "(ontable f)",
+   "expected": [
+    "(on a c)",
+    "(on a e)",
+    "(on f c)",
+    "(on f e)",
+    "(ontable a)",
+    "(ontable f)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(on a c)",
+    "(on a e)",
+    "(on f c)",
+    "(on f e)",
+    "(ontable a)",
+    "(ontable f)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-41",
+   "domain": "Planning-Q",
+   "difficulty": 9,
+   "choice": "(ontable e)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-42",
+   "domain": "Planning-Q",
+   "difficulty": 13,
+   "choice": "(holding e)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-43",
+   "domain": "Planning-Q",
+   "difficulty": 7,
+   "choice": "(holding d)",
+   "expected": [
+    "(clear d)",
+    "(clear e)",
+    "(holding d)",
+    "(holding e)",
+    "(on c d)",
+    "(on c e)",
+    "(on d c)",
+    "(on e c)",
+    "(ontable d)",
+    "(ontable e)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear d)",
+    "(clear e)",
+    "(holding d)",
+    "(holding e)",
+    "(on c d)",
+    "(on c e)",
+    "(on d c)",
+    "(on e c)",
+    "(ontable d)",
+    "(ontable e)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-44",
+   "domain": "Planning-Q",
+   "difficulty": 9,
+   "choice": "(ontable g)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-45",
+   "domain": "Planning-Q",
+   "difficulty": 8,
+   "choice": "(ontable c)",
+   "expected": [
+    "(clear e)",
+    "(on a e)",
+    "(ontable a)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear e)",
+    "(on a e)",
+    "(ontable a)"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-46",
+   "domain": "Planning-Q",
+   "difficulty": 12,
+   "choice": "(ontable e)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-47",
+   "domain": "Planning-Q",
+   "difficulty": 14,
+   "choice": "(ontable e)",
+   "expected": [
+    "(clear d)",
+    "(on e d)",
+    "(ontable e)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear d)",
+    "(on e d)",
+    "(ontable e)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-48",
+   "domain": "Planning-Q",
+   "difficulty": 7,
+   "choice": "(ontable g)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-49",
+   "domain": "Planning-Q",
+   "difficulty": 6,
+   "choice": "(ontable e)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-50",
+   "domain": "Planning-Q",
+   "difficulty": 14,
+   "choice": "(ontable a)",
+   "expected": [
+    "(clear g)",
+    "(on a g)",
+    "(ontable a)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear g)",
+    "(on a g)",
+    "(ontable a)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-51",
+   "domain": "Planning-Q",
+   "difficulty": 8,
+   "choice": "(ontable c)",
+   "expected": [
+    "(clear b)",
+    "(on c b)",
+    "(ontable c)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear b)",
+    "(on c b)",
+    "(ontable c)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-52",
+   "domain": "Planning-Q",
+   "difficulty": 12,
+   "choice": "(on e c)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-53",
+   "domain": "Planning-Q",
+   "difficulty": 13,
+   "choice": "(ontable c)",
+   "expected": [
+    "(clear e)",
+    "(on c e)",
+    "(ontable c)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear e)",
+    "(on c e)",
+    "(ontable c)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-54",
+   "domain": "Planning-Q",
+   "difficulty": 11,
+   "choice": "(ontable a)",
+   "expected": [
+    "(clear b)",
+    "(on a b)",
+    "(ontable a)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear b)",
+    "(on a b)",
+    "(ontable a)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-55",
+   "domain": "Planning-Q",
+   "difficulty": 8,
+   "choice": "(ontable e)",
+   "expected": [
+    "(clear b)",
+    "(on e b)",
+    "(ontable e)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear b)",
+    "(on e b)",
+    "(ontable e)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-56",
+   "domain": "Planning-Q",
+   "difficulty": 7,
+   "choice": "(ontable b)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-57",
+   "domain": "Planning-Q",
+   "difficulty": 7,
+   "choice": "(ontable e)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-58",
+   "domain": "Planning-Q",
+   "difficulty": 13,
+   "choice": "(on e f)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-59",
+   "domain": "Planning-Q",
+   "difficulty": 12,
+   "choice": "(ontable f)",
+   "expected": [
+    "(clear d)",
+    "(on f d)",
+    "(ontable f)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear d)",
+    "(on f d)",
+    "(ontable f)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-60",
+   "domain": "Planning-Q",
+   "difficulty": 10,
+   "choice": "(ontable d)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-61",
+   "domain": "Planning-Q",
+   "difficulty": 13,
+   "choice": "(holding e)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-62",
+   "domain": "Planning-Q",
+   "difficulty": 9,
+   "choice": "(on d a)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-63",
+   "domain": "Planning-Q",
+   "difficulty": 7,
+   "choice": "(ontable e)",
+   "expected": [
+    "(clear a)",
+    "(on c a)",
+    "(ontable c)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear a)",
+    "(on c a)",
+    "(ontable c)"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-64",
+   "domain": "Planning-Q",
+   "difficulty": 4,
+   "choice": "(ontable b)",
+   "expected": [
+    "(clear c)",
+    "(on a c)",
+    "(on b c)",
+    "(on d c)",
+    "(ontable b)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear c)",
+    "(on a c)",
+    "(on b c)",
+    "(on d c)",
+    "(ontable b)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-65",
+   "domain": "Planning-Q",
+   "difficulty": 6,
+   "choice": "(ontable b)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-66",
+   "domain": "Planning-Q",
+   "difficulty": 6,
+   "choice": "(ontable e)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-67",
+   "domain": "Planning-Q",
+   "difficulty": 14,
+   "choice": "(ontable f)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-68",
+   "domain": "Planning-Q",
+   "difficulty": 14,
+   "choice": "(ontable e)",
+   "expected": [
+    "(clear e)",
+    "(handempty)",
+    "(holding e)",
+    "(ontable e)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear e)",
+    "(handempty)",
+    "(holding e)",
+    "(ontable e)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-69",
+   "domain": "Planning-Q",
+   "difficulty": 7,
+   "choice": "(ontable e)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-70",
+   "domain": "Planning-Q",
+   "difficulty": 11,
+   "choice": "(ontable f)",
+   "expected": [
+    "(clear d)",
+    "(on c d)",
+    "(on f d)",
+    "(ontable c)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear d)",
+    "(on c d)",
+    "(on f d)",
+    "(ontable c)"
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-71",
+   "domain": "Planning-Q",
+   "difficulty": 8,
+   "choice": "(on a f)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-72",
+   "domain": "Planning-Q",
+   "difficulty": 6,
+   "choice": "(ontable c)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "not_offered",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": false,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-73",
+   "domain": "Planning-Q",
+   "difficulty": 11,
+   "choice": "(ontable f)",
+   "expected": [
+    "(clear a)",
+    "(on f a)",
+    "(ontable f)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear a)",
+    "(on f a)",
+    "(ontable f)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-74",
+   "domain": "Planning-Q",
+   "difficulty": 12,
+   "choice": "(on a g)",
+   "expected": [
+    "(clear g)",
+    "(on a g)",
+    "(ontable a)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear g)",
+    "(on a g)",
+    "(ontable a)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-75",
+   "domain": "Planning-Q",
+   "difficulty": 5,
+   "choice": "(ontable b)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-76",
+   "domain": "Planning-Q",
+   "difficulty": 9,
+   "choice": "(ontable b)",
+   "expected": [
+    "(clear f)",
+    "(on a f)",
+    "(on b f)",
+    "(ontable b)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear f)",
+    "(on a f)",
+    "(on b f)",
+    "(ontable b)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-77",
+   "domain": "Planning-Q",
+   "difficulty": 11,
+   "choice": "(ontable c)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-78",
+   "domain": "Planning-Q",
+   "difficulty": 11,
+   "choice": "(ontable e)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-79",
+   "domain": "Planning-Q",
+   "difficulty": 5,
+   "choice": "(ontable e)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-80",
+   "domain": "Planning-Q",
+   "difficulty": 9,
+   "choice": "(ontable g)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-81",
+   "domain": "Planning-Q",
+   "difficulty": 9,
+   "choice": "(ontable f)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  },
+  {
+   "id": "Planning-Q-82",
+   "domain": "Planning-Q",
+   "difficulty": 12,
+   "choice": "(on a g)",
+   "expected": [
+    "(clear g)",
+    "(on a g)",
+    "(ontable a)"
+   ],
+   "status": "ok",
+   "expected_set": [
+    "(clear g)",
+    "(on a g)",
+    "(ontable a)"
+   ],
+   "api_correct": true,
+   "match": true,
+   "correct": true
+  },
+  {
+   "id": "Planning-Q-83",
+   "domain": "Planning-Q",
+   "difficulty": 11,
+   "choice": "(on f d)",
+   "expected": [
+    "No questions needed."
+   ],
+   "status": "ok",
+   "expected_set": [
+    "No questions needed."
+   ],
+   "api_correct": true,
+   "match": false,
+   "correct": false
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{"event": "request", "id": 1, "request_bytes": 3602, "reserved_output_tokens": 2048}
+{"event": "request", "id": 2, "request_bytes": 31883, "reserved_output_tokens": 2048}
+{"event": "response", "id": 1, "status": 200, "usage": {"prompt_tokens": 742, "completion_tokens": 7, "total_tokens": 749, "prompt_tokens_details": {"cached_tokens": 512}, "prompt_cache_hit_tokens": 512, "prompt_cache_miss_tokens": 230}}
+{"event": "response", "id": 2, "status": 200, "usage": {"prompt_tokens": 7531, "completion_tokens": 136, "total_tokens": 7667, "prompt_tokens_details": {"cached_tokens": 1664}, "prompt_cache_hit_tokens": 1664, "prompt_cache_miss_tokens": 5867}}
+{"event": "request", "id": 3, "request_bytes": 33220, "reserved_output_tokens": 2048}
+{"event": "response", "id": 3, "status": 200, "usage": {"prompt_tokens": 8040, "completion_tokens": 140, "total_tokens": 8180, "prompt_tokens_details": {"cached_tokens": 7552}, "prompt_cache_hit_tokens": 7552, "prompt_cache_miss_tokens": 488}}
+{"event": "request", "id": 4, "request_bytes": 35911, "reserved_output_tokens": 2048}
+{"event": "response", "id": 4, "status": 200, "usage": {"prompt_tokens": 8817, "completion_tokens": 403, "total_tokens": 9220, "prompt_tokens_details": {"cached_tokens": 8064}, "prompt_cache_hit_tokens": 8064, "prompt_cache_miss_tokens": 753}}
+{"event": "request", "id": 5, "request_bytes": 37794, "reserved_output_tokens": 2048}
+{"event": "response", "id": 5, "status": 200, "usage": {"prompt_tokens": 9236, "completion_tokens": 2048, "total_tokens": 11284, "prompt_tokens_details": {"cached_tokens": 9088}, "prompt_cache_hit_tokens": 9088, "prompt_cache_miss_tokens": 148}}
+{"event": "request", "id": 6, "request_bytes": 51728, "reserved_output_tokens": 2048}
+{"event": "response", "id": 6, "status": 200, "usage": {"prompt_tokens": 13731, "completion_tokens": 2048, "total_tokens": 15779, "prompt_tokens_details": {"cached_tokens": 9216}, "prompt_cache_hit_tokens": 9216, "prompt_cache_miss_tokens": 4515}}
+{"event": "request", "id": 7, "request_bytes": 64252, "reserved_output_tokens": 2048}
+{"event": "response", "id": 7, "status": 200, "usage": {"prompt_tokens": 18138, "completion_tokens": 2048, "total_tokens": 20186, "prompt_tokens_details": {"cached_tokens": 13696}, "prompt_cache_hit_tokens": 13696, "prompt_cache_miss_tokens": 4442}}
+{"event": "request", "id": 8, "request_bytes": 76702, "reserved_output_tokens": 2048}
+{"event": "response", "id": 8, "status": 200, "usage": {"prompt_tokens": 22541, "completion_tokens": 2048, "total_tokens": 24589, "prompt_tokens_details": {"cached_tokens": 18048}, "prompt_cache_hit_tokens": 18048, "prompt_cache_miss_tokens": 4493}}
+{"event": "request", "id": 9, "request_bytes": 89353, "reserved_output_tokens": 2048}
+{"event": "response", "id": 9, "status": 200, "usage": {"prompt_tokens": 26956, "completion_tokens": 2048, "total_tokens": 29004, "prompt_tokens_details": {"cached_tokens": 22528}, "prompt_cache_hit_tokens": 22528, "prompt_cache_miss_tokens": 4428}}
+{"event": "request", "id": 10, "request_bytes": 101888, "reserved_output_tokens": 2048}
+{"event": "response", "id": 10, "status": 200, "usage": {"prompt_tokens": 31367, "completion_tokens": 2048, "total_tokens": 33415, "prompt_tokens_details": {"cached_tokens": 26880}, "prompt_cache_hit_tokens": 26880, "prompt_cache_miss_tokens": 4487}}
+{"event": "request", "id": 11, "request_bytes": 114817, "reserved_output_tokens": 2048}
+{"event": "response", "id": 11, "status": 200, "usage": {"prompt_tokens": 35818, "completion_tokens": 2048, "total_tokens": 37866, "prompt_tokens_details": {"cached_tokens": 31360}, "prompt_cache_hit_tokens": 31360, "prompt_cache_miss_tokens": 4458}}
+{"event": "request", "id": 12, "request_bytes": 127759, "reserved_output_tokens": 2048}
+{"event": "response", "id": 12, "status": 200, "usage": {"prompt_tokens": 40267, "completion_tokens": 2048, "total_tokens": 42315, "prompt_tokens_details": {"cached_tokens": 35712}, "prompt_cache_hit_tokens": 35712, "prompt_cache_miss_tokens": 4555}}
+{"event": "request", "id": 13, "request_bytes": 140689, "reserved_output_tokens": 2048}
+{"event": "response", "id": 13, "status": 200, "usage": {"prompt_tokens": 44714, "completion_tokens": 228, "total_tokens": 44942, "prompt_tokens_details": {"cached_tokens": 40192}, "prompt_cache_hit_tokens": 40192, "prompt_cache_miss_tokens": 4522}}
+{"event": "request", "id": 14, "request_bytes": 141915, "reserved_output_tokens": 2048}
